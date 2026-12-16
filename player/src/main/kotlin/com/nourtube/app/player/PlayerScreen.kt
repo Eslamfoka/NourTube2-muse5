@@ -450,6 +450,17 @@ fun PlayerScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
                     )
+                    // Muse 5 (solution 4): a final failure names its raw error code, so a report
+                    // from the device says exactly what failed instead of "it just spins/errors".
+                    state.errorCode?.let { code ->
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            "Code: $code",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
                     Spacer(Modifier.height(20.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         OutlinedButton(onClick = onBackground) { Text(stringResource(R.string.player_go_back)) }

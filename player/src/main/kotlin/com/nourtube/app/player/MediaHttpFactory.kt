@@ -49,13 +49,25 @@ object MediaHttpFactory {
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) " +
             "Chrome/120.0.0.0 Safari/537.36"
 
+    /**
+     * Muse 5, team "solution 4": explicit, conservative network timeouts inside the player.
+     *
+     * [READ_TIMEOUT_MS] is a socket read timeout — it fires only when *no bytes arrive* for that
+     * long and resets on every byte delivered, so a slow connection that is still moving data is
+     * never cut off; there is deliberately no total-download deadline here. A connection that
+     * goes silent fails within [READ_TIMEOUT_MS] instead of spinning, and the retry cap in
+     * [NoDataCappedLoadErrorPolicy] then bounds how many such silent attempts happen in a row.
+     */
+    const val CONNECT_TIMEOUT_MS: Int = 20_000
+    const val READ_TIMEOUT_MS: Int = 20_000
+
     /** HTTP data sources carrying [USER_AGENT] and following cross-protocol redirects. */
     fun httpDataSourceFactory(): DefaultHttpDataSource.Factory =
         DefaultHttpDataSource.Factory()
             .setUserAgent(USER_AGENT)
             .setAllowCrossProtocolRedirects(true)
-            .setConnectTimeoutMs(20_000)
-            .setReadTimeoutMs(20_000)
+            .setConnectTimeoutMs(CONNECT_TIMEOUT_MS)
+            .setReadTimeoutMs(READ_TIMEOUT_MS)
 
     /**
      * A media source factory for [ExoPlayer.Builder.setMediaSourceFactory].
@@ -65,14 +77,23 @@ object MediaHttpFactory {
      * HTTP-only factory cannot open. [YoutubeChunkedDataSource] sits on the HTTP side: without it
      * YouTube's separate video/audio files arrive too slowly to play.
      */
-    fun mediaSourceFactory(context: Context): MediaSource.Factory =
-        MergingAwareFactory(
-            DefaultMediaSourceFactory(
-                DefaultDataSource.Factory(context) {
-                    YoutubeChunkedDataSource(httpDataSourceFactory().createDataSource())
-                },
-            ),
+    fun mediaSourceFactory(context: Context): MediaSource.Factory {
+        // One progress tracker + retry gate per player: the no-data streak spans every load this
+        // player makes (merged video+audio included), not each segment separately. The policy
+        // only bounds retries and surfaces the error; PlayerViewModel's buffering watchdog stays
+        // the single owner of the switch-to-fallback decision.
+        val progress = LoadProgressTracker()
+        val base = DefaultMediaSourceFactory(
+            DefaultDataSource.Factory(context) {
+                ProgressTrackingDataSource(
+                    YoutubeChunkedDataSource(httpDataSourceFactory().createDataSource()),
+                    progress,
+                )
+            },
         )
+        base.setLoadErrorHandlingPolicy(NoDataCappedLoadErrorPolicy(progress))
+        return MergingAwareFactory(base)
+    }
 
     /**
      * Plays "ntmerge://x?v=<videoUrl>&a=<audioUrl>" (separate video-only and audio-only tracks) by

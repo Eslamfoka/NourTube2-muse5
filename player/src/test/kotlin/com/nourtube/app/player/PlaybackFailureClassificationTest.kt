@@ -159,4 +159,44 @@ class PlaybackFailureClassificationTest {
             NetworkFailureKind.UNKNOWN,
         ).forEach { assertFalse(it.name, isWorthReresolving(it)) }
     }
+
+    /** Muse 5 solution 4: the final error screen names its raw code, HTTP status included. */
+    @Test
+    fun `error code formatting carries the HTTP status when there is one`() {
+        assertEquals(
+            "ERROR_CODE_IO_BAD_HTTP_STATUS (HTTP 403)",
+            formatPlaybackErrorCode("ERROR_CODE_IO_BAD_HTTP_STATUS", 403),
+        )
+        assertEquals(
+            "ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT",
+            formatPlaybackErrorCode("ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT", null),
+        )
+        assertEquals("HTTP 503", formatPlaybackErrorCode(null, 503))
+        assertEquals(null, formatPlaybackErrorCode(null, null))
+        assertEquals(null, formatPlaybackErrorCode("", null))
+    }
+
+    /**
+     * Muse 5 solution 4: with the no-data retry cap, timeouts/drops surface as player errors —
+     * they must run the forced fallback recovery, while DNS/TLS/rate-limit verdicts (which the
+     * fallback would hit identically) report immediately with their code.
+     */
+    @Test
+    fun `network playback failures run fallback recovery, verdicts do not`() {
+        listOf(
+            NetworkFailureKind.STREAM_URL_REJECTED,
+            NetworkFailureKind.CONTENT_UNAVAILABLE,
+            NetworkFailureKind.TIMED_OUT,
+            NetworkFailureKind.CONNECTION_LOST,
+            NetworkFailureKind.NO_ROUTE,
+            NetworkFailureKind.UNKNOWN,
+        ).forEach { assertTrue(it.name, isWorthFallbackRecovery(it)) }
+        listOf(
+            NetworkFailureKind.VPN_IP_REJECTED,
+            NetworkFailureKind.RATE_LIMITED,
+            NetworkFailureKind.DNS_UNRESOLVED,
+            NetworkFailureKind.TLS_FAILED,
+            NetworkFailureKind.EXTRACTION_FAILED,
+        ).forEach { assertFalse(it.name, isWorthFallbackRecovery(it)) }
+    }
 }

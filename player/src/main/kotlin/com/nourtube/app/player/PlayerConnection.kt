@@ -1,9 +1,9 @@
 package com.nourtube.app.player
 
 import androidx.media3.common.Player
-import com.nourtube.app.core.common.NetworkFailureKind
 import com.nourtube.app.core.model.SubtitleTrack
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.emptyFlow
 
@@ -289,7 +289,14 @@ interface PlayerConnection {
      * subscribed is gone rather than queued. The player screen subscribes while it is open, which
      * is the only place this is shown.
      */
-    fun playbackFailureSignal(): Flow<NetworkFailureKind> = emptyFlow()
+    fun playbackFailureSignal(): Flow<PlaybackFailure> = emptyFlow()
+
+    /**
+     * Muse 5: true while the player sits in STATE_BUFFERING. A stream URL the CDN throttles
+     * or refuses slowly may never raise onPlayerError — it just buffers forever — so the
+     * player screen needs this signal to run a buffering watchdog. Default false for fakes.
+     */
+    val isBuffering: StateFlow<Boolean> get() = MutableStateFlow(false)
 
     /**
      * Resumes playback if (and only if) it was auto-paused by an audio-focus LOSS — i.e. another

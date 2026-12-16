@@ -106,8 +106,8 @@ class PlayerViewModelTest {
          * real device. `extraBufferCapacity = 1` mirrors the real connection so `tryEmit` succeeds
          * without a subscriber racing it.
          */
-        val playbackFailures = MutableSharedFlow<NetworkFailureKind>(extraBufferCapacity = 1)
-        override fun playbackFailureSignal(): Flow<NetworkFailureKind> = playbackFailures
+        val playbackFailures = MutableSharedFlow<PlaybackFailure>(extraBufferCapacity = 1)
+        override fun playbackFailureSignal(): Flow<PlaybackFailure> = playbackFailures
 
         override val isPlaying = MutableStateFlow(false)
         override val isConnected = MutableStateFlow(false)
@@ -323,7 +323,7 @@ class PlayerViewModelTest {
         assertEquals("an ordinary open must NOT bypass the cache", false, resolver.lastForceRefresh)
         val playsBefore = connection.playStreamCallCount
 
-        connection.playbackFailures.emit(NetworkFailureKind.STREAM_URL_REJECTED)
+        connection.playbackFailures.emit(PlaybackFailure(NetworkFailureKind.STREAM_URL_REJECTED))
 
         assertEquals("should recover, not show an error", PlayerUiState.Ready, viewModel.uiState.value)
         assertEquals("should have re-resolved and replayed", playsBefore + 1, connection.playStreamCallCount)
@@ -339,12 +339,52 @@ class PlayerViewModelTest {
         val connection = FakePlayerConnection()
         val viewModel = newViewModel(streamResolver = resolver, playerConnection = connection)
 
-        connection.playbackFailures.emit(NetworkFailureKind.STREAM_URL_REJECTED)
+        connection.playbackFailures.emit(PlaybackFailure(NetworkFailureKind.STREAM_URL_REJECTED))
         val playsAfterFirst = connection.playStreamCallCount
-        connection.playbackFailures.emit(NetworkFailureKind.STREAM_URL_REJECTED)
+        connection.playbackFailures.emit(PlaybackFailure(NetworkFailureKind.STREAM_URL_REJECTED))
 
         assertTrue("second failure must surface", viewModel.uiState.value is PlayerUiState.Error)
         assertEquals("must not re-resolve again", playsAfterFirst, connection.playStreamCallCount)
+    }
+
+    /**
+     * Muse 5 solution 4: a load that times out (now surfaced by the no-data retry cap instead of
+     * retrying silently) runs the same forced-fallback recovery as a refused link.
+     */
+    @Test
+    fun `a playback timeout recovers instead of erroring immediately`() = runTest {
+        val resolver = ImmediateStreamResolver(AppResult.Success(sampleOptions))
+        val connection = FakePlayerConnection()
+        val viewModel = newViewModel(streamResolver = resolver, playerConnection = connection)
+        val playsBefore = connection.playStreamCallCount
+
+        connection.playbackFailures.emit(
+            PlaybackFailure(
+                NetworkFailureKind.TIMED_OUT,
+                "ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT",
+            ),
+        )
+
+        assertEquals("should recover, not show an error", PlayerUiState.Ready, viewModel.uiState.value)
+        assertEquals("recovery should replay", playsBefore + 1, connection.playStreamCallCount)
+    }
+
+    /** Muse 5 solution 4: when recovery is exhausted the error state carries the raw code. */
+    @Test
+    fun `a final playback failure carries its error code`() = runTest {
+        val resolver = ImmediateStreamResolver(AppResult.Success(sampleOptions))
+        val connection = FakePlayerConnection()
+        val viewModel = newViewModel(streamResolver = resolver, playerConnection = connection)
+
+        val failure = PlaybackFailure(
+            NetworkFailureKind.STREAM_URL_REJECTED,
+            "ERROR_CODE_IO_BAD_HTTP_STATUS (HTTP 403)",
+        )
+        connection.playbackFailures.emit(failure)
+        connection.playbackFailures.emit(failure)
+
+        val state = viewModel.uiState.value as PlayerUiState.Error
+        assertEquals("ERROR_CODE_IO_BAD_HTTP_STATUS (HTTP 403)", state.errorCode)
     }
 
     /**
@@ -361,7 +401,7 @@ class PlayerViewModelTest {
             vpnState = FakeVpnState(active = true),
         )
 
-        connection.playbackFailures.emit(NetworkFailureKind.VPN_IP_REJECTED)
+        connection.playbackFailures.emit(PlaybackFailure(NetworkFailureKind.VPN_IP_REJECTED))
 
         val state = viewModel.uiState.value as PlayerUiState.Error
         assertTrue(state.message, state.message.contains("VPN server"))
@@ -380,7 +420,7 @@ class PlayerViewModelTest {
             vpnState = FakeVpnState(active = false),
         )
 
-        connection.playbackFailures.emit(NetworkFailureKind.DNS_UNRESOLVED)
+        connection.playbackFailures.emit(PlaybackFailure(NetworkFailureKind.DNS_UNRESOLVED))
 
         val state = viewModel.uiState.value as PlayerUiState.Error
         assertFalse(state.message, state.message.contains("VPN"))
@@ -393,13 +433,13 @@ class PlayerViewModelTest {
         val connection = FakePlayerConnection()
         val viewModel = newViewModel(streamResolver = resolver, playerConnection = connection)
 
-        connection.playbackFailures.emit(NetworkFailureKind.STREAM_URL_REJECTED)
-        connection.playbackFailures.emit(NetworkFailureKind.STREAM_URL_REJECTED)
+        connection.playbackFailures.emit(PlaybackFailure(NetworkFailureKind.STREAM_URL_REJECTED))
+        connection.playbackFailures.emit(PlaybackFailure(NetworkFailureKind.STREAM_URL_REJECTED))
         assertTrue(viewModel.uiState.value is PlayerUiState.Error)
 
         viewModel.retry()
         val playsAfterRetry = connection.playStreamCallCount
-        connection.playbackFailures.emit(NetworkFailureKind.STREAM_URL_REJECTED)
+        connection.playbackFailures.emit(PlaybackFailure(NetworkFailureKind.STREAM_URL_REJECTED))
 
         assertEquals("re-resolve should be available again", PlayerUiState.Ready, viewModel.uiState.value)
         assertEquals(playsAfterRetry + 1, connection.playStreamCallCount)

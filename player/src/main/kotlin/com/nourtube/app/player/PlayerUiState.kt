@@ -33,5 +33,11 @@ sealed interface PlayerUiState {
         val vpnActive: Boolean = false,
         /** A fixed app string with no failure kind behind it (e.g. "couldn't connect"). */
         @StringRes val messageRes: Int? = null,
+        /**
+         * The raw error code behind a final failure (e.g. `ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT`,
+         * `ERROR_CODE_IO_BAD_HTTP_STATUS (HTTP 403)`), shown under the message so the failure is
+         * nameable from the device instead of an anonymous spinner/error. Null when none is known.
+         */
+        val errorCode: String? = null,
     ) : PlayerUiState
 }

@@ -11,7 +11,6 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
-import com.nourtube.app.core.common.NetworkFailureKind
 import com.nourtube.app.core.model.SubtitleTrack
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
@@ -79,8 +78,10 @@ class MediaControllerPlayerConnection @Inject constructor(
     private val _playbackEnded = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     override fun playbackEndedSignal(): Flow<Unit> = _playbackEnded.asSharedFlow()
 
-    private val _playbackFailure = MutableSharedFlow<NetworkFailureKind>(extraBufferCapacity = 1)
-    override fun playbackFailureSignal(): Flow<NetworkFailureKind> = _playbackFailure.asSharedFlow()
+    private val _playbackFailure = MutableSharedFlow<PlaybackFailure>(extraBufferCapacity = 1)
+    private val _isBuffering = MutableStateFlow(false)
+    override val isBuffering: StateFlow<Boolean> = _isBuffering.asStateFlow()
+    override fun playbackFailureSignal(): Flow<PlaybackFailure> = _playbackFailure.asSharedFlow()
 
     @Volatile
     private var playbackEndArmed = true
@@ -123,6 +124,7 @@ class MediaControllerPlayerConnection @Inject constructor(
             }
 
             override fun onPlaybackStateChanged(playbackState: Int) {
+                _isBuffering.value = playbackState == Player.STATE_BUFFERING
                 refreshNowPlaying()
                 // Fire the app-level auto-advance signal once per transition INTO ended.
                 if (playbackState == Player.STATE_ENDED) {
@@ -145,12 +147,12 @@ class MediaControllerPlayerConnection @Inject constructor(
              * is watching the player screen.
              */
             override fun onPlayerError(error: PlaybackException) {
-                val kind = classifyPlaybackFailure(error)
+                val failure = playbackFailure(error)
                 Log.w(
                     "NourTubePlayback",
-                    "playback failed: $kind — errorCode=${error.errorCodeName} ${error.message.orEmpty().take(160)}",
+                    "playback failed: ${failure.kind} — errorCode=${failure.errorCode} ${error.message.orEmpty().take(160)}",
                 )
-                _playbackFailure.tryEmit(kind)
+                _playbackFailure.tryEmit(failure)
             }
 
             override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {

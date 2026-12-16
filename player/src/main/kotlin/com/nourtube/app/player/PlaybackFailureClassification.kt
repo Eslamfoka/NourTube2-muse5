@@ -107,3 +107,57 @@ private fun findResponseCode(error: Throwable): Int? =
  */
 fun isWorthReresolving(kind: NetworkFailureKind): Boolean =
     kind == NetworkFailureKind.STREAM_URL_REJECTED || kind == NetworkFailureKind.CONTENT_UNAVAILABLE
+
+/**
+ * One playback-stage failure: its [kind] for wording/recovery, plus the raw [errorCode] shown to
+ * the user when recovery is exhausted (Muse 5, team "solution 4" — a final failure must name its
+ * code instead of spinning silently, so a report from the device carries something actionable).
+ * [errorCode] is Media3's `errorCodeName`, with the HTTP status appended when there was one,
+ * e.g. `ERROR_CODE_IO_BAD_HTTP_STATUS (HTTP 403)`.
+ */
+data class PlaybackFailure(
+    val kind: NetworkFailureKind,
+    val errorCode: String? = null,
+)
+
+/** Builds the [PlaybackFailure] for a Media3 error: classification plus its displayable code. */
+fun playbackFailure(error: PlaybackException): PlaybackFailure = PlaybackFailure(
+    kind = classifyPlaybackFailure(error),
+    errorCode = formatPlaybackErrorCode(error.errorCodeName, findResponseCode(error)),
+)
+
+/** Pure formatting for [PlaybackFailure.errorCode]; unit-testable without a Media3 exception. */
+fun formatPlaybackErrorCode(errorCodeName: String?, responseCode: Int?): String? {
+    val name = errorCodeName?.takeIf { it.isNotBlank() }
+    return when {
+        name != null && responseCode != null -> "$name (HTTP $responseCode)"
+        name != null -> name
+        responseCode != null -> "HTTP $responseCode"
+        else -> null
+    }
+}
+
+/**
+ * Whether a playback-stage failure should run the forced yt-dlp fallback recovery (once), the
+ * same recovery the buffering watchdog triggers. Broader than [isWorthReresolving]: a load that
+ * times out, drops, or is refused at play time may be served fine from the fallback's URLs, and
+ * with the no-data retry cap these failures now actually surface instead of retrying forever —
+ * they must land in recovery, not straight on an error screen. DNS/TLS/rate-limit/VPN verdicts
+ * and unparseable content are excluded: the fallback extraction would hit the same wall, so the
+ * user gets the specific message (with its error code) immediately instead of after a long wait.
+ */
+fun isWorthFallbackRecovery(kind: NetworkFailureKind): Boolean = when (kind) {
+    NetworkFailureKind.STREAM_URL_REJECTED,
+    NetworkFailureKind.CONTENT_UNAVAILABLE,
+    NetworkFailureKind.TIMED_OUT,
+    NetworkFailureKind.CONNECTION_LOST,
+    NetworkFailureKind.NO_ROUTE,
+    NetworkFailureKind.UNKNOWN,
+    -> true
+    NetworkFailureKind.VPN_IP_REJECTED,
+    NetworkFailureKind.RATE_LIMITED,
+    NetworkFailureKind.DNS_UNRESOLVED,
+    NetworkFailureKind.TLS_FAILED,
+    NetworkFailureKind.EXTRACTION_FAILED,
+    -> false
+}
