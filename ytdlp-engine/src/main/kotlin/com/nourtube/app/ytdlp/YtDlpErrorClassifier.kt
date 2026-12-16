@@ -17,13 +17,19 @@ fun classifyYtDlpError(text: String?): YtDlpFailure {
         "private video" in t || "this video is private" in t || "is private" in t -> YtDlpFailure.PRIVATE
         "sign in to confirm your age" in t || "age-restricted" in t || "age restricted" in t ||
             "inappropriate for some users" in t -> YtDlpFailure.AGE_RESTRICTED
-        "not a bot" in t || "confirm you're not a bot" in t || "confirm you’re not a bot" in t -> YtDlpFailure.BOT_CHECK
+        // Muse 5: the same verdict in other locales, plus the generic wordings YouTube uses
+        // when it distrusts the exit address (VPN/datacenter). Age sign-in is checked above,
+        // so "sign in to confirm" here cannot steal an age-restricted video.
+        "not a bot" in t || "confirm you're not a bot" in t || "confirm you’re not a bot" in t ||
+            "kein bot" in t || "kein roboter" in t || "روبوت" in t || "not a robot" in t ||
+            "sign in to confirm" in t || "login_required" in t || "unusual traffic" in t ||
+            "are you a robot" in t || "captcha" in t -> YtDlpFailure.BOT_CHECK
         "available in your country" in t || "geo restrict" in t || "geo-restrict" in t ||
             "blocked it in your country" in t -> YtDlpFailure.GEO_BLOCKED
         "premieres in" in t || "live event will begin" in t || "is upcoming" in t ||
             "has not started" in t -> YtDlpFailure.LIVE_NOT_STARTED
         "login required" in t || "requires login" in t || "log in" in t || "--cookies" in t ||
-            "authentication" in t || "account" in t && "sign in" in t -> YtDlpFailure.LOGIN_REQUIRED
+            "authentication" in t || ("account" in t && "sign in" in t) -> YtDlpFailure.LOGIN_REQUIRED
         "requested format is not available" in t || "format not available" in t -> YtDlpFailure.FORMAT_UNAVAILABLE
         "unsupported url" in t -> YtDlpFailure.UNSUPPORTED_URL
         "http error 429" in t || "too many requests" in t -> YtDlpFailure.TOO_MANY_REQUESTS

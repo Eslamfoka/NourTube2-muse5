@@ -27,7 +27,7 @@ fun parseAnalyzedMedia(json: String, sourceUrl: String, infoJsonPath: String?): 
         // A site that exposes one direct file has no `formats` array: the top level IS the format.
         .ifEmpty { listOfNotNull(root.toFormat()?.takeIf { root.str("url") != null }) }
 
-    val options = buildQualityOptions(formats)
+    val options = buildQualityOptions(formats, root.str("language"))
     if (options.isEmpty()) throw YtDlpException(YtDlpFailure.NO_VIDEO, "no downloadable formats")
 
     return AnalyzedMedia(
@@ -52,6 +52,10 @@ data class YtDlpFormat(
     val fps: Double?,
     val sizeBytes: Long?,
     val bitrateKbps: Double?,
+    /** Audio language code when the site reports one (YouTube multi-language videos). */
+    val language: String? = null,
+    /** yt-dlp's format note; on YouTube it marks the source track ("… original"). */
+    val formatNote: String? = null,
 )
 
 private fun JsonObject.toFormat(): YtDlpFormat? {
@@ -77,7 +81,9 @@ private fun JsonObject.toFormat(): YtDlpFormat? {
         height = height,
         fps = num("fps"),
         sizeBytes = (num("filesize") ?: num("filesize_approx"))?.toLong()?.takeIf { it > 0 },
-        bitrateKbps = num("tbr"),
+        bitrateKbps = num("abr") ?: num("tbr"),
+        language = str("language")?.takeIf { it.isNotBlank() },
+        formatNote = str("format_note"),
     )
 }
 
@@ -87,10 +93,18 @@ private fun JsonObject.toFormat(): YtDlpFormat? {
  * Every video row's selector falls back to the best overall format. Sites lie about heights, and
  * a strict `[height<=720]` with no match would otherwise fail the whole download.
  */
-fun buildQualityOptions(formats: List<YtDlpFormat>): List<QualityOption> {
+fun buildQualityOptions(
+    formats: List<YtDlpFormat>,
+    originalLanguage: String? = null,
+): List<QualityOption> {
     val video = formats.filter { it.hasVideo }
     val audio = formats.filter { it.hasAudio && !it.hasVideo }
-    val bestAudioBytes = audio.maxByOrNull { it.bitrateKbps ?: 0.0 }?.sizeBytes
+    // Muse 5: size estimates must describe the track that will actually be downloaded —
+    // the original language, not whichever dub happens to carry the highest bitrate.
+    val bestAudioBytes = audio.minWithOrNull(
+        compareBy<YtDlpFormat> { ytDlpOriginalAudioRank(it.language, it.formatNote, originalLanguage) }
+            .thenByDescending { it.bitrateKbps ?: 0.0 },
+    )?.sizeBytes
 
     val options = mutableListOf<QualityOption>()
     val byHeight = video.filter { it.height != null }.groupBy { it.height!! }
@@ -103,7 +117,11 @@ fun buildQualityOptions(formats: List<YtDlpFormat>): List<QualityOption> {
         options += QualityOption(
             kind = QualityOption.Kind.VIDEO,
             label = if (highFps) "${height}p60" else "${height}p",
-            formatSelector = "bv*[height<=$height]+ba/b[height<=$height]/bv*+ba/b",
+                // Muse 5: prefer the original-language audio track explicitly. Plain "ba"
+                // can pick an AI dub on multi-language videos; the filter falls back to "ba"
+                // when no track is marked original, so single-language downloads are unchanged.
+                formatSelector = "bv*[height<=$height]+ba[format_note*=original]" +
+                    "/bv*[height<=$height]+ba/b[height<=$height]/bv*+ba/b",
             extension = "mp4",
             estimatedBytes = size,
             height = height,
@@ -114,7 +132,7 @@ fun buildQualityOptions(formats: List<YtDlpFormat>): List<QualityOption> {
         options += QualityOption(
             kind = QualityOption.Kind.VIDEO,
             label = "Best",
-            formatSelector = "bv*+ba/b",
+            formatSelector = "bv*+ba[format_note*=original]/bv*+ba/b",
             extension = "mp4",
             estimatedBytes = video.maxByOrNull { it.bitrateKbps ?: 0.0 }?.sizeBytes,
         )
@@ -123,7 +141,7 @@ fun buildQualityOptions(formats: List<YtDlpFormat>): List<QualityOption> {
         options += QualityOption(
             kind = QualityOption.Kind.AUDIO,
             label = "MP3",
-            formatSelector = "ba/b",
+            formatSelector = "ba[format_note*=original]/ba/b",
             extension = "mp3",
             estimatedBytes = bestAudioBytes,
         )

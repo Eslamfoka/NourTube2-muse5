@@ -16,6 +16,8 @@ import kotlin.concurrent.thread
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+import java.util.UUID
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -40,6 +42,14 @@ interface YtDlpEngine {
 
     /** Reads a link without downloading. Throws [YtDlpException]. */
     suspend fun analyze(url: String, userAgent: String? = null): AnalyzedMedia
+
+    /**
+     * Muse 5: direct playback URLs for a YouTube link, for when the primary extractor was
+     * refused (VPN exit address). Asks YouTube as several clients in turn until one returns
+     * playable formats. Throws [YtDlpException] when every client is refused.
+     */
+    suspend fun playbackInfo(url: String): YtDlpPlaybackInfo =
+        throw YtDlpException(YtDlpFailure.ENGINE_NOT_READY, "playback fallback not available")
 
     /**
      * Downloads into [workDir] (created if needed) and returns the finished file. [processId] lets
@@ -86,14 +96,32 @@ class YoutubeDlAndroidEngine @Inject constructor(
             val last = prefs.getLong(KEY_LAST_UPDATE_CHECK, 0L)
             if (!force && !updateDue(last, System.currentTimeMillis())) return
             _updating.value = true
+            var updateSucceeded = false
             try {
-                withContext(Dispatchers.IO) {
-                    runCatching { YoutubeDL.getInstance().updateYoutubeDL(context, YoutubeDL.UpdateChannel.STABLE) }
+                // Muse 5 fix: the self-update is a blocking call with no timeout of its own;
+                // on a dripping connection it held the first fallback (and the spinner)
+                // indefinitely. Run it on its own thread and stop waiting after the ceiling —
+                // the thread may finish in the background, the caller proceeds with the
+                // current yt-dlp version either way.
+                val done = CompletableDeferred<Boolean>()
+                thread(name = "yt-dlp-update", isDaemon = true) {
+                    done.complete(
+                        runCatching {
+                            YoutubeDL.getInstance()
+                                .updateYoutubeDL(context, YoutubeDL.UpdateChannel.STABLE)
+                        }.isSuccess,
+                    )
                 }
+                updateSucceeded = withTimeoutOrNull(UPDATE_TIMEOUT_MS) { done.await() } ?: false
             } finally {
                 _updating.value = false
             }
-            prefs.edit().putLong(KEY_LAST_UPDATE_CHECK, System.currentTimeMillis()).apply()
+            // Muse 5: only a check that actually reached the update server counts as done.
+            // Stamping a failed (offline/VPN-blocked) check meant no retry for a full day,
+            // and a stale yt-dlp is exactly what YouTube refuses first.
+            if (updateSucceeded) {
+                prefs.edit().putLong(KEY_LAST_UPDATE_CHECK, System.currentTimeMillis()).apply()
+            }
         }
     }
 
@@ -116,19 +144,99 @@ class YoutubeDlAndroidEngine @Inject constructor(
     override suspend fun analyze(url: String, userAgent: String?): AnalyzedMedia {
         ensureReady()
         ensureFresh()
-        return withContext(Dispatchers.IO) {
-            val request = YoutubeDLRequest(url).apply {
-                addOption("--dump-single-json")
-                addOption("--no-playlist")
-                addOption("--no-warnings")
-                addOption("--socket-timeout", "15")
-                userAgent?.let { addOption("--user-agent", it) }
+        return withClientRotation(url) { client ->
+            withContext(Dispatchers.IO) {
+                val output = dumpSingleJson(url, client, userAgent)
+                val infoFile = File(infoDir(), "${url.hashCode().toUInt()}-${System.currentTimeMillis()}.info.json")
+                runCatching { infoFile.writeText(output) }
+                pruneOldInfoFiles()
+                parseAnalyzedMedia(output, url, infoFile.takeIf { it.exists() }?.absolutePath)
             }
-            val output = runCatchingYtDlp { YoutubeDL.getInstance().execute(request).out }
-            val infoFile = File(infoDir(), "${url.hashCode().toUInt()}-${System.currentTimeMillis()}.info.json")
-            runCatching { infoFile.writeText(output) }
-            pruneOldInfoFiles()
-            parseAnalyzedMedia(output, url, infoFile.takeIf { it.exists() }?.absolutePath)
+        }
+    }
+
+    override suspend fun playbackInfo(url: String): YtDlpPlaybackInfo {
+        ensureReady()
+        ensureFresh()
+        // Muse 5 fix: the rotation had no overall ceiling — the default client plus up to
+        // eight more, each allowed 90s, could hold the player's spinner for ~13 minutes.
+        // Playback gets a shorter per-run timeout and a total deadline; a person is waiting.
+        return withClientRotation(url, deadlineMs = PLAYBACK_DEADLINE_MS, clients = YOUTUBE_PLAYBACK_CLIENTS) { client ->
+            withContext(Dispatchers.IO) {
+                parseYtDlpPlaybackInfo(
+                    dumpSingleJson(url, client, userAgent = null, timeoutMs = PLAYBACK_RUN_TIMEOUT_MS),
+                )
+            }
+        }
+    }
+
+    /**
+     * One `--dump-single-json` run. Muse 5: it runs killable with an overall timeout — the old
+     * call could neither be cancelled (leaving a Python process running after the user backed
+     * out) nor bounded (a dripping VPN connection held it open indefinitely).
+     */
+    private suspend fun dumpSingleJson(
+        url: String,
+        playerClient: String?,
+        userAgent: String?,
+        timeoutMs: Long = ANALYZE_TIMEOUT_MS,
+    ): String {
+        val request = YoutubeDLRequest(url).apply {
+            addOption("--dump-single-json")
+            addOption("--no-playlist")
+            addOption("--no-warnings")
+            addOption("--socket-timeout", "15")
+            playerClient?.let { addOption("--extractor-args", "youtube:player_client=$it") }
+            userAgent?.let { addOption("--user-agent", it) }
+        }
+        val processId = "analyze-${UUID.randomUUID()}"
+        val output = withTimeoutOrNull(timeoutMs) {
+            runKillable(processId) {
+                runCatchingYtDlp { YoutubeDL.getInstance().execute(request, processId) { _, _, _ -> }.out }
+            }
+        }
+        return output ?: throw YtDlpException(YtDlpFailure.TIMEOUT, "yt-dlp analysis timed out")
+    }
+
+    /**
+     * Muse 5: runs [block] with yt-dlp's default YouTube client first; when YouTube refuses
+     * that client as a bot / demands sign-in (the VPN exit-address verdict), updates yt-dlp
+     * once and then asks as each client in [YOUTUBE_PLAYER_CLIENTS] until one is served.
+     * Definitive verdicts (private, age, region, DRM, gone) are rethrown at once — no client
+     * changes them, and the user should not wait through eight attempts for the same answer.
+     * Non-YouTube links never rotate: player clients are a YouTube-only concept.
+     */
+    private suspend fun <T> withClientRotation(
+        url: String,
+        deadlineMs: Long? = null,
+        clients: List<String> = YOUTUBE_PLAYER_CLIENTS,
+        block: suspend (String?) -> T,
+    ): T {
+        try {
+            return block(null)
+        } catch (e: YtDlpException) {
+            if (!isYoutubeUrl(url) || !e.failure.isClientRefusal()) throw e
+            var lastError: YtDlpException = e
+            ensureFresh(force = true)
+            val deadlineAt = deadlineMs?.let { System.currentTimeMillis() + it }
+            for (client in clients) {
+                // Stop starting new client attempts past the deadline: the caller (player
+                // spinner) needs an answer, even a failure, in bounded time.
+                if (deadlineAt != null && System.currentTimeMillis() >= deadlineAt) break
+                try {
+                    return block(client)
+                } catch (next: YtDlpException) {
+                    if (!next.failure.isClientRefusal() &&
+                        next.failure != YtDlpFailure.FORMAT_UNAVAILABLE &&
+                        next.failure != YtDlpFailure.NO_VIDEO &&
+                        next.failure != YtDlpFailure.TIMEOUT
+                    ) {
+                        throw next
+                    }
+                    lastError = next
+                }
+            }
+            throw lastError
         }
     }
 
@@ -145,10 +253,33 @@ class YoutubeDlAndroidEngine @Inject constructor(
         } catch (e: YtDlpException) {
             // A 403 or "format not available" usually means the site changed. Force one update now
             // (not waiting for the daily check) and try once more. The .part file resumes.
-            if (e.failure != YtDlpFailure.FORBIDDEN && e.failure != YtDlpFailure.FORMAT_UNAVAILABLE) throw e
+            // Muse 5: a bot/sign-in refusal (VPN exit address) gets the same update, then the
+            // download is retried as each YouTube client in turn — downloads hit the identical
+            // verdict playback did, and used to simply fail under a VPN.
+            val siteChanged = e.failure == YtDlpFailure.FORBIDDEN ||
+                e.failure == YtDlpFailure.FORMAT_UNAVAILABLE
+            if (!siteChanged && !e.failure.isClientRefusal()) throw e
             ensureFresh(force = true)
             // Re-extract with the new version. The cached info JSON holds the old version's media URLs.
-            downloadOnce(request.copy(infoJsonPath = null), workDir, processId, onProgress)
+            val fresh = request.copy(infoJsonPath = null)
+            if (!e.failure.isClientRefusal() || !isYoutubeUrl(request.sourceUrl)) {
+                return downloadOnce(fresh, workDir, processId, onProgress)
+            }
+            var lastError: YtDlpException = e
+            for (client in YOUTUBE_PLAYER_CLIENTS) {
+                try {
+                    return downloadOnce(fresh, workDir, processId, onProgress, playerClient = client)
+                } catch (next: YtDlpException) {
+                    if (!next.failure.isClientRefusal() &&
+                        next.failure != YtDlpFailure.FORMAT_UNAVAILABLE &&
+                        next.failure != YtDlpFailure.NO_VIDEO
+                    ) {
+                        throw next
+                    }
+                    lastError = next
+                }
+            }
+            throw lastError
         }
     }
 
@@ -157,6 +288,7 @@ class YoutubeDlAndroidEngine @Inject constructor(
         workDir: File,
         processId: String,
         onProgress: (YtDlpProgress) -> Unit,
+        playerClient: String? = null,
     ): File {
         return withContext(Dispatchers.IO) {
             workDir.mkdirs()
@@ -166,6 +298,7 @@ class YoutubeDlAndroidEngine @Inject constructor(
                 addOption("-f", request.formatSelector)
                 addOption("-o", File(workDir, "$OUTPUT_BASENAME.%(ext)s").absolutePath)
                 addOption("--no-playlist")
+                playerClient?.let { addOption("--extractor-args", "youtube:player_client=$it") }
                 addOption("--no-mtime")
                 addOption("--continue")
                 // One progress update per line, so every update reaches the progress callback.
@@ -191,7 +324,8 @@ class YoutubeDlAndroidEngine @Inject constructor(
                         // print "ETA Unknown", so read the percent from the line ourselves (seen on
                         // device: an IPTV movie at 280 MB still showed 0%).
                         val p = if (percent >= 0f) percent else percentFromLine(line) ?: -1f
-                        onProgress(YtDlpProgress(p, eta))
+                        // A progress listener must never kill the download it is only watching.
+                        runCatching { onProgress(YtDlpProgress(p, eta)) }
                     }
                 }
             }
@@ -257,6 +391,10 @@ class YoutubeDlAndroidEngine @Inject constructor(
         const val KEY_LAST_UPDATE_CHECK = "lastUpdateCheck"
         const val OUTPUT_BASENAME = "media"
         const val INFO_JSON_MAX_AGE_MS = 6 * 60 * 60 * 1000L
+        const val ANALYZE_TIMEOUT_MS = 90_000L
+        const val PLAYBACK_RUN_TIMEOUT_MS = 20_000L
+        const val PLAYBACK_DEADLINE_MS = 45_000L
+        const val UPDATE_TIMEOUT_MS = 20_000L
     }
 }
 
@@ -296,6 +434,12 @@ private inline fun <T> runCatchingYtDlp(block: () -> T): T = try {
 } catch (e: Exception) {
     val text = e.message
     throw YtDlpException(classifyYtDlpError(text), text, e)
+}
+
+/** Refusals that are about *which client asked*, so asking as another client can succeed. */
+internal fun YtDlpFailure.isClientRefusal(): Boolean = when (this) {
+    YtDlpFailure.BOT_CHECK, YtDlpFailure.LOGIN_REQUIRED, YtDlpFailure.FORBIDDEN -> true
+    else -> false
 }
 
 @Module

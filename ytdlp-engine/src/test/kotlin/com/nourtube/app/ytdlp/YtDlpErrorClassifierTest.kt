@@ -27,6 +27,9 @@ class YtDlpErrorClassifierTest {
         check(YtDlpFailure.NO_SPACE, "OSError: [Errno 28] No space left on device")
         check(YtDlpFailure.TIMEOUT, "ERROR: Unable to download webpage: The read operation timed out")
         check(YtDlpFailure.NETWORK, "ERROR: Unable to download webpage: <urlopen error [Errno 7] No address associated with hostname> Unable to resolve host")
+        // Muse 5: the bot verdict in other locales is still a bot verdict, not "unknown".
+        check(YtDlpFailure.BOT_CHECK, "ERROR: [youtube] abc: Melde dich an, damit wir sehen, dass du kein Bot bist")
+        check(YtDlpFailure.BOT_CHECK, "ERROR: [youtube] abc: يُرجى تسجيل الدخول لتأكيد أنّك لست روبوت دردشة")
     }
 
     @Test

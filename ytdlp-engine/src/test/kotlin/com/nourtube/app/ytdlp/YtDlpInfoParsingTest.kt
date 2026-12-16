@@ -45,7 +45,11 @@ class YtDlpInfoParsingTest {
     @Test
     fun `selectors cap the height and fall back to best`() {
         val option = parseAnalyzedMedia(dashJson, "u", null).options.first { it.height == 720 }
-        assertEquals("bv*[height<=720]+ba/b[height<=720]/bv*+ba/b", option.formatSelector)
+        // Muse 5: original-language audio is preferred explicitly, with plain "ba" as fallback.
+        assertEquals(
+            "bv*[height<=720]+ba[format_note*=original]/bv*[height<=720]+ba/b[height<=720]/bv*+ba/b",
+            option.formatSelector,
+        )
         assertEquals("mp4", option.extension)
     }
 
