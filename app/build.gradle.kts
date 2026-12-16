@@ -22,7 +22,9 @@ android {
          */
         resourceConfigurations += listOf("en", "ar")
 
-        versionCode = (project.findProperty("ciVersionCode") as String?)?.toIntOrNull() ?: 94
+        // Muse 5: default 1100 (the CI base) — the old default of 94 made local builds look
+        // older than every CI build already on a phone.
+        versionCode = (project.findProperty("ciVersionCode") as String?)?.toIntOrNull() ?: 1100
         versionName = "1.18.0"
     }
     buildFeatures { compose = true }
@@ -111,7 +113,7 @@ android {
             isUniversalApk = false
         }
     }
-    // Name the output APKs "NourTubeV1-<abi>.apk" instead of the Gradle default
+    // Name the output APKs "NourTube-Muse5-<abi>.apk" instead of the Gradle default
     // ("app-<abi>-<buildtype>.apk"), so the installable file is recognizable at a glance.
     applicationVariants.all {
         outputs.all {
@@ -120,7 +122,7 @@ android {
             // other in the outputs folder — and so it's obvious which file is which when sharing one.
             val flavor = flavorName.replaceFirstChar { it.uppercase() }
             (this as com.android.build.gradle.internal.api.BaseVariantOutputImpl).outputFileName =
-                if (abi != null) "NourTubeV1-$flavor-$abi.apk" else "NourTubeV1-$flavor.apk"
+                if (abi != null) "NourTube-Muse5-$flavor-$abi.apk" else "NourTube-Muse5-$flavor.apk"
         }
     }
     // Muse 5: no signing key lives in this repo. The original repo's in-repo release
@@ -141,41 +143,37 @@ android {
         }
     }
     buildTypes {
-        // Debug builds install NEXT TO the real app as "NourTube Dev" (own package, own data), so a
-        // test build never needs the owner's signed NourTube uninstalled. Releases are unaffected.
+        // Muse 5 identity: debug builds install NEXT TO every other build as their own app
+        // (own package com.nourtube.app.muse5, own data), so a test build never needs another
+        // version uninstalled. Releases carry the same identity below.
         debug {
-            applicationIdSuffix = ".nourtube2"
-            resValue("string", "app_name", "NourTube2")
-            // NourTube2 updates itself from its OWN public feed (never the original app's).
-            resValue("bool", "auto_update_enabled", "true")
-            resValue("string", "update_config_url",
-                "https://raw.githubusercontent.com/Eslamfoka/NourTube2-apk/main/update.json")
+            applicationIdSuffix = ".muse5"
+            versionNameSuffix = "-muse5"
+            resValue("string", "app_name", "NourTube Muse5")
+            // Muse 5 never self-updates: no build of it may install another build over
+            // itself, so the update gate is off and no feed URL is configured at all.
+            resValue("bool", "auto_update_enabled", "false")
+            resValue("string", "update_config_url", "")
             signingConfigs.findByName("nt2ci")?.let { signingConfig = it }
         }
         release {
-            // NourTube2 identity, same as debug: a release build must install OVER the feed's
-            // debug builds (same package + same CI key) and keep updating from NourTube2's own
-            // feed - never the original app's package or feed. The first R8 smoke test caught
-            // the miss: the release APK installed as com.nourtube.app and could not be launched
-            // as NourTube2 at all.
-            applicationIdSuffix = ".nourtube2"
-            resValue("string", "app_name", "NourTube2")
-            resValue("bool", "auto_update_enabled", "true")
-            resValue("string", "update_config_url",
-                "https://raw.githubusercontent.com/Eslamfoka/NourTube2-apk/main/update.json")
+            // Muse 5 identity, same as debug (package, label, no self-update): a release
+            // build is the same app as the debug builds, never the original app's package
+            // or feed.
+            applicationIdSuffix = ".muse5"
+            versionNameSuffix = "-muse5"
+            resValue("string", "app_name", "NourTube Muse5")
+            resValue("bool", "auto_update_enabled", "false")
+            resValue("string", "update_config_url", "")
             // R8 + resource shrinking: the debug APKs the user was installing were ~91 MB and
             // felt slow — most of that is unminified debug dex + uncompressed native libs.
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Owner-approved R8 trial (2026-12-03): CI release builds must keep the FIXED CI key
-            // (nt2ci) — the in-repo release key is a different signature, and his phone would
-            // refuse the upgrade install over a CI-keyed build. The in-repo key is the local
-            // fallback only.
-            // NO fallback (2026-12-14): the in-repo key's password is committed above, and it is a
-            // different signature from the CI key the installed NourTube2 carries, so an APK signed
-            // with it can never update the owner's phone. Without the CI key the release builds
-            // UNSIGNED — it cannot be installed by mistake, and a wrong key can never ship.
+            // Signing comes only from the CI key in secrets (nt2ci). There is NO in-repo
+            // fallback key in Muse 5 — the original repo's committed key is public and
+            // retired. Without the CI key the release builds UNSIGNED: it cannot be
+            // installed by mistake, and a wrong key can never ship.
             signingConfig = signingConfigs.findByName("nt2ci")
         }
     }

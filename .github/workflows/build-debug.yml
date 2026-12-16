@@ -1,27 +1,17 @@
-name: Build debug APK
-# A push to main builds and tests only. The public update feed (which FORCES every phone to update) is
-# touched only by a manual run with "publish" ticked.
+name: Build Muse 5 debug APK
+# Muse 5 variant: builds the personal debug APK with the standard Android debug key.
+# No owner secrets are referenced and nothing is published to any update feed; the APK
+# is uploaded as a workflow artifact. The debug keystore is cached between runs so the
+# signature stays consistent and each build upgrades the previous one in place.
+# Manual dispatch only: the owner reviews the code before any build runs.
 on:
   workflow_dispatch:
-    inputs:
-      publish:
-        description: "Publish to the public update feed (forces all NourTube2 phones to update)"
-        type: boolean
-        default: false
-  push:
-    branches: [main]
-    paths-ignore: ['*.md']
 permissions:
-  contents: write
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    env:
-      APK_TOKEN: ${{ secrets.NT2_APK_TOKEN }}
-      # 1100, not 1000: builds 1081 and 1082 were made by build-release-test.yml, so the old
-      # 1000+run_number would have numbered the next build below the one already on phones.
-      VERSION_BASE: 1100
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -31,55 +21,21 @@ jobs:
       - name: Accept SDK licenses
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
       - uses: gradle/actions/setup-gradle@v4
+      - name: Cache the standard debug keystore (consistent signature across builds)
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: muse5-debug-keystore
       - run: chmod +x gradlew
-      - name: Restore fixed signing key
-        env:
-          KS_B64: ${{ secrets.NT2_KEYSTORE_B64 }}
-        run: |
-          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/nt2.jks"
-          echo "NT2_KEYSTORE_FILE=$RUNNER_TEMP/nt2.jks" >> "$GITHUB_ENV"
-          echo "NT2_KEYSTORE_PASS=${{ secrets.NT2_KEYSTORE_PASS }}" >> "$GITHUB_ENV"
-      - name: Assemble personal debug (arm64 + armv7)
-        run: ./gradlew --no-daemon :app:assemblePersonalDebug -PciVersionCode=$((VERSION_BASE + ${{ github.run_number }})) -x lint
-      - name: Unit tests (info only)
-        continue-on-error: true
-        run: ./gradlew --no-daemon :app:testPersonalDebugUnitTest :core-ui:testDebugUnitTest -x lint
-      - name: Publish release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          $(ls -d $ANDROID_HOME/build-tools/*/apksigner | tail -1) verify --print-certs app/build/outputs/apk/personal/debug/NourTubeV1-Personal-arm64-v8a.apk | grep -i 'SHA-256' || true
-          ls -la app/build/outputs/apk/personal/debug/
-          gh release delete dev-apk-latest -y --cleanup-tag || true
-          gh release create dev-apk-latest app/build/outputs/apk/personal/debug/*.apk \
-            --title "NourTube2 debug build" --notes "Commit ${GITHUB_SHA}"
-      - name: Publish to public update feed (NourTube2-apk)
-        if: github.event_name == 'workflow_dispatch' && inputs.publish && env.APK_TOKEN != ''
-        env:
-          APK_TOKEN: ${{ secrets.NT2_APK_TOKEN }}
-          GH_TOKEN: ${{ secrets.NT2_APK_TOKEN }}
-        run: |
-          CODE=$((VERSION_BASE + ${{ github.run_number }}))
-          # Never move the feed to an equal or lower number: phones could not install it.
-          LIVE=$(gh api repos/Eslamfoka/NourTube2-apk/contents/update.json --jq .content | base64 -d | jq -er .min_version_code)
-          if [ "$CODE" -le "$LIVE" ]; then
-            echo "::error::Build $CODE is not newer than the live feed ($LIVE). Not published."
-            exit 1
-          fi
-          APK=app/build/outputs/apk/personal/debug/NourTubeV1-Personal-arm64-v8a.apk
-          gh release create "build-$CODE" "$APK" -R Eslamfoka/NourTube2-apk \
-            --title "NourTube2 build $CODE" --notes "Commit ${GITHUB_SHA}" --latest
-          cat > update.json <<EOF2
-          {
-            "min_version_code": $CODE,
-            "kill": false,
-            "message": "Update available: a new NourTube2 build is ready. Tap Update to install it over the current app.",
-            "download_url": "https://github.com/Eslamfoka/NourTube2-apk/releases/download/build-$CODE/NourTubeV1-Personal-arm64-v8a.apk"
-          }
-          EOF2
-          sed -i 's/^          //' update.json
-          SHA=$(gh api repos/Eslamfoka/NourTube2-apk/contents/update.json --jq .sha 2>/dev/null || true)
-          gh api -X PUT repos/Eslamfoka/NourTube2-apk/contents/update.json \
-            -f message="update.json for build $CODE" \
-            -f content="$(base64 -w0 update.json)" \
-            ${SHA:+-f sha="$SHA"}
+      - name: Assemble Muse 5 personal debug (arm64 + armv7)
+        run: ./gradlew --no-daemon :app:assemblePersonalDebug -PciVersionCode=$((5000 + ${{ github.run_number }})) -x lint
+      - name: Show APKs
+        run: ls -la app/build/outputs/apk/personal/debug/
+      - name: Upload Muse 5 APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: nourtube-muse5-debug
+          path: app/build/outputs/apk/personal/debug/*.apk
+          retention-days: 30
+      - name: Unit tests (extraction, yt-dlp, player, downloads)
+        run: ./gradlew --no-daemon :ytdlp-engine:testDebugUnitTest :extractor-impl:testDebugUnitTest :player:testDebugUnitTest :feature-downloads:testDebugUnitTest -x lint
