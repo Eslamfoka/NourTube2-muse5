@@ -1,0 +1,60 @@
+v1.11.6 (versionCode 70): a dropped connection is not the end of the film
+
+The owner, with a screenshot of `Finished playing "التحويلة".` sitting over a
+still-running movie: "when i watch video specially in iptv like movie or series
+it close and till me your video finish but isnot finish". They confirmed it
+stops at a DIFFERENT point on each replay, which rules out a truncated file on
+the provider's server and pins it to the connection dropping.
+
+libVLC raises EndReached whenever its demuxer hits EOF on the input, and Xtream
+VOD is served as progressive HTTP -- so a portal idle-timeout, a Wi-Fi/mobile
+handover or a connection cap all arrive as the exact same event as the closing
+credits. IptvPlayerScreen treated every non-live EndReached as completion, and
+the media was built with :network-caching and a user-agent but NO
+:http-reconnect, so libVLC never even attempted to resume the transfer with a
+ranged request.
+
+The app already had the evidence to tell the two apart and discarded it: the
+screen polls time and length into its own state every 500ms, and at 40 minutes
+into a two-hour film those two numbers are unambiguous. This is the third round
+running of that defect class, after v1.11.3's player screen and v1.11.5's tikwm
+message -- the app knowing more than it says.
+
+What made it destructive rather than merely wrong: onPlaybackEnded() deletes the
+Continue Watching entry and latches playbackEnded = true, which also disables the
+dispose-time onStopped save. So every false ending erased where the viewer was,
+and reopening the film started from zero. The fix therefore guards the deletion,
+not just the wording.
+
+- iptvEndOfStreamOutcome() (IptvEndOfStreamGuard.kt, pure, 10 tests) returns
+  Completed / Interrupted / LiveDropped, with a 30s tolerance because containers
+  routinely report a length a few seconds off the last decodable frame. Only
+  Completed may clear the saved position, asserted directly over every enum value
+  so a later branch cannot quietly opt in.
+- Unknown duration resolves to Interrupted, deliberately. Mislabelling a real
+  ending costs one tap on Back; mislabelling an interruption costs the viewer
+  their place in a two-hour film. Only one of those is recoverable by the person
+  holding the phone.
+- :http-reconnect + :http-continuous on the media, so the common transient drop
+  never reaches the UI at all. Added to IptvPlaybackService too: the background
+  audio path had the identical defect and no overlay to explain itself, so a
+  backgrounded movie simply went quiet.
+- Two silent reconnects reuse the existing background-handoff re-play path
+  (pendingResumeSeekMs + playToken++) to seek back to the drop instead of
+  restarting. The budget resets after 60s of clean playback so unrelated drops an
+  hour apart do not exhaust it. Past that: "Connection lost at 42:15 -- your place
+  is saved", with Resume. The timestamp is there as proof the position survived.
+- New logcat tag NourTubeIptv prints outcome, position, duration and reconnect
+  count on every EndReached, the same move as v1.11.3's NourTubeExtract.
+
+Also in this build: the v1.11.5 TikTok and cobalt fixes, which never shipped as
+their own release. They were uncommitted in the same working tree, so holding
+them back would have meant deleting working code -- the same arrangement as
+v1.11.3 shipping inside v1.11.4. versionCode stays 70 because 70 was never
+published.
+
+Not device-tested: whether the owner's portal honours ranged requests on VOD is
+the one thing only their phone can answer. If a title still cuts out, the card
+and the preserved position are the fallback working as designed.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

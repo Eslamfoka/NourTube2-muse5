@@ -1,0 +1,80 @@
+v1.15.0 (versionCode 84): device-level VPN failures reported honestly
+
+The owner reported that with an external VPN app running, YouTube videos would
+not play inside NourTube, while the app itself and YouTube in the app's own
+browser tab kept working. IPTV failed too.
+
+MEASURED, on the owner's device, through the tunnel -- not inferred:
+
+  exit address : 178.105.208.231  (Hetzner Online GmbH, Germany -- datacenter)
+  POST https://www.youtube.com/youtubei/v1/player   ->  HTTP 200
+    "status": "LOGIN_REQUIRED"
+    "reason": "Sign in to confirm that you're not a bot"
+
+So YouTube refuses the VPN server's exit address. Every other suspect was probed
+and came back clean: DNS resolved, TLS was valid (Google Trust Services, TLS
+1.3), ports 80/443/8080/8000/2082/25461 all reachable through the tunnel, no
+redirects, and the User-Agent theory was re-disproven (206 to Media3's UA, to no
+UA, and to an Android-YouTube UA alike).
+
+The app CANNOT make that video play -- the verdict is about the IP address, and
+clearing it would need a login, which is out of scope. What is fixed here is that
+the app reported the wrong reason and gave advice that could not work.
+
+WHY THE MESSAGE WAS WRONG. NewPipeExtractor turns that response into
+SignInConfirmNotBotException, which extends ParsingException -> ExtractionException
+and is NOT a ContentNotAvailableException. videoDetailsErrorMessage tested those
+two in that order, so the bot verdict fell into the generic bucket and printed
+"YouTube didn't answer with the details this time. Tap to try again." -- and
+StreamInfoCache then retried it three times with backoff.
+
+WHAT CHANGED
+
+- :core-common NetworkFailure -- one vocabulary (10 kinds) plus the wording, shared
+  by the extractor, the player and the IPTV client so the three cannot drift.
+  classifyTransportFailure walks the CAUSE CHAIN, which is the point: OkHttp,
+  NewPipeExtractor and Media3 all wrap, so a SocketTimeoutException arrives two or
+  three levels down and a top-level-only check calls every one of them an IO error.
+- :core-common VpnState + :app AndroidVpnState -- READ-ONLY. It only answers
+  "should this message mention a VPN?". Nothing binds a network, selects one, or
+  sets a proxy. Traffic keeps following the user's tunnel.
+- classifyExtractionFailure maps SignInConfirmNotBotException -> VPN_IP_REJECTED and
+  ReCaptchaException -> RATE_LIMITED, and is consulted BEFORE the generic
+  ExtractionException case so a VPN-induced timeout is not called a parsing bug.
+  It also carries a locale safety net: NewPipeExtractor detects the challenge by
+  matching the English "a bot", which only works because NewPipe.init() is called
+  without a localization. Measured through the same tunnel, hl=ar returned
+  "روبوت دردشة" and a German exit returned "kein Bot" -- neither matches, so
+  localizing the extractor later would silently break the detection.
+- VPN_IP_REJECTED is now isPermanent: a judgement about an exit address cannot
+  change 400ms later, so the three attempts and 1.6s of backoff were pure waiting.
+- StreamInfoCache.invalidateAll() + NetworkChangeInvalidator. googlevideo URLs are
+  signed against the requesting exit IP -- verified on a live URL, ip= is inside
+  sparams -- so the 10-minute cache could serve a pre-VPN entry after the tunnel
+  came up, giving a video that silently never starts. Cleared on default-network
+  change now. (invalidate() had zero callers; nothing watched the network at all.)
+- StreamResolver.resolveOptions gains forceRefresh (defaulted, so every existing
+  caller and fake is source-compatible). Without it the re-resolve below would be
+  served the very links the CDN had just refused, making the recovery a silent
+  no-op -- caught by its own test, which asserts the bypass rather than just the
+  retry. This also gives StreamInfoCache.invalidate() its first real caller.
+- onPlayerError did not exist ANYWHERE in the app before this. The whole
+  playback stage failed silently. It is implemented, classified and logged, and a
+  403 on an already-resolved link re-resolves itself ONCE (bounded, no loop).
+- PlayerUiState.Error gains a headline. "This video can't be played" was printed
+  over every failure alike and is simply false when the video is fine and the exit
+  address is not.
+- The extractor's OkHttp client had OkHttp's bare 10s defaults while Media3 used
+  20s -- the two halves of one video open disagreed on patience, and the extractor,
+  which fetches multi-MB player JS for nsig, was the impatient one. Both 20s now.
+- IPTV: XtreamApi returned a bare null for every failure, so a portal refusing the
+  tunnel's address was indistinguishable from a typo and the UI said "check the
+  server URL, username and password" -- three things that were all correct.
+
+TESTS: 46 new (core-common 20, extractor-impl 10, player 9 + 5 + 2 strengthened),
+all green across every module and every flavour.
+
+Diagnostics kept: desktop/VpnRoutingDiag.kt (gradlew runVpnRoutingDiag) -- proves
+the exit-IP signing and probes DNS/TLS/redirects/UA in one run.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

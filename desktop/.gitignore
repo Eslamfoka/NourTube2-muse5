@@ -1,0 +1,5 @@
+.gradle/
+build/
+dist/
+# Bundled libVLC runtime (~145 MB) — re-created by scripts/fetch-vlc, not committed.
+vlc-runtime/

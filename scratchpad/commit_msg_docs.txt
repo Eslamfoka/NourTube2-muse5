@@ -1,0 +1,19 @@
+docs: record the three non-feed bypasses and the Kids Mode file inventory
+
+HANDOFF and PROGRESS were written before the notification-worker, search and
+play-queue fixes were added, so those three appeared only as test counts. They
+are the least obvious part of the feature and the easiest to undo by accident,
+so they are now written down with the reasoning:
+
+- the upload-notification worker fetches subscriptions independently of
+  SubscriptionsFeedRefresher, and its notification deep-links into a video from
+  the lock screen;
+- search is the most direct way past any feed filter;
+- PlayQueue.retainOnlyChannels purges _played as well as _items, because with
+  repeat on, popNext refills the queue from the played history.
+
+Also records where each file lives and why, including why the Kids channel
+picker route is deliberately absent from KIDS_ALLOWED_ROUTE_PREFIXES, and why
+:feature-browse gained its first string resources.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

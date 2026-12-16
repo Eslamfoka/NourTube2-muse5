@@ -1,0 +1,21 @@
+*.apk
+apk_analysis/
+.gradle/
+/build/
+*/build/
+.idea/
+local.properties
+*.iml
+.DS_Store
+.kotlin/
+.claude/
+.superpowers/
+# Release-pipeline transients. The scripts in scratchpad/ are kept on purpose (they are the
+# runbook, and living in the repo is what stopped a PC restart from cleaning them away), but
+# their OUTPUT is per-run noise -- a build log is tens of thousands of lines of UP-TO-DATE.
+scratchpad/*.log
+scratchpad/*.out
+scratchpad/pipeline.heartbeat
+
+# oh-my-claudecode tool state (created in whatever folder the session is in)
+.omc/

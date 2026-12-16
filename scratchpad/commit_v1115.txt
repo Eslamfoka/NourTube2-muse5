@@ -1,0 +1,48 @@
+v1.11.5 (versionCode 70): TikTok and pasted links work again
+
+The owner reported TikTok, Facebook and Instagram all failing -- search, pasted
+links, "any think". Two external services had broken independently. Nothing in
+v1.11.4 touched this code; it only looked like a regression because both died
+within the same window.
+
+1. tikwm is Cloudflare-walling its DISCOVERY endpoints, but not all of them.
+   Probed 2026-08-10 from the owner's own network (the 403 bodies are Cloudflare
+   "Just a moment..." challenge pages -- bot protection answering a plain HTTP
+   client, which is the opposite of a blocked network):
+
+     /api/?url=           200   pasted TikTok link
+     /api/feed/list       200   trending
+     /api/challenge/posts 200   #hashtag
+     /api/feed/search     403   keyword search
+     /api/user/posts      403   @user
+
+   Why one endpoint took down four features: Round 21 had already moved @user
+   onto keyword search when user/posts started 403ing, and #hashtag fell back the
+   same way. So when search itself went behind Cloudflare, every fallback pointed
+   at the one endpoint that had just died -- including trending's fallback to
+   search("fyp").
+
+   The routing rule is now the pure tikwmLookupPaths() (TikTokLookupPlan.kt, 11
+   tests), holding one invariant: EVERY lookup must include at least one endpoint
+   that is not walled, and walled endpoints are kept LAST rather than deleted, so
+   the app self-heals the day tikwm lifts the challenge with no release needed.
+   Keyword search now leads with the hashtag feed. That is a deliberate
+   degradation -- a tag match is not TikTok's relevance ranking -- taken because
+   it returns real videos for the user's words where the alternative is an error.
+
+2. All three default cobalt instances were dead, which is the whole of the
+   Facebook/Instagram/X failure: kwiatekmiki refused the connection, canine.tools
+   answered 400 error.api.auth.jwt.missing, eepy.today 502. The auth errors are
+   the pattern worth recognising -- cobalt v10 made authentication mandatory, so
+   most public instances now refuse anonymous third-party apps. Default list now
+   leads with co.otomir23.me, verified answering 200 on v11.7.1 with no key and
+   listing tiktok/facebook/instagram/twitter/youtube among its services.
+
+3. The error message blamed the user's network for all of it ("your network may
+   block www.tikwm.com"), which is what sent the owner looking at their phone and
+   their connection while the server was answering fine. tikTokFailureMessage()
+   now separates a refusal (403) from a genuine unreachable host, and names what
+   still works. Same defect class as v1.11.3's player screen: the app knew more
+   than it said.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

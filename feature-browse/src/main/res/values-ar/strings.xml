@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kids_mode_title">وضع الأطفال</string>
+    <string name="kids_mode_desc">عرض قنوات الأطفال المعتمدة فقط</string>
+    <string name="kids_mode_banner">وضع الأطفال مُفعَّل — قنوات الأطفال المعتمدة فقط</string>
+    <string name="kids_mode_subs_kept">اشتراكاتك محفوظة، وتعود فور إيقاف هذا الوضع.</string>
+    <string name="kids_mode_safety">وضع الأطفال يختار القنوات التي تظهر. هو مُرشِّح محتوى وليس رقابة أبوية كاملة.</string>
+    <string name="kids_mode_manage">قنوات الأطفال</string>
+    <string name="kids_mode_manage_count">%1$d من %2$d قناة مُفعَّلة</string>
+    <string name="kids_mode_pin_prompt">أدخل رمز ولي الأمر لإيقاف وضع الأطفال</string>
+    <string name="kids_mode_pin_wrong">الرمز غير صحيح</string>
+    <string name="kids_mode_turn_off">إيقاف</string>
+    <string name="kids_mode_cancel">إلغاء</string>
+    <string name="kids_mode_no_channels">لا توجد قنوات أطفال مُفعَّلة. افتح «قنوات الأطفال» لاختيار ما تريد.</string>
+    <string name="kids_mode_empty_feed">لا يوجد جديد من قنوات الأطفال بعد. اسحب للأسفل للتحديث.</string>
+    <string name="kids_channels_title">قنوات الأطفال</string>
+    <string name="kids_channels_note">تم التحقق من هذه القنوات عبر خلاصات يوتيوب العامة الرسمية. أوقف أي قناة لا ترغب بها.</string>
+    <string name="kids_channels_select_all">تحديد الكل</string>
+    <string name="kids_channels_clear_all">إلغاء التحديد</string>
+    <string name="kids_cat_songs">أغاني الأطفال</string>
+    <string name="kids_cat_cartoons">رسوم متحركة</string>
+    <string name="kids_cat_learning">تعليم الأطفال</string>
+    <string name="kids_cat_stories">قصص الأطفال</string>
+    <string name="kids_cat_religion">القرآن والتربية الإسلامية</string>
+    <!-- Home feed, search, channel, subscriptions, notifications. -->
+    <string name="browse_from_your_subscriptions">من اشتراكاتك</string>
+    <string name="browse_for_you">مختارة لك</string>
+    <string name="browse_trending">الأكثر رواجًا</string>
+    <string name="browse_nothing_found">لم يتم العثور على شيء لهذا القسم.</string>
+    <string name="browse_filter_all">الكل</string>
+    <string name="browse_filter_continue">متابعة</string>
+    <string name="browse_filter_new">جديد</string>
+    <string name="browse_filter_library">المكتبة</string>
+    <string name="browse_filter_subs">الاشتراكات</string>
+    <string name="browse_filter_live">مباشر</string>
+    <string name="browse_filter_podcasts">بودكاست</string>
+    <string name="browse_filter_football">كرة القدم</string>
+    <string name="browse_filter_religious">ديني</string>
+    <string name="browse_downloads">التنزيلات</string>
+    <string name="browse_music">الموسيقى</string>
+
+    <string name="browse_back">رجوع</string>
+    <string name="browse_search">بحث</string>
+    <string name="browse_subscribe">اشتراك</string>
+    <string name="browse_unsubscribe">إلغاء الاشتراك</string>
+    <string name="browse_recent_searches">عمليات البحث الأخيرة</string>
+    <string name="browse_clear_all">مسح الكل</string>
+
+    <string name="browse_notifications">الإشعارات</string>
+    <string name="browse_no_notifications">لا توجد إشعارات بعد</string>
+
+    <string name="browse_reorder_channels">إعادة ترتيب القنوات</string>
+    <string name="browse_reorder_note">اضغط مطولًا واسحب قناة، أو استخدم الأسهم. يُستخدم ترتيبك في الرئيسية وفي الاشتراكات، ويُحفظ تلقائيًا.</string>
+    <string name="browse_no_subscriptions">لا توجد اشتراكات بعد.</string>
+    <string name="browse_move_up">تحريك لأعلى</string>
+    <string name="browse_move_down">تحريك لأسفل</string>
+
+    <string name="browse_subs_empty">اشترك في القنوات لترى فيديوهاتها هنا</string>
+    <string name="browse_subs_import_prompt">استورد اشتراكات يوتيوب الخاصة بك (Google Takeout)</string>
+    <string name="browse_importing">جارٍ الاستيراد…</string>
+    <string name="browse_import">استيراد</string>
+    <string name="browse_import_subscriptions">استيراد الاشتراكات</string>
+    <string name="browse_exporting">جارٍ التصدير…</string>
+    <string name="browse_export">تصدير</string>
+    <string name="browse_exported">تم تصدير %1$d قناة</string>
+    <string name="browse_nothing_to_export">أنت غير مشترك في أي قناة بعد</string>
+    <string name="browse_export_failed">تعذّرت كتابة ملف التصدير</string>
+    <string name="browse_imported">تم استيراد %1$d قناة</string>
+    <string name="browse_import_none_found">لم يتم العثور على اشتراكات في هذا الملف</string>
+    <string name="browse_window_24h">آخر 24 ساعة</string>
+    <string name="browse_window_48h">آخر 48 ساعة</string>
+    <string name="browse_nothing_unwatched">لا يوجد شيء غير مُشاهَد من %1$s. الفيديوهات المُشاهَدة موجودة في المكتبة ▸ تمت مشاهدتها.</string>
+    <string name="browse_unwatched_count">%1$d غير مُشاهَد من %2$s</string>
+    <string name="browse_tab_with_count">%1$s (%2$d)</string>
+    <string name="browse_tab_recent">آخر 24 ساعة</string>
+    <string name="browse_tab_new">جديد · 48 ساعة</string>
+    <string name="browse_continue_watching">كمّل مشاهدة</string>
+    <string name="browse_add_channel">إضافة</string>
+</resources>

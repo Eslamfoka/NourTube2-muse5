@@ -1,0 +1,69 @@
+v1.15.2 (versionCode 86): the app killing itself while you watch
+
+Owner report, 1.15.1 (85) on Android 12 / HONOR VNE-N41: the player showed
+"The connection timed out", the app then stopped responding ("wait or close"),
+and the next launch reported
+
+  android.app.ForegroundServiceDidNotStartInTimeException:
+  Context.startForegroundService() did not then call Service.startForeground():
+  ServiceRecord{... com.nourtube.app/.iptv.IptvPlaybackService}
+
+One blocked thread, reported twice -- once by Android's ANR dialog, once by the
+crash that followed it.
+
+THE CAUSE
+
+libVLC 3.x's stop(), setMedia() and release() are synchronous: each joins the
+input/demux thread and hands the hardware decoder back before returning. On a
+portal that has stopped answering -- the exact state the overlay in the report
+names -- that thread is in a network read :http-reconnect/:http-continuous keeps
+retrying, so those calls take tens of seconds. Every one of them ran on the main
+thread.
+
+The fatal ordering was IptvPlayerScreen's ON_STOP, leaving the app while a
+stream plays:
+
+  1. ContextCompat.startForegroundService(...)  -> Android starts a 10s deadline
+  2. the very next line: mediaPlayer.stop()     -> main thread blocked
+  3. IptvPlaybackService.onStartCommand, the only place startForeground() is
+     called, is dispatched on that same thread and never gets a turn
+  4. deadline expires -> thrown into the main looper -> process killed
+
+Which is why the trace contains no NourTube frames at all. onPlayInBackground
+("Keep playing") is the second route: startForegroundService -> popBackStack ->
+onDispose -> stop() + release(), same block, same thread.
+
+Not the v1.11.4 :player fix -- that is Media3's, in a different service, and its
+watchdog would not have helped: a watchdog posted to a blocked main thread is
+blocked too.
+
+THE FIX
+
+- VlcWorkQueue (new): one serial off-main queue per MediaPlayer. Steps run one
+  at a time in order (libVLC needs stop -> set media -> play); separate players
+  never wait on each other. Logs any step that blocks for 2s+ under the
+  IptvVlcWork tag.
+- IptvPlayerScreen, IptvPlaybackService, IptvLiveScreen, IptvMultiScreen: every
+  open/stop/release queued. detachViews stays on main and stays first -- it is a
+  view call, and it has to happen before Compose removes the layout or the
+  framework's own surface teardown is what waits for libVLC.
+- The 500ms position poll, the 1s notification ticker, refreshTracks and the
+  audio-focus callbacks skip a tick while the queue is busy: time/length take
+  the same libVLC player lock a stop() holds, so polling them would have put the
+  freeze straight back on the main thread.
+- The stall watchdog uses await, not post, so its 15s starts when libVLC really
+  begins opening -- returning from a background hand-off can no longer count a
+  previous stream's teardown against the new one.
+
+TESTS
+
+VlcWorkQueueTest (8): a blocking step does not block the caller; steps never run
+on the calling thread; order is preserved; a throwing step is logged and the
+queue keeps draining; await resumes only after its step ran; await does not
+block its thread; a slow step is logged; separate queues run in parallel.
+
+Proven red first: post() was temporarily reverted to run its block inline (the
+pre-fix shape) and the suite was re-run before the real implementation was
+restored.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

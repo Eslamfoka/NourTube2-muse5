@@ -1,0 +1,63 @@
+v1.11.9 (versionCode 73): 24h feed + New category, channel order, Facebook fix
+
+Four changes, one of them a genuine bug with a measured cause.
+
+1. Subscriptions feed is now 24 hours, not 48
+   The cache still fetches and persists 48 hours; the feed is a view-layer window
+   over it. One fetch, one cache, two views -- so the change costs no network and
+   inherits cache-first + stale-background-refresh unchanged.
+
+2. A separate "New" category shows the full 48 hours
+   A tab on Subscriptions and the Home NEW chip, both reading the same cache.
+   Channel order preserved, newest-first within each channel, deduped by id,
+   uncapped, and filtered by the same persistent watched state as the main feed.
+   New is a superset of the feed by construction -- asserted by a test -- so a
+   video can never fall out of both.
+
+3. Channel pages are chronological
+   ChannelViewModel rendered whatever order the extractor returned, which is not
+   reliably newest-first (pinned uploads, shorts shelves, "popular" sorts).
+   Now sorted newest-first, unknown dates last. No window, no cap, identical for
+   subscribed and unsubscribed channels.
+
+4. Public Facebook videos reported as private -- two causes, both fixed
+
+   Cause A, measured against the live resolver on 2026-08-13:
+     fb.watch/<id>/                  -> error.api.fetch.short_link
+     facebook.com/watch/?v=<public>  -> status:"redirect" + a real fbcdn mp4
+   Cobalt refuses short links by design, and fb.watch / facebook.com/share/v/ is
+   exactly what the Android share sheet produces. So the owner's most common way
+   of importing a Facebook video failed at the first resolver every single time.
+   fb.watch 302s to the canonical URL, so the app now expands the short link and
+   canonicalizes it (m./web./mbasic. -> www., l.php unwrapped, per-share tracking
+   params stripped) before any resolver sees it.
+
+   Cause B: every failure collapsed to null and LinksViewModel rendered ONE
+   hardcoded sentence naming "private or login-only pages". A dead instance, a
+   network drop, a short-link refusal and a genuinely private video were
+   indistinguishable to the user. Cobalt names the cause precisely and the app was
+   discarding it -- the same defect class as v1.11.3's player screen and v1.11.5's
+   tikwm message. Resolution now carries a typed ResolveOutcome and the message is
+   the resolver's own diagnosis: private/login, deleted, unsupported, temporary,
+   expired, or no video on the page.
+
+   No privacy check was weakened. Nothing logs in, sends a cookie or touches
+   private data; a genuinely private video still resolves to LoginRequired and is
+   still refused. An UNKNOWN cobalt code maps to Temporary, deliberately -- calling
+   an unrecognised failure "private" is the bug being fixed.
+
+   Facebook/Instagram media URLs are signed and expire in hours, so playback now
+   re-resolves from the stable page URL when the saved URL has expired, keeping the
+   same id and therefore the watched state and resume position. The player itself is
+   still the shared NourTube one -- what is dedicated to these two sites is knowing
+   their URLs rot, not a second player UI.
+
+Tests: +60 in this round (FacebookUrlTest 16, ResolveOutcomeTest 16,
+ExternalMediaExpiryTest 10, plus feed/channel window tests). One invariant is
+asserted over every ResolveFailure value: only LoginRequired may say "private" or
+"login", so the reported regression cannot be reintroduced by a later branch.
+
+TikTok, YouTube, IPTV, queue and download behaviour deliberately untouched.
+Shared and plus configs untouched, still 69.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

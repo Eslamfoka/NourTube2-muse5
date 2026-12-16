@@ -1,0 +1,268 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Cast to TV (DLNA): ACCESS_WIFI_STATE + CHANGE_WIFI_MULTICAST_STATE are what allow the
+         MulticastLock that SSDP discovery needs. Both are normal permissions - no runtime
+         prompt, and nothing here reads the user's location or network contents. -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <!--
+      FOREGROUND_SERVICE itself is already declared by :player's manifest (for PlaybackService)
+      and merges into this one; not repeated here. FOREGROUND_SERVICE_MEDIA_PLAYBACK is likewise
+      already declared there for the same reason, and PopupPlayerService below reuses that type.
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <!-- B7: capture the video's own audio into screen recordings via AudioPlaybackCapture (API 29+).
+         RECORD_AUDIO gates the AudioRecord; on Android 14+ a foreground service that touches the
+         audio-input path must also declare the microphone FGS type + permission. Audio is best-effort:
+         if the permission isn't granted the recording silently falls back to video-only. -->
+    <!-- QR transfer: the camera IS the receiving side of a screen-to-camera file transfer.
+         Requested at runtime, only when the user opens the receive screen. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Declared not-required so the app still installs on a device without a camera; the receive
+         screen is the only thing that needs one and it asks at the point of use. -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- B6: ics-openvpn's OpenVPNService runs as a foreground service; Android 14 needs a typed
+         permission. There's no dedicated VPN FGS type, so it uses specialUse (see the manifest merge
+         below that assigns the type). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Round 5 Task 11's popup player: Settings.canDrawOverlays/ACTION_MANAGE_OVERLAY_PERMISSION. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- Round 20 in-app update: download the new APK and launch the system installer for it. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- WhatsApp saver auto-folder (0.23.x): with All-files access the app reads WhatsApp's status
+         folder directly by path, so users never have to find it in the picker. Sideloaded app, so
+         the Play Store's restriction on this permission doesn't apply. -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <!-- v1.16.0 Library > On this phone on Android 8-10, where All files access does not exist. -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+
+    <application
+        android:name=".NourTubeApplication"
+        android:allowBackup="false"
+        android:supportsRtl="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@style/Theme.Material3.DayNight.NoActionBar"
+        android:usesCleartextTraffic="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:supportsPictureInPicture="true"
+            android:resizeableActivity="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!--
+              Round 25: NourTube as a SHARE TARGET. Tapping "Share" on a Facebook/Instagram/TikTok/X
+              video (or any app that shares a link as text) offers NourTube; the shared URL is read
+              from EXTRA_TEXT and auto-run through the resolver engine (see MainActivity's
+              pendingSharedUrl + NourTubeApp's TikTok route). text/plain only — this is the share
+              flow, not a browser/link-open hijack.
+            -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <!--
+              v1.16.0: "Open with NourTube" for the phone's own video and audio files (Gallery, file
+              managers, WhatsApp, Telegram). Plain VIEW filters only, with no new sensitive permission,
+              so Play Protect is unaffected. The file is opened in NourTube's own player, see
+              MainActivity.localMediaOrNull.
+            -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="video/*" />
+                <data android:mimeType="audio/*" />
+            </intent-filter>
+            <!-- ... and "Share > NourTube" of a video or audio file. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="video/*" />
+                <data android:mimeType="audio/*" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          "Download (NourTube)" in the share sheet: the same MainActivity, but a shared link opens the
+          Download-from-a-link screen (yt-dlp, pick a quality) instead of the resolver. MainActivity
+          tells the two apart by the component class name (linkDownloadTextOrNull).
+        -->
+        <activity-alias
+            android:name=".LinkDownloadShare"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/share_label_link_download"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+
+        <!--
+          Floating download bubble (off until turned on in Download settings). Overlay = the same
+          SYSTEM_ALERT_WINDOW the popup player already uses. There's no FGS type for an overlay
+          button, so it's specialUse, like the VPN service below.
+        -->
+        <service
+            android:name=".bubble.FloatingBubbleService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="floating_download_button" />
+        </service>
+        <!-- Reads the clipboard for the bubble (only a focused window may), then closes. -->
+        <activity
+            android:name=".bubble.BubbleClipboardActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <service
+            android:name=".record.ScreenRecordService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection|microphone" />
+
+        <!--
+          B6: the ics-openvpn library (com.github.appstacks0:openvpn) ships an older manifest whose
+          intent-filtered components omit android:exported, which AGP rejects at targetSdk 31+. Merge
+          an explicit android:exported onto each. All are set false: NourTube starts the VPN in-process
+          (LaunchVPN + OpenVPNService by class) and does not use ics-openvpn's external AIDL API or its
+          boot-reconnect receiver, so none need to be exported.
+        -->
+        <service
+            android:name="de.blinkt.openvpn.core.OpenVPNService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse"
+            tools:node="merge">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="vpn" />
+        </service>
+        <!--
+          ics-openvpn hardcodes this provider's authority as "de.blinkt.openvpn.FileProvider" instead
+          of deriving it from ${applicationId}. A provider authority must be unique across the whole
+          device, so the personal and shared builds both claiming it made Android refuse the second
+          install outright: "App not installed as package conflicts with an existing package"
+          (R27 — reported the moment the owner tried to run the two side by side).
+          Namespacing it per-package fixes that. Also dropped exported="true", which the library sets
+          for its external API — NourTube drives the engine in-process and never shares files through
+          this provider, so nothing needs to reach it from outside.
+        -->
+        <provider
+            android:name="de.blinkt.openvpn.FileProvider"
+            android:authorities="${applicationId}.openvpn.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            tools:replace="android:authorities,android:exported" />
+        <service android:name="de.blinkt.openvpn.api.ExternalOpenVPNService" android:exported="false" tools:node="merge" />
+        <activity android:name="de.blinkt.openvpn.LaunchVPN" android:exported="false" tools:node="merge" />
+        <activity android:name="de.blinkt.openvpn.api.ConfirmDialog" android:exported="false" tools:node="merge" />
+        <activity android:name="de.blinkt.openvpn.api.GrantPermissionsActivity" android:exported="false" tools:node="merge" />
+        <receiver android:name="de.blinkt.openvpn.OnBootReceiver" android:exported="false" tools:node="merge" />
+
+        <!--
+          Round 5 Task 11's popup player. mediaPlayback (not mediaProjection) since this service
+          accompanies :player's existing PlaybackService session: it never captures the screen,
+          it just hosts a second PlayerView surface on that same already-running session.
+        -->
+        <service
+            android:name=".popup.PopupPlayerService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <!-- Round 8: IPTV background-audio + floating-window playback (own libVLC instance). -->
+        <service
+            android:name=".iptv.IptvPlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <!-- Feature 3 (Dec 6): TikTok/Reels feed background-audio playback (own Media3 player). -->
+        <service
+            android:name=".tiktok.TikTokAudioService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <!--
+          WhatsAppStatusAccessibilityService is declared in src/personal/AndroidManifest.xml ONLY.
+          Play Protect blocks browser-sideloaded apps that declare an accessibility service
+          ("App blocked to protect your device", no "Install anyway"), which made the public
+          Plus/Shared APKs uninstallable from nourtube.live. See that manifest for the details.
+        -->
+
+        <!--
+          Remove WorkManager's default androidx-startup auto-initializer: NourTubeApplication
+          provides its own Configuration (with a Hilt-aware WorkerFactory) via
+          Configuration.Provider, and the default initializer would otherwise race it — see the
+          KDoc on NourTubeApplication.workManagerConfiguration for why.
+        -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
+
+        <!-- Round 20 in-app update: shares the downloaded update APK with the system package
+             installer via a content:// URI (a raw file:// URI is rejected from API 24+). -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+        <!--
+          v1.14.0: restart NourTube once after its own in-app update installs.
+
+          MY_PACKAGE_REPLACED (not the generic PACKAGE_REPLACED) for two reasons: it is delivered
+          explicitly to the replaced app, so it is exempt from Android 8's implicit-broadcast ban
+          that makes a manifest-registered PACKAGE_REPLACED receiver never fire; and it is sent
+          ONLY when this package really was replaced, which is what makes "never restart after a
+          cancelled or failed install" true by construction rather than by a check.
+
+          exported="false": the system delivers this regardless, and nothing else has any business
+          triggering an app restart.
+        -->
+        <receiver
+            android:name=".update.PackageReplacedReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <!-- Cast SDK: without this meta-data CastContext.getSharedInstance() throws, so the
+             Chromecast path could never initialise. Harmless on phones with no Play Services -
+             ChromecastController guards every call and the DLNA path is independent. -->
+        <meta-data
+            android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
+            android:value="com.nourtube.app.cast.CastOptionsProvider" />
+    </application>
+
+</manifest>

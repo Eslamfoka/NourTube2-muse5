@@ -1,0 +1,27 @@
+docs: HANDOFF + PROGRESS for v1.15.3 (87) — shipped on all three tracks
+
+Both files carried v1.15.1/85 as the live state. Now:
+
+* the LIVE line: 87 forced on personal, shared and plus; shared/plus came from
+  84, so their update also carries v1.15.1 and v1.15.2 -- said plainly, because
+  the person installing it is getting fixes for two problems they may have hit
+  and never reported;
+* the v1.15.3 section turned from IN PROGRESS to SHIPPED, with the gates, the
+  three published hashes, and the server-side verification;
+* two traps written down for whoever ships next:
+  - all three tracks download through releases/latest/download/..., so a
+    genuinely single-track release 404s the other two -- including the install
+    QR, which hands out the Shared APK;
+  - replace the asset BEFORE raising min_version_code, or a phone is told to
+    update while the download still serves the old build and gets stuck in a
+    loop it cannot leave. This round's publish script failed partway and,
+    because of that ordering, failed safely.
+* what was NOT done: no on-device verification. The owner asked three times for
+  the update before any device check happened and it was published on that
+  instruction. Both files say to ask for results.
+
+The gate row is worded to match what actually ran: :app plus every other
+module's debug unit tests (1,413 / 139 / 0). The all-variants `gradlew test` was
+killed to start the release build, so release-variant unit tests are unrun.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

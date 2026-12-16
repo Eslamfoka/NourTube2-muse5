@@ -1,0 +1,63 @@
+v1.11.11 (versionCode 75): the football feature actually has data, FotMob-shaped
+
+The owner: LIVE EVENT was a blank screen with a spinner. Diagnosed by measuring
+both providers on the same day (2026-08-13) rather than reading the code:
+
+  TheSportsDB free key "3"   ->   3 fixtures WORLDWIDE (2 Chilean, 1 American)
+  API-Football (owner's key) -> 120 fixtures across 35 leagues
+
+The screen was not broken. Its data source was empty, and the owner had the
+Egyptian Premier League and CAF filters selected, which matched none of the three.
+
+ROOT CAUSE: FootballKeyStore.provider() falls back to SportsDb unless an
+api-sports.io key has been typed into Settings. One never had been.
+
+WHAT CHANGED
+
+1. The owner's API-Football key is bundled -- in the PERSONAL build only, gated on
+   BuildAudience.isOwnerBuild. It must stay gated: the free plan is 100 requests
+   per DAY per key, and a key baked into a hand-out APK is shared by every install
+   the owner ever gives away, plus published in a binary anyone can unzip. A key
+   typed in Settings still wins, so a paid plan needs no rebuild.
+
+2. FotMob-shaped browsing, as asked:
+   - a date strip (a week back, a fortnight forward; Yesterday/Today/Tomorrow named
+     rather than dated), fetching ONE day at a time;
+   - matches grouped by competition, followed leagues first, then leagues with a
+     match in play, then by earliest kick-off;
+   - a match-detail pane: score/status, kick-off, stadium, competition + round,
+     head-to-head, and the league table with both teams highlighted;
+   - a team pane reached by tapping either badge: recent form as W/D/L, last
+     results, next matches, league table, follow toggle.
+
+3. The part no score app can do, kept front and centre: "Watch on your channels"
+   sits directly under the scoreline, above every statistic. It ranks the user's
+   OWN Xtream channels with the existing findMatchChannels() and plays one on a
+   tap. This existed already and is simply now reachable and populated.
+
+QUOTA: the feature now costs LESS than before, not more
+   - the old load called upcoming(7) = EIGHT requests per refresh, on days nobody
+     was looking at. It is now one request per day viewed, and that method is
+     marked unused with a warning so it is not casually reinstated.
+   - a past day is cached for a week (it cannot change); standings and h2h for six
+     hours; live scores only merged when the day on screen is today.
+   - remaining quota is read from /status and surfaced once it drops below 15,
+     because the alternative is the feature silently going dark at request 101.
+
+THE TRAP, MEASURED (same class as tikwm's HTTP-200 lie, which survived a release)
+   API-Football answers a plan restriction with HTTP 200, results:0 and an
+   `errors` OBJECT. Nothing fails at the transport layer, the list parses to empty,
+   and the section renders blank as though the app were broken. So:
+     - free plans REFUSE the `last` / `next` parameters entirely -- h2h and team
+       fixtures are now addressed without them (h2h by pair and trimmed locally,
+       team fixtures by season), which is what makes them work at all;
+     - free plans only carry seasons 2022-2024, so current-season standings and
+       team history are refused -- parseApiFootballPlanError detects this and the
+       UI states it plainly instead of showing an empty table.
+   Note `errors` is an ARRAY on success and an OBJECT on failure; both are handled,
+   and a test pins that a successful body reports no restriction.
+
+Tests: +29 (MatchDayTest 16, ApiFootballDetailTest 13), all fixtures taken from
+real measured responses including the restriction bodies.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

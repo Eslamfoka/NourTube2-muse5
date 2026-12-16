@@ -1,0 +1,13 @@
+release: update.json -> 86 (v1.15.2 live and verified on personal)
+
+Personal is forced to 86. update-shared.json and update-plus.json are deliberately
+untouched at 84.
+
+Verified anonymously from the live server, not from local build output:
+- raw update.json -> min_version_code 86, kill false, personal asset
+- raw update-shared.json / update-plus.json -> still 84
+- all three releases/latest/download/... URLs return HTTP 200
+- the published personal APK sha256 matches the local build that reads
+  versionCode=86 versionName=1.15.2 in output-metadata.json
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

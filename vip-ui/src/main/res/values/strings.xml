@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- VIP paywall and settings. -->
+    <string name="vip_locked_hint">VIP only — tap to unlock</string>
+    <string name="vip_unlock_title">Unlock NourTube VIP</string>
+    <string name="vip_current_tier">Current tier: %1$s</string>
+    <string name="vip_promo_code">Promo code</string>
+    <string name="vip_redeem">Redeem</string>
+    <string name="vip_close">Close</string>
+    <string name="vip_tier">Tier: %1$s</string>
+    <string name="vip_source">Source: %1$s</string>
+    <string name="vip_expires">Expires: %1$s</string>
+    <string name="vip_expires_never">never</string>
+    <string name="vip_unlocked_features">Unlocked features: %1$s</string>
+    <string name="vip_msg_unlocked">VIP unlocked until %1$s</string>
+    <string name="vip_msg_failed">Failed: %1$s</string>
+    <string name="vip_msg_cancelled">Cancelled</string>
+</resources>

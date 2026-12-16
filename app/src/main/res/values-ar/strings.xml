@@ -1,0 +1,873 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_tiktok">الفيديوهات والتنزيلات</string>
+    <string name="nav_subs">اشتراكاتي</string>
+    <string name="nav_library">المكتبة</string>
+    <string name="nav_browser">المتصفح</string>
+    <string name="nav_live_tv">البث المباشر</string>
+    <string name="nav_nour_tv">نور تيفي</string>
+
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_theme">المظهر</string>
+    <string name="settings_theme_system">حسب النظام</string>
+    <string name="settings_theme_light">فاتح</string>
+    <string name="settings_theme_dark">داكن</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_language_system">حسب النظام</string>
+    <string name="settings_language_english">English</string>
+    <string name="settings_language_arabic">العربية</string>
+    <string name="settings_language_note">تغيير اللغة يعيد تشغيل التطبيق. بعض الشاشات لا تزال قيد الترجمة.</string>
+    <string name="settings_theme_note">الوضع الفاتح/الداكن يطبق على الشاشات الرئيسية؛ أقسام السينما (البث المباشر، نور تيفي، تيك توك) تبقى داكنة بالتصميم.</string>
+    <string name="settings_notifications">الإشعارات</string>
+    <string name="whats_new_title">ما الجديد في هذا الإصدار</string>
+    <string name="whats_new_ok">تم</string>
+    <string-array name="whats_new_items">
+        <item>البث المباشر: دليل برامج كامل (EPG) — شاهد ما يُعرض الآن ولاحقًا على القنوات.</item>
+        <item>استمع وأنت مطفي الشاشة أو بتستخدم تطبيقات تانية: صورة داخل صورة وتشغيل في الخلفية.</item>
+        <item>إصلاح انهيار التطبيق عند فتح فيديو من إشعار التشغيل أو المشغل العائم.</item>
+        <item>الفيديوهات العربية لن تُشغَّل بالدبلجة الإنجليزية التلقائية من يوتيوب — يتم اختيار الصوت الأصلي دائمًا.</item>
+        <item>إصلاح فشل تشغيل بعض الفيديوهات برسالة «لا يمكن تشغيل هذا الفيديو» (تحديث قارئ يوتيوب وإعادة المحاولة عند الروابط الميتة).</item>
+        <item>البحث: زرار Enter في الكيبورد ينفذ البحث الآن.</item>
+    </string-array>
+    <string name="settings_notifications_new_videos">فيديوهات جديدة من اشتراكاتك</string>
+    <string name="settings_notifications_note">احصل على إشعار على هاتفك عند نشر قناة مشترك بها فيديو جديد (يتم الفحص في الخلفية كل بضع ساعات، آخر 24 ساعة فقط). اضغط على الإشعار لفتح الفيديو.</string>
+    <string name="settings_resolver">محلّل الروابط (لصق/مشاركة)</string>
+    <string name="settings_resolver_instances">خوادم المحلّل (واحد في كل سطر)</string>
+    <string name="settings_resolver_api_key">مفتاح API (اختياري)</string>
+    <string name="settings_resolver_note">لصق أو مشاركة رابط فيديو (فيسبوك ريلز، إنستجرام، تيك توك، إكس…) يستخدم محلّل cobalt لاستخراج الفيديو العام. الفيديوهات العامة غير المحمية فقط. إذا فشلت الروابط فقد يكون الخادم متوقفًا — أدخل خادمك الخاص هنا (الاستضافة الذاتية لـ cobalt هي الأكثر موثوقية). اتركه فارغًا لاستخدام الإعدادات الافتراضية.</string>
+    <string name="settings_resolver_not_an_instance">هذا يبدو رابط فيديو وليس عنوان خادم. هذا الحقل يأخذ خادم cobalt (مثل https://co.otomir23.me) ويحل محل القائمة المدمجة، لذا وضع رابط فيديو هنا يوقف تحليل كل المواقع. الصق روابط الفيديو في «الروابط والمشاركات» بدلاً من ذلك، أو اترك الحقل فارغًا لاستخدام الإعدادات الافتراضية.</string>
+    <string name="settings_nav_style">نمط الشريط السفلي</string>
+    <string name="settings_nav_style_note">نور تعني «الضوء» — اختر كيف يعبّر الشريط السفلي عن ذلك ويضيء. تُطبَّق التغييرات فورًا.</string>
+    <string name="settings_notifications_live_tv">تنبيهات البث المباشر</string>
+    <string name="settings_notifications_live_tv_note">حلقات جديدة من المسلسلات التي تتابعها، وأفلام مضافة حديثًا، ومباريات على وشك البدء.</string>
+    <!--
+      عنوان ووصف خدمة الوصول، كما يظهران في إعدادات أندرويد نفسها. كانا بالإنجليزية فقط حتى v1.9.5
+      رغم أن التطبيق ثنائي اللغة — وهما من أهم ما يجب أن يفهمه المستخدم قبل تفعيل الخدمة.
+    -->
+    <string name="whatsapp_text_capture_label">نور تيوب — حافظ الحالات النصية في واتساب</string>
+    <string name="whatsapp_text_capture_description">يتيح لنور تيوب حفظ الحالات النصية في واتساب (المنشورات النصية ذات الخلفية الملوّنة). واتساب لا يحفظ هذه الحالات كملفات، لذلك يقرأ نور تيوب النص من الشاشة أثناء عرضك للحالة، وفقط أثناء استخدامك لواتساب. لا يتم رفع أي شيء. يمكنك إيقاف هذا في أي وقت.</string>
+    <string name="nav_services">الخدمات</string>
+    <string name="services_group_support">الدعم</string>
+    <string name="services_report_title">الإبلاغ عن مشكلة</string>
+    <string name="services_report_note">أرسل وصفًا ولقطة شاشة إلى المالك.</string>
+    <string name="services_group_transfer">المشاركة والنقل</string>
+    <string name="services_qr_transfer_title">المشاركة عبر QR (بدون إنترنت)</string>
+    <string name="services_qr_transfer_note">انقل الاشتراكات أو أي ملف من هاتف إلى هاتف، من الشاشة إلى الكاميرا.</string>
+    <string name="services_install_qr_title">مشاركة نور تيوب</string>
+    <string name="services_install_qr_note">رمز التثبيت وروابط التحميل لنسخ Personal وShared وPlus.</string>
+    <string name="services_group_updates">التحديثات</string>
+    <string name="services_updates_title">التحقق من التحديثات</string>
+    <string name="services_updates_note">أنت تستخدم %1$s. اضغط للتحقق من وجود إصدار أحدث.</string>
+    <string name="services_group_preferences">التفضيلات</string>
+    <string name="services_appearance_title">المظهر</string>
+    <string name="services_appearance_note">اللغة والسمة وشكل الشريط السفلي وتصميم المشغّل.</string>
+    <string name="services_notifications_title">الإشعارات</string>
+    <string name="services_notifications_note">تنبيهات الفيديوهات الجديدة وتنبيهات البث المباشر وإشعارات التشغيل.</string>
+    <string name="services_resolver_title">محلّل الروابط</string>
+    <string name="services_resolver_note">خوادم cobalt ومفتاح API لروابط فيسبوك وإنستجرام وتيك توك وإكس.</string>
+    <string name="services_group_scores">النتائج المباشرة</string>
+    <string name="services_football_title">كرة القدم</string>
+    <string name="services_football_note">المباريات الجارية ومباريات اليوم والقادمة للبطولات التي تتابعها.</string>
+    <string name="services_football_key_title">مفتاح النتائج المباشرة</string>
+    <string name="services_football_key_note">مفتاح API الخاص بك لبيانات النتائج المباشرة.</string>
+    <string name="cast_to_tv">العرض على التلفزيون</string>
+    <string name="cast_connected">جارٍ العرض على التلفزيون</string>
+    <string name="cast_searching">جارٍ البحث عن أجهزة تلفزيون على شبكتك…</string>
+    <string name="cast_none_found">لم يُعثر على تلفزيون. تأكد أن التلفزيون يعمل وأن الهاتف على نفس شبكة الواي فاي (وليس بيانات الجوال)، ثم ابحث مرة أخرى.</string>
+    <string name="cast_search_again">ابحث مرة أخرى</string>
+    <string name="cast_playing_on">يُعرض على %1$s</string>
+    <string name="cast_stop">إيقاف العرض</string>
+    <string name="cast_play">تشغيل</string>
+    <string name="cast_pause">إيقاف مؤقت</string>
+    <string name="cast_chromecast_hint">كروم كاست: اضغط أيقونة العرض من شريط الإشعارات أو تطبيق Google Home لتوصيل الجهاز، ثم عد إلى هنا.</string>
+    <string name="cast_chromecast_connected">كروم كاست متصل: %1$s</string>
+    <string name="cast_chromecast_send">الإرسال إلى كروم كاست</string>
+    <string name="services_group_cast">التلفزيون</string>
+    <string name="services_cast_note">شغّل الفيديوهات على شاشة ذكية عبر الواي فاي (DLNA)، أو أرسلها إلى كروم كاست.</string>
+    <string name="cast_how_to">للعرض: افتح «الروابط»، اضغط قائمة الفيديو، ثم «العرض على التلفزيون». يجب أن يكون الهاتف والتلفزيون على نفس شبكة الواي فاي.</string>
+    <string name="cast_found_title">أجهزة التلفزيون المكتشفة</string>
+    <string name="cast_chromecast_unsupported">كروم كاست غير متاح على هذا الهاتف (يحتاج خدمات Google Play). الشاشات الذكية أعلاه تعمل عبر الواي فاي.</string>
+    <string name="settings_data_saver">توفير البيانات</string>
+    <string name="settings_wifi_only_downloads">التحميل عبر الواي فاي فقط</string>
+    <string name="settings_mobile_quality">جودة الفيديو على بيانات الجوال</string>
+    <string name="settings_data_saver_note">تُطبَّق على بيانات الجوال فقط. على الواي فاي لا يوجد أي تقييد. الخياران معطّلان افتراضيًا.</string>
+    <string name="settings_kids">وضع الأطفال</string>
+    <string name="settings_kids_pin_set">اختر رمزًا (٤ إلى ٨ أرقام)</string>
+    <string name="settings_kids_pin_unlock">أدخل الرمز لإيقاف الوضع</string>
+    <string name="settings_kids_turn_on">تفعيل وضع الأطفال</string>
+    <string name="settings_kids_turn_off">إيقاف وضع الأطفال</string>
+    <string name="settings_kids_note">يخفي المتصفح والبث المباشر والروابط والإعدادات، ويترك الرئيسية والاشتراكات والمكتبة. هذا قفل للتيسير وليس حماية حقيقية: من يستطيع مسح بيانات التطبيق يستطيع الخروج منه.</string>
+    <string name="services_data_saver_note">تحديد جودة الفيديو والتحميلات على بيانات الجوال.</string>
+    <string name="services_kids_note">وضع مقفل برمز يخفي المتصفح والبث المباشر والإعدادات.</string>
+    <string name="update_restart_title">تم تحديث نورتيوب</string>
+    <string name="update_restart_body">اضغط لإعادة فتح نورتيوب.</string>
+    <string name="update_restart_note">سيعيد نورتيوب فتح نفسه بعد التحديث. إذا لم يسمح هاتفك بذلك، اضغط على إشعار «تم تحديث نورتيوب».</string>
+    <!-- Video options sheet (the per-video action menu opened from a video card's 3-dot / long-press). -->
+    <!-- NourTube's own Compose sheet, not YouTube's and not NewPipe's — see VideoOptionsSheet. -->
+    <string name="vopt_play">تشغيل</string>
+    <string name="vopt_download">تنزيل</string>
+    <string name="vopt_go_to_channel">الانتقال إلى القناة</string>
+    <string name="vopt_background">التشغيل في الخلفية</string>
+    <string name="vopt_popup">التشغيل في نافذة منبثقة</string>
+    <string name="vopt_add_playlist">إضافة إلى قائمة التشغيل</string>
+    <string name="vopt_enqueue">إضافة إلى قائمة الانتظار</string>
+    <string name="vopt_watch_later_add">الإضافة إلى المشاهدة لاحقًا</string>
+    <string name="vopt_watch_later_remove">الإزالة من المشاهدة لاحقًا</string>
+    <string name="vopt_like">إعجاب</string>
+    <string name="vopt_unlike">إلغاء الإعجاب</string>
+    <string name="vopt_not_interested">لست مهتمًا</string>
+    <string name="vopt_dont_recommend">عدم اقتراح هذه القناة</string>
+    <string name="vopt_subscribe">اشتراك</string>
+    <string name="vopt_unsubscribe">إلغاء الاشتراك</string>
+
+    <!-- Snackbars raised by the same sheet's actions. -->
+    <string name="vopt_snack_playing_background">جارٍ التشغيل في الخلفية</string>
+    <string name="vopt_snack_playback_failed">تعذّر بدء التشغيل</string>
+    <string name="vopt_snack_already_queued">موجود بالفعل في قائمة الانتظار</string>
+    <string name="vopt_snack_added_to_queue">تمت الإضافة إلى قائمة الانتظار</string>
+    <string name="vopt_snack_not_interested">لن نقترح هذا الفيديو مرة أخرى</string>
+    <string name="vopt_snack_dont_recommend">لن ترى فيديوهات من هذه القناة</string>
+
+    <!-- The "add to playlist" follow-up dialog. -->
+    <string name="playlist_picker_title">إضافة إلى قائمة التشغيل</string>
+    <string name="playlist_picker_video_count">%1$d فيديو</string>
+    <string name="playlist_picker_new">قائمة تشغيل جديدة</string>
+    <string name="playlist_dialog_name">الاسم</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_create">إنشاء</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_skip">تخطٍّ</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_search">بحث</string>
+    <string name="action_refresh">تحديث</string>
+    <string name="action_more">المزيد</string>
+    <string name="action_remove">إزالة</string>
+    <string name="action_play">تشغيل</string>
+    <string name="action_pause">إيقاف مؤقت</string>
+    <string name="action_resume">متابعة</string>
+    <string name="action_stop">إيقاف</string>
+    <string name="action_next">التالي</string>
+    <string name="action_previous">السابق</string>
+    <string name="action_repeat">تكرار</string>
+    <string name="action_off">إيقاف</string>
+    <string name="action_ok">حسنًا</string>
+    <!-- Live TV (IPTV). App-owned labels ONLY. Category names, channel names, movie/series titles and -->
+    <!-- the portal username are provider data and are rendered verbatim — never through a resource. -->
+
+    <!-- Sidebar buckets. These five are OURS (see IptvBuckets' SPECIAL_* ids); every other sidebar row -->
+    <!-- carries the portal's own category name and must not be translated. -->
+    <string name="iptv_bucket_all">الكل</string>
+    <string name="iptv_bucket_favourites">المفضلة</string>
+    <string name="iptv_bucket_channels_history">سجل القنوات</string>
+    <string name="iptv_bucket_continue_watching">متابعة المشاهدة</string>
+    <string name="iptv_bucket_recently_added">أضيفت حديثًا</string>
+
+    <!-- Browse (two-pane category browser). -->
+    <string name="iptv_search_in_categories">البحث في التصنيفات</string>
+    <string name="iptv_categories_header">التصنيفات</string>
+    <string name="iptv_search_this_category">البحث في هذا التصنيف</string>
+    <string name="iptv_nothing_here_yet">لا يوجد شيء هنا بعد</string>
+    <string name="iptv_selected_row_count">%1$s · %2$d</string>
+    <string name="iptv_catchup_watch_earlier">مشاهدة من وقت سابق (إعادة)</string>
+    <string name="iptv_favorite_add">إضافة إلى المفضلة</string>
+    <string name="iptv_favorite_remove">إزالة من المفضلة</string>
+    <string name="iptv_badge_live">مباشر</string>
+
+    <!-- Home / lobby. -->
+    <string name="iptv_settings">الإعدادات</string>
+    <string name="iptv_app_settings">إعدادات التطبيق</string>
+    <string name="iptv_log_out">تسجيل الخروج</string>
+    <string name="iptv_change_your_name">تغيير الاسم</string>
+    <string name="iptv_now_showing">يُعرض الآن</string>
+    <string name="iptv_watch_tonight">ماذا تريد أن تشاهد؟</string>
+    <string name="iptv_master_search">البحث الشامل</string>
+    <string name="iptv_section_live_tv">البث المباشر</string>
+    <string name="iptv_section_movies">الأفلام</string>
+    <string name="iptv_section_series">المسلسلات</string>
+    <string name="iptv_pill_live_with_epg">مباشر مع دليل البرامج</string>
+    <string name="iptv_pill_multi_screen">شاشات متعددة</string>
+    <string name="iptv_pill_catch_up">إعادة المشاهدة</string>
+    <string name="iptv_pill_play_queue">قائمة التشغيل</string>
+    <string name="iptv_greeting_morning">صباح الخير</string>
+    <string name="iptv_greeting_afternoon">طاب يومك</string>
+    <string name="iptv_greeting_evening">مساء الخير</string>
+    <string name="iptv_greeting_late_night">سهرة متأخرة؟</string>
+    <string name="iptv_greeting_with_name">%1$s، %2$s</string>
+    <string name="iptv_expiration">تاريخ الانتهاء : %1$s</string>
+    <string name="iptv_logged_in">تسجيل الدخول باسم : %1$s</string>
+    <string name="iptv_connections_in_use">الاتصالات : %1$d من %2$d قيد الاستخدام</string>
+    <string name="iptv_connections_allowed">الاتصالات : %1$d مسموح بها</string>
+    <string name="iptv_connections_at_limit">•  تم بلوغ الحد — يجب إيقاف جهاز آخر أولًا</string>
+    <string name="iptv_name_prompt_title">بماذا نناديك؟</string>
+    <string name="iptv_name_prompt_note">هذا فقط من أجل التحية في هذه الشاشة.</string>
+    <string name="iptv_name_prompt_placeholder">اسمك</string>
+    <string name="iptv_logout_title">تسجيل الخروج؟</string>
+    <string name="iptv_logout_body">سيتم مسح بيانات دخولك إلى الخادم والقوائم المحفوظة.</string>
+    <string name="iptv_last_updated">آخر تحديث: %1$s</string>
+    <string name="iptv_updated_label">آخر تحديث</string>
+    <string name="iptv_refresh_section">تحديث %1$s</string>
+    <string name="iptv_updating">جارٍ التحديث</string>
+    <string name="iptv_waiting">في الانتظار</string>
+    <string name="iptv_ago_never">لم تُحدَّث</string>
+    <string name="iptv_ago_just_now">الآن</string>
+    <string name="iptv_ago_minutes">قبل %1$d دقيقة</string>
+    <string name="iptv_ago_hours">قبل %1$d ساعة</string>
+    <string name="iptv_ago_one_day">قبل يوم واحد</string>
+    <string name="iptv_ago_days">قبل %1$d يومًا</string>
+
+    <!-- Sign-in + parental lock. -->
+    <string name="iptv_sign_in_title">سجّل الدخول إلى خادم IPTV</string>
+    <string name="iptv_field_server">عنوان الخادم (مثل http://host:8080)</string>
+    <string name="iptv_field_username">اسم المستخدم</string>
+    <string name="iptv_field_password">كلمة المرور</string>
+    <string name="iptv_login">تسجيل الدخول</string>
+    <string name="iptv_login_missing_fields">أدخل عنوان الخادم واسم المستخدم وكلمة المرور.</string>
+    <string name="iptv_login_failed">فشل تسجيل الدخول — تحقق من عنوان الخادم واسم المستخدم وكلمة المرور.</string>
+    <string name="iptv_parental_setup">إعداد القفل الأبوي</string>
+    <string name="iptv_parental_lock_adult">قفل المحتوى للبالغين</string>
+    <string name="iptv_parental_unlock_adult">فتح المحتوى للبالغين</string>
+    <string name="iptv_parental_set_pin_title">تعيين رمز القفل الأبوي</string>
+    <string name="iptv_parental_enter_pin_title">أدخل رمز القفل الأبوي</string>
+    <string name="iptv_parental_set_pin_body">سيتم إخفاء الأفلام والمسلسلات المخصصة للبالغين حتى يتم إدخال هذا الرمز.</string>
+    <string name="iptv_parental_enter_pin_body">أدخل الرمز لإظهار محتوى البالغين في هذه الجلسة.</string>
+    <string name="iptv_parental_pin_label">الرمز</string>
+    <string name="iptv_parental_set_pin">تعيين الرمز</string>
+    <string name="iptv_parental_unlock">فتح القفل</string>
+    <string name="iptv_parental_wrong_pin">الرمز غير صحيح</string>
+    <string name="iptv_portal_service_name">خادم IPTV الخاص بك</string>
+
+    <!-- Live channel list + preview. -->
+    <string name="iptv_live">مباشر</string>
+    <string name="iptv_previous_category">التصنيف السابق</string>
+    <string name="iptv_next_category">التصنيف التالي</string>
+    <string name="iptv_no_epg_for_channel">لا توجد معلومات دليل برامج لهذه القناة</string>
+    <string name="iptv_no_program_found">لا يوجد برنامج</string>
+    <string name="iptv_in_queue">في قائمة الانتظار</string>
+    <string name="iptv_add_to_queue">إضافة إلى قائمة الانتظار</string>
+    <string name="iptv_fullscreen">ملء الشاشة</string>
+    <string name="iptv_exit_fullscreen">إنهاء ملء الشاشة</string>
+
+    <!-- Master search. -->
+    <string name="iptv_search_placeholder">ابحث في القنوات والأفلام والمسلسلات…</string>
+    <string name="iptv_no_results">لا توجد نتائج</string>
+    <string name="iptv_section_live_channels">القنوات المباشرة</string>
+    <string name="iptv_search_movies">الأفلام</string>
+    <string name="iptv_search_series">المسلسلات</string>
+
+    <!-- Play queue. -->
+    <string name="iptv_queue_title">قائمة التشغيل</string>
+    <string name="iptv_queue_play_all">تشغيل الكل</string>
+    <string name="iptv_queue_clear">مسح</string>
+    <string name="iptv_queue_empty">قائمتك فارغة. استخدم «إضافة إلى قائمة الانتظار» على فيلم أو مسلسل أو قناة.</string>
+    <string name="iptv_kind_movie">فيلم</string>
+    <string name="iptv_kind_series">مسلسل</string>
+    <string name="iptv_kind_live_channel">قناة مباشرة</string>
+    <string name="iptv_kind_catchup">إعادة المشاهدة</string>
+
+    <!-- EPG (TV guide). -->
+    <string name="iptv_epg_title">مباشر مع دليل البرامج</string>
+    <string name="iptv_epg_no_channels">لا توجد قنوات مباشرة متاحة.</string>
+    <string name="iptv_epg_loading">جارٍ تحميل البرنامج…</string>
+    <string name="iptv_epg_no_info">لا توجد معلومات عن البرنامج</string>
+    <string name="iptv_epg_now">الآن</string>
+    <string name="iptv_epg_next">التالي</string>
+    <string name="iptv_guide_title">دليل البرامج</string>
+    <string name="iptv_pill_guide">الدليل</string>
+    <string name="iptv_guide_no_channels">لا توجد قنوات مباشرة متاحة.</string>
+    <string name="iptv_guide_play_now">شغّل الآن</string>
+    <string name="iptv_guide_play_catchup">شغّل من البداية (استرجاع)</string>
+    <string name="iptv_guide_close">إغلاق</string>
+
+    <!-- Catch-up. -->
+    <string name="iptv_catchup_title">إعادة المشاهدة</string>
+    <string name="iptv_catchup_load_failed">تعذّر تحميل القنوات. اضغط لإعادة المحاولة.</string>
+    <string name="iptv_catchup_none">لا يوفّر خادمك خاصية الإعادة على أي قناة.</string>
+    <string name="iptv_catchup_days_available">%1$d أيام متاحة</string>
+    <string name="iptv_catchup_suffix">%1$s (إعادة)</string>
+    <string name="iptv_catchup_30_min">قبل 30 دقيقة</string>
+    <string name="iptv_catchup_1_hour">قبل ساعة</string>
+    <string name="iptv_catchup_3_hours">قبل 3 ساعات</string>
+    <string name="iptv_catchup_6_hours">قبل 6 ساعات</string>
+    <string name="iptv_catchup_yesterday">أمس، في هذا الوقت</string>
+
+    <!-- Multi-screen. -->
+    <string name="iptv_multi_title">شاشات متعددة</string>
+    <string name="iptv_multi_add_content">إضافة محتوى</string>
+
+    <!-- Movie + series detail. -->
+    <string name="iptv_detail_play">تشغيل</string>
+    <string name="iptv_detail_play_episode">تشغيل - م%1$s:ح%2$s</string>
+    <string name="iptv_detail_downloaded">تم التنزيل</string>
+    <string name="iptv_detail_download">تنزيل</string>
+    <string name="iptv_detail_retry_download">إعادة محاولة التنزيل</string>
+    <string name="iptv_detail_episodes">الحلقات (%1$d)</string>
+    <string name="iptv_detail_cast">طاقم التمثيل</string>
+    <string name="iptv_detail_director">المخرج</string>
+    <string name="iptv_detail_directed_by">إخراج</string>
+    <string name="iptv_detail_release_date">تاريخ الإصدار</string>
+    <string name="iptv_detail_genre">النوع</string>
+    <string name="iptv_detail_plot">القصة</string>
+    <string name="iptv_detail_no_episodes">لا توجد حلقات في هذا الموسم.</string>
+    <string name="iptv_detail_season">الموسم - %1$s</string>
+    <string name="iptv_detail_not_available">غير متوفر</string>
+    <string name="iptv_detail_tab_episodes">الحلقات</string>
+
+    <!-- Download sheet. -->
+    <string name="iptv_download_title">تنزيل «%1$s»</string>
+    <string name="iptv_download_full">الفيديو كاملًا</string>
+    <string name="iptv_download_first_10">أول 10 دقائق</string>
+    <string name="iptv_download_last_10">آخر 10 دقائق</string>
+    <string name="iptv_download_custom">نطاق مخصص</string>
+    <string name="iptv_download_part">تنزيل الجزء</string>
+    <string name="iptv_download_unknown_length">مدة الفيديو غير معروفة هنا — يتوفر اختيار النطاق المخصص أثناء تشغيل الفيديو.</string>
+
+    <!-- Player. -->
+    <string name="iptv_player_leave_title">مغادرة المشغّل؟</string>
+    <string name="iptv_player_leave_body">هل تريد متابعة التشغيل في الخلفية كصوت فقط، أم الإغلاق؟</string>
+    <string name="iptv_player_keep_playing">متابعة التشغيل</string>
+    <string name="iptv_player_cant_play">تعذّر تشغيل «%1$s».</string>
+    <string name="iptv_player_connection_lost">انقطع الاتصال عند %1$s.\nلم ينتهِ الفيديو — تم حفظ موضعك.</string>
+    <string name="iptv_player_next_episode_in">الحلقة التالية بعد %1$d ثانية\n«%2$s»</string>
+    <string name="iptv_player_finished">انتهى تشغيل «%1$s».</string>
+    <string name="iptv_player_play_now">تشغيل الآن</string>
+    <string name="iptv_player_unlock_controls">فتح قفل عناصر التحكم</string>
+    <string name="iptv_player_lock_controls">قفل عناصر التحكم</string>
+    <string name="iptv_player_pip">صورة داخل صورة</string>
+    <string name="iptv_player_controls_locked">أدوات التحكم مقفلة</string>
+    <string name="iptv_player_stop_recording">إيقاف التسجيل</string>
+    <string name="iptv_player_record_screen">تسجيل الشاشة</string>
+    <string name="iptv_player_background_audio">التشغيل في الخلفية (صوت فقط)</string>
+    <string name="iptv_player_audio_track">المسار الصوتي</string>
+    <string name="iptv_player_back_10">إرجاع 10 ثوانٍ</string>
+    <string name="iptv_player_forward_10">تقديم 10 ثوانٍ</string>
+    <string name="iptv_player_speed">السرعة (%1$s)</string>
+    <string name="iptv_player_subtitles">الترجمة</string>
+    <string name="iptv_player_scale_fit">احتواء</string>
+    <string name="iptv_player_scale_fill">ملء</string>
+    <string name="iptv_player_scale_16_9">16:9</string>
+    <string name="iptv_player_scale_4_3">4:3</string>
+    <string name="iptv_player_stream_unreadable">تعذّر قراءة عنوان هذه القناة.</string>
+    <string name="iptv_player_not_signed_in">لم يتم تسجيل الدخول إلى خدمة التلفزيون بعد. افتح البث المباشر وسجّل الدخول ثم أعد المحاولة.</string>
+
+    <!-- Background-playback notification + Live TV alerts. -->
+    <string name="iptv_notif_paused">متوقف مؤقتًا</string>
+    <string name="iptv_notif_playing_background">قيد التشغيل في الخلفية</string>
+    <string name="iptv_notif_channel_playback">تشغيل IPTV</string>
+    <string name="iptv_notif_new_episode">حلقة جديدة</string>
+    <string name="iptv_notif_new_episodes">%1$d حلقات جديدة</string>
+    <string name="iptv_notif_new_movie">فيلم جديد</string>
+    <string name="iptv_notif_channel_content">حلقات وأفلام جديدة</string>
+    <string name="iptv_notif_channel_content_desc">حلقات جديدة من المسلسلات التي تتابعها، وأفلام مضافة حديثًا.</string>
+    <string name="iptv_notif_channel_matches">مباريات كرة القدم</string>
+    <string name="iptv_notif_channel_matches_desc">عندما تكون هناك مباراة على وشك البدء على قناة تشاهدها.</string>
+    <!-- App shell: overlay-permission prompts, the "already playing" dialog, backup/restore snackbars. -->
+    <string name="app_popup_needs_overlay">يحتاج المشغّل المنبثق إلى إذن «العرض فوق التطبيقات الأخرى»</string>
+    <string name="app_popup_allow_overlay">اسمح لـ NourTube بالعرض فوق التطبيقات الأخرى، ثم جرّب النافذة المنبثقة مرة أخرى</string>
+    <string name="app_screen_record_denied">تم رفض إذن تسجيل الشاشة</string>
+    <string name="app_restored_restarting">تمت الاستعادة — جارٍ إعادة تشغيل NourTube…</string>
+    <string name="app_restore_failed">فشلت الاستعادة</string>
+    <string name="app_backup_saved">تم حفظ النسخة الاحتياطية في التنزيلات باسم %1$s</string>
+    <string name="app_backup_failed">فشل النسخ الاحتياطي</string>
+    <string name="app_already_playing_title">هناك شيء قيد التشغيل بالفعل</string>
+    <string name="app_already_playing_body">هناك فيديو قيد التشغيل. ماذا تريد أن تفعل؟</string>
+    <string name="app_already_playing_named">«%1$s» قيد التشغيل. ماذا تريد أن تفعل؟</string>
+    <string name="app_play_now">تشغيل الآن</string>
+    <string name="app_keep_watching">متابعة المشاهدة</string>
+    <string name="app_add_to_queue">إضافة إلى قائمة الانتظار</string>
+
+    <!-- Settings sections and the bottom-bar / player-skin pickers. -->
+    <string name="settings_section_appearance">المظهر</string>
+    <string name="settings_section_notifications">الإشعارات</string>
+    <string name="settings_section_resolver">محلّل الروابط</string>
+    <string name="settings_section_live_scores">النتائج المباشرة</string>
+    <string name="settings_section_data_saver">موفّر البيانات</string>
+    <string name="settings_section_kids">وضع الأطفال</string>
+    <string name="settings_open_dashboard">فتح لوحة تحكم التطبيق المشترك</string>
+    <string name="settings_report_problem">الإبلاغ عن مشكلة</string>
+    <string name="settings_share_qr">المشاركة عبر رمز QR (بدون إنترنت)</string>
+    <string name="settings_share_install_qr">مشاركة NourTube (رمز تثبيت)</string>
+    <string name="settings_check_updates">التحقق من التحديثات</string>
+    <string name="settings_player_design">تصميم المشغّل</string>
+    <string name="settings_player_design_note">كل المشغّلات تستخدم تخطيط أزرار NourTube (تكرار · السابق · تشغيل · التالي · عشوائي). هذا الخيار يحدد اللون، في البث المباشر والأفلام والمسلسلات ويوتيوب على حد سواء.</string>
+    <string name="settings_alerts_just_now">الآن</string>
+    <string name="settings_alerts_minutes_ago">قبل %1$d دقيقة</string>
+    <string name="settings_alerts_last_checked">آخر فحص %1$s — %2$s</string>
+    <string name="settings_alerts_not_checked">لم يتم الفحص بعد — اضغط «افحص الآن»</string>
+    <string name="settings_check_now">افحص الآن</string>
+    <string name="settings_resolver_placeholder">https://your-cobalt-instance.example</string>
+    <string name="settings_football_key_label">مفتاح API-Football ‏(api-sports.io)</string>
+    <string name="settings_football_key_placeholder">مُستحسن — الباقة المجانية تغطي مصر</string>
+    <string name="settings_sportsdb_key_label">مفتاح TheSportsDB على Patreon</string>
+    <string name="settings_sportsdb_key_placeholder">مزوّد بديل</string>
+    <string name="settings_scores_api_football">يتم استخدام API-Football. النتائج المباشرة مفعّلة. تسمح باقته المجانية بـ 100 طلب يوميًا يتشاركها كل مستخدمي هذه النسخة، لذلك يتم تخزين الجدول مؤقتًا.</string>
+    <string name="settings_scores_sportsdb">يتم استخدام TheSportsDB. النتائج المباشرة مفعّلة.</string>
+    <string name="settings_scores_no_key">لا يوجد مفتاح بعد، لذا يعتمد الجدول على الباقة المجانية من TheSportsDB — والتي تعيد مباراتين فقط يوميًا على مستوى العالم. مفتاح api-sports.io المجاني يحل ذلك ويغطي الدوري المصري. أي من المفتاحين يفعّل النتائج المباشرة أيضًا.</string>
+    <string name="settings_goal_alerts">تنبيهات الأهداف للفرق التي أتابعها</string>
+    <string name="settings_goal_alerts_note">الفرق التي تتابعها فقط، وليس البطولات بأكملها — تنبيه هدف لكل مباراة في دوري الأبطال سيكون مزعجًا. تعمل الفحوصات فقط أثناء إحدى مبارياتك.</string>
+    <string name="settings_wrong_pin">الرمز غير صحيح</string>
+    <string name="settings_pin_length">استخدم من 4 إلى 8 أرقام</string>
+
+    <!-- Bottom-bar styles (Settings ▸ Appearance ▸ Bottom bar style). -->
+    <string name="nav_style_aurora">أفق الشفق — شروق خلف التبويب</string>
+    <string name="nav_style_lightbox">حروف مضيئة — N O U R تضيء</string>
+    <string name="nav_style_thread">خيط نور — «نور» تتوهّج ويتجمّع الضوء</string>
+    <string name="nav_style_marquee">لافتة NOUR — شريط حروف سينمائي</string>
+    <string name="nav_style_ember">خط الجمر — الحرف ينزلق</string>
+    <string name="nav_style_filament">مصابيح الفتيل — الحروف تتوهّج</string>
+
+    <!-- Player skins. -->
+    <string name="player_skin_classic">كلاسيكي</string>
+    <string name="player_skin_neon">نيون</string>
+    <string name="player_skin_glass">زجاجي</string>
+    <string name="player_skin_sunset">غروب</string>
+    <string name="player_skin_music">موسيقى</string>
+
+    <!-- Account sheet. -->
+    <string name="account_guest">ضيف</string>
+    <string name="account_vip_settings">إعدادات VIP</string>
+    <string name="account_downloads">التنزيلات</string>
+    <string name="account_backup">نسخ بياناتي احتياطيًا</string>
+    <string name="account_backup_note">يحفظ الاشتراكات والسجل وبيانات دخول IPTV والمفضلة في مجلد التنزيلات</string>
+    <string name="account_restore">الاستعادة من نسخة احتياطية</string>
+    <string name="account_restore_note">اختر ملف نسخة احتياطية من NourTube — يعيد التطبيق تشغيل نفسه بعد الاستعادة</string>
+
+    <!-- Crash report dialog. -->
+    <string name="crash_title">أُغلق NourTube بشكل غير متوقع</string>
+    <string name="crash_body">هذا بالضبط ما حدث، من التشغيل السابق. انسخه وأرسله — فهو ما يجعل إصلاح العطل ممكنًا.\n\n</string>
+    <string name="crash_copy">نسخ · Copy</string>
+    <string name="crash_close">إغلاق</string>
+
+    <!-- Links and Shared. -->
+    <string name="links_added">تمت الإضافة: %1$s</string>
+    <string name="links_paste_label">الصق رابط فيديو</string>
+    <string name="links_paste_placeholder">تيك توك، فيسبوك، إنستجرام، إكس، أو أي صفحة عامة</string>
+    <string name="links_paste_from_clipboard">لصق من الحافظة</string>
+    <string name="links_add">إضافة</string>
+    <string name="links_note">كل ما هنا يُشغَّل في مشغّل NourTube المعتاد، ويمكن إضافته إلى قائمة الانتظار مع يوتيوب و IPTV.</string>
+    <string name="links_empty">لم تتم مشاركة شيء بعد. الصق رابطًا بالأعلى، أو اضغط «مشاركة» في تطبيق آخر واختر NourTube.</string>
+    <string name="links_whatsapp_status">حالات واتساب على هذا الجهاز</string>
+    <string name="links_whatsapp_note">الملفات المحفوظة بالفعل على هاتفك فقط، من المجلدات التي سمحت بها.</string>
+    <string name="links_source_video">فيديو %1$s</string>
+    <string name="links_badge_watched">تمت المشاهدة</string>
+    <string name="links_badge_new">جديد</string>
+    <string name="links_badge_unwatched">لم تتم المشاهدة</string>
+    <string name="links_downloading">جارٍ التنزيل…</string>
+    <string name="links_add_to_queue">إضافة إلى قائمة الانتظار</string>
+    <string name="links_more">المزيد</string>
+    <string name="links_already_downloading">جارٍ التنزيل بالفعل</string>
+    <string name="links_download">تنزيل</string>
+    <string name="links_download_part">تنزيل جزء…</string>
+    <string name="links_download_part_hint">افتح الفيديو واستخدم أداة القص في المشغّل لاختيار البداية والنهاية.</string>
+    <string name="links_mark_unwatched">وضع علامة «لم تتم مشاهدته»</string>
+    <string name="links_remove">إزالة من القائمة</string>
+    <string name="links_waiting_for_wifi">في انتظار Wi-Fi: التنزيل عبر بيانات الجوال متوقف في الخدمات ▸ موفّر البيانات.</string>
+
+    <!-- TikTok tab. -->
+    <string name="tiktok_for_you">مختارة لك</string>
+    <string name="tiktok_favorites">المفضلة</string>
+    <string name="tiktok_links">الروابط</string>
+    <string name="tiktok_whatsapp_saver">حافظ حالات واتساب</string>
+    <string name="tiktok_search">بحث</string>
+    <string name="tiktok_search_placeholder">ابحث في تيك توك، أو الصق أي رابط فيديو</string>
+    <string name="tiktok_go">انتقال</string>
+    <string name="tiktok_note">ابحث في تيك توك بكلمة أو @مستخدم أو #وسم. روابط تيك توك وفيسبوك وإكس وأي موقع عام تُشغَّل وتُنزَّل هنا.</string>
+    <string name="tiktok_play">تشغيل</string>
+    <string name="tiktok_pause">إيقاف مؤقت</string>
+    <string name="tiktok_favorite">إضافة إلى المفضلة</string>
+    <string name="tiktok_download">تنزيل</string>
+    <string name="tiktok_share">مشاركة</string>
+
+    <!-- Onboarding. -->
+    <string name="onboarding_title">تسجيل الدخول إلى NourTube</string>
+    <string name="onboarding_no_picker">منتقي حسابات Google غير متاح على هذا الجهاز — أدخل اسمك بالأسفل بدلًا من ذلك.</string>
+    <string name="onboarding_google">تسجيل الدخول عبر Google</string>
+    <string name="onboarding_your_name">اسمك</string>
+    <string name="onboarding_continue">متابعة</string>
+    <string name="onboarding_skip">تخطٍّ</string>
+
+    <!-- Report a problem. -->
+    <string name="feedback_sent">شكرًا — تم إرسال بلاغك</string>
+    <string name="feedback_failed">تعذّر الإرسال — تحقق من اتصالك وأعد المحاولة</string>
+    <string name="feedback_title">الإبلاغ عن مشكلة</string>
+    <!-- Data saver: the mobile-data quality ceiling. -->
+    <string name="quality_low_360">منخفضة — 360p (أقل استهلاك)</string>
+    <string name="quality_sd_480">عادية — 480p</string>
+    <string name="quality_hd_720">عالية — 720p</string>
+    <string name="quality_unlimited">بلا حد (الجودة الكاملة)</string>
+
+    <!-- Nour TV (free public playlists). -->
+    <string name="nourtv_title">نور تيفي</string>
+    <string name="nourtv_live_tv">البث المباشر</string>
+    <string name="nourtv_live_event">حدث مباشر</string>
+    <string name="nourtv_note">قنوات مباشرة مجانية ومفتوحة — بدون حساب. لقنواتك المدفوعة (beIN، الرياضة…) استورد اشتراك IPTV الخاص بك بالأسفل — بدون كتابة.</string>
+    <string name="nourtv_favorites">المفضلة</string>
+    <string name="nourtv_recently_watched">شوهدت مؤخرًا</string>
+    <string name="nourtv_my_playlists">قوائمي</string>
+    <string name="nourtv_channels">القنوات</string>
+    <string name="nourtv_remove_playlist">إزالة القائمة</string>
+    <string name="nourtv_import_title">استيراد قنواتي من اشتراكي</string>
+    <string name="nourtv_import_note">يستخدم بيانات دخول IPTV المحفوظة — بضغطة واحدة وبدون رابط</string>
+    <string name="nourtv_add_playlist_title">أضف قائمتك الخاصة (رابط M3U)</string>
+    <string name="nourtv_add_playlist">إضافة قائمة</string>
+    <string name="nourtv_add_playlist_note">الصق أي رابط قائمة M3U/M3U8 يحق لك استخدامه — مزوّد مجاني، أو تصدير M3U من اشتراك IPTV الخاص بك.</string>
+    <string name="nourtv_name_optional">الاسم (اختياري)</string>
+    <string name="nourtv_playlist_url">رابط القائمة</string>
+    <string name="nourtv_add">إضافة</string>
+    <string name="nourtv_cancel">إلغاء</string>
+    <string name="nourtv_search_channels">ابحث في القنوات</string>
+    <string name="nourtv_no_channels_match">لا توجد قنوات تطابق «%1$s»</string>
+    <string name="nourtv_list_gone">لم تعد هذه القائمة متاحة.</string>
+    <string name="nourtv_load_failed">تعذّر تحميل هذه القائمة. القوائم العامة المجانية تتغير باستمرار — تحقق من اتصالك وأعد المحاولة، أو أضف قائمة تعمل من شاشة القوائم.</string>
+    <string name="nourtv_sign_in_first">سجّل الدخول إلى خادم IPTV من تبويب البث المباشر أولًا، ثم استورد.</string>
+
+    <!-- Football (live scores). -->
+    <string name="fb_requests_left">تبقّى %1$d طلب API اليوم (يُعاد الضبط منتصف ليل UTC)</string>
+    <string name="fb_refresh">تحديث</string>
+    <string name="fb_show_all">عرض الكل</string>
+    <string name="fb_vs">ضد</string>
+    <string name="fb_score">%1$s - %2$s</string>
+    <string name="fb_live_minute">مباشر %1$s’</string>
+    <string name="fb_live">مباشر</string>
+    <string name="fb_half_time">الشوط الأول</string>
+    <string name="fb_full_time">انتهت المباراة</string>
+    <string name="fb_postponed">مؤجلة</string>
+    <string name="fb_match_title">%1$s ضد %2$s</string>
+    <string name="fb_no_channel_match">لا يبدو أن أيًا من قنواتك تنقل هذه المباراة. تصفّح قنوات الرياضة لديك، أو استورد اشتراك IPTV يتضمنها.</string>
+    <string name="fb_most_likely_on">الأرجح على:</string>
+    <string name="fb_browse_sports">تصفّح قنوات الرياضة</string>
+    <string name="fb_head_to_head">المواجهات المباشرة</string>
+    <string name="fb_table">جدول الترتيب</string>
+    <string name="fb_loading_match">جارٍ تحميل تفاصيل المباراة…</string>
+    <string name="fb_ht">ش١</string>
+    <string name="fb_ft">انتهت</string>
+    <string name="fb_postponed_short">مؤجلة</string>
+    <string name="fb_watch_on_channels">شاهدها على قنواتك</string>
+    <string name="fb_no_channel_match_short">لا يبدو أن أيًا من قنواتك تنقل هذه المباراة. تصفّح تصنيف الرياضة للبحث بنفسك.</string>
+    <string name="fb_browse_sports_short">تصفّح الرياضة</string>
+    <string name="fb_col_team">الفريق</string>
+    <string name="fb_follow">متابعة</string>
+    <string name="fb_unfollow">إلغاء المتابعة</string>
+    <string name="fb_next_match">المباراة القادمة</string>
+    <string name="fb_last_matches">آخر المباريات</string>
+    <string name="fb_loading_team">جارٍ تحميل الفريق…</string>
+    <string name="fb_back">رجوع</string>
+    <string name="fb_not_on_free_plan">غير متاح في الباقة المجانية</string>
+    <string name="fb_free_plan_note">المباريات والنتائج والمواجهات المباشرة تعمل كالمعتاد.</string>
+    <string name="fb_quota_used">نفدت حصة API المجانية لليوم (100 طلب). يُعاد ضبطها منتصف ليل UTC — الأيام التي فتحتها بالفعل تعمل لأنها محفوظة مؤقتًا.</string>
+    <string name="fb_sportsdb_limited">مفتاح TheSportsDB المجاني يعيد مباراتين فقط يوميًا عالميًا — هذا حد مصدر البيانات وليس قائمة متابعتك. أضف مفتاح api-sports.io مجاني من الإعدادات ▸ النتائج المباشرة للحصول على الجدول الكامل.</string>
+    <string name="fb_live_needs_key">النتائج اللحظية تحتاج مفتاح api-sports.io. أضفه من الإعدادات ▸ النتائج المباشرة.</string>
+    <string name="fb_no_live_now">لا توجد مباريات تُلعب الآن.</string>
+    <string name="fb_no_matches_day">لا توجد مباريات مدرجة في هذا اليوم.</string>
+    <string name="fb_no_followed_matches">لا توجد مباريات في هذا اليوم لما تتابعه. اضغط «عرض الكل» لرؤية كل ما في الجدول.</string>
+    <string name="fb_day_yesterday">أمس</string>
+    <string name="fb_day_today">اليوم</string>
+    <string name="fb_day_tomorrow">غدًا</string>
+    <string name="fb_goals_channel">الأهداف</string>
+    <string name="fb_goals_channel_desc">أهداف في مباريات الفرق التي تتابعها</string>
+    <string name="fb_goal_title">⚽ هدف%1$s</string>
+    <string name="fb_goal_body">%1$s %2$s - %3$s %4$s</string>
+
+    <!-- QR transfer (screen-to-camera / Wi-Fi handoff) and the install QR. -->
+    <string name="qr_send">إرسال</string>
+    <string name="qr_receive">استقبال</string>
+    <string name="qr_send_something_else">إرسال شيء آخر</string>
+    <string name="qr_my_setup">إعداداتي</string>
+    <string name="qr_any_file">أي ملف</string>
+    <string name="qr_fast_transfer">نقل سريع عبر Wi-Fi</string>
+    <string name="qr_name_and_size">%1$s · %2$s</string>
+    <string name="qr_transfer_code">رمز النقل</string>
+    <string name="qr_sent">تم الإرسال ✔</string>
+    <string name="qr_sent_to">تم الإرسال إلى %1$d أشخاص ✔</string>
+    <string name="qr_code_still_works">الرمز ما زال يعمل — يمكن لأي شخص آخر مسحه أيضًا. غادر هذه الشاشة للإيقاف.</string>
+    <string name="qr_progress_of">%1$s من %2$s</string>
+    <string name="qr_scan_once">امسح هذا مرة واحدة بالهاتف الآخر — بعدها يمكنك ترك الهاتفين. أي شخص على نفس شبكة Wi-Fi يمكنه مسحه، فيأخذه عدة أشخاص معًا.</string>
+    <string name="qr_downloading_wifi">جارٍ التنزيل عبر Wi-Fi</string>
+    <string name="qr_put_phones_down">يمكنك ترك الهاتفين الآن.</string>
+    <string name="qr_speed_steady">ثابت — الأكثر موثوقية</string>
+    <string name="qr_speed_normal">عادي</string>
+    <string name="qr_speed_fast">سريع — فقط إذا كان يواكب</string>
+    <string name="qr_size_and_blocks">%1$s · %2$d كتلة</string>
+    <string name="qr_frame">إطار QR رقم %1$d</string>
+    <string name="qr_point_camera">وجّه كاميرا الهاتف الآخر إلى هذه الشاشة وأبقِ الاثنين ثابتين — إسنادهما إلى شيء أفضل بكثير من حملهما.</string>
+    <string name="qr_sending_frame">جارٍ الإرسال — إطار %1$d</string>
+    <string name="qr_blocks_progress">%1$d / %2$d كتلة · %3$d إطار مقروء</string>
+    <string name="qr_barely_reading">بالكاد تُقرأ الشاشة — اقترب حتى يملأ الرمز معظم المعاينة، واضبط المُرسِل على «ثابت».</string>
+    <string name="qr_received">تم استلام %1$s</string>
+    <string name="qr_point_this_camera">وجّه هذه الكاميرا إلى شاشة QR في الهاتف الآخر. أبقِ الاثنين ثابتين — إسنادهما إلى شيء أفضل بكثير من حملهما.</string>
+    <string name="qr_camera_needed">الاستقبال يحتاج الكاميرا — فهي الطريقة التي يصل بها الملف. لا يتم رفع أي شيء ولا تُستخدم أي شبكة.</string>
+    <string name="qr_allow_camera">السماح بالكاميرا</string>
+    <string name="qr_install_title">مشاركة NourTube</string>
+    <string name="qr_install_note">وجّه كاميرا أي هاتف إلى أحد هذه الرموز فيبدأ تنزيل التطبيق فورًا. تظل الرموز صالحة دائمًا — فهي تعطي أحدث إصدار، فلا تحتاج رمزًا جديدًا أبدًا.</string>
+    <string name="qr_install_permission_note">سيطلب الهاتف إذنًا بالتثبيت من هذا المصدر — وهذا طبيعي لتطبيق ليس على متجر Play، ويُسمح به مرة واحدة فقط.</string>
+    <string name="qr_install_code_cd">رمز QR لتثبيت %1$s</string>
+    <string name="qr_share_failed">تعذّر تجهيز الصورة.</string>
+    <!-- WhatsApp saver. -->
+    <string name="wa_title">حافظ واتساب</string>
+    <string name="wa_back">رجوع</string>
+    <string name="wa_refresh">تحديث</string>
+    <string name="wa_save_all">حفظ الكل</string>
+    <string name="wa_share_via">مشاركة عبر</string>
+    <string name="wa_tab_statuses">الحالات</string>
+    <string name="wa_tab_chats">من المحادثات</string>
+    <string name="wa_tab_text">النصوص</string>
+    <string name="wa_copied">تم النسخ إلى الحافظة</string>
+    <string name="wa_find_media">دع NourTube يعثر على وسائط %1$s المحفوظة</string>
+    <string name="wa_all_files_note">فعّل «السماح بإدارة كل الملفات»، وسيعثر NourTube على مجلدات الحالات والمحادثات بنفسه — بلا بحث عن مجلد. في الشاشة التالية فعّل المفتاح ثم ارجع.</string>
+    <string name="wa_allow_access">السماح بالوصول</string>
+    <string name="wa_pick_folder">أو اختر المجلد يدويًا</string>
+    <string name="wa_no_statuses">لا توجد حالات الآن. افتح %1$s وشاهد بعضها — تظهر هنا بعد مشاهدتها، ويحذفها %1$s بعد نحو يوم.</string>
+    <string name="wa_no_chat_media">لا توجد صور أو فيديوهات من محادثات %1$s بعد. كل ما تستقبله ويحفظه %1$s على هاتفك يظهر هنا.</string>
+    <string name="wa_video">فيديو</string>
+    <string name="wa_save_item">حفظ %1$s</string>
+    <string name="wa_close">إغلاق</string>
+    <string name="wa_page_of">%1$d / %2$d</string>
+    <string name="wa_saving">جارٍ الحفظ…</string>
+    <string name="wa_download">تنزيل</string>
+    <string name="wa_share">مشاركة</string>
+    <string name="wa_extract_text">استخراج النص</string>
+    <string name="wa_text_from_photo">نص من الصورة</string>
+    <string name="wa_reading_text">جارٍ قراءة النص…</string>
+    <string name="wa_no_text_found">لم يتم العثور على نص مقروء في هذه الصورة.</string>
+    <string name="wa_copy">نسخ</string>
+    <string name="wa_ok">حسنًا</string>
+    <string name="wa_text_capture_on">التقاط النص مفعّل. افتح حالة نصية في واتساب واقرأها — ستظهر هنا لنسخها أو مشاركتها. واتساب لا يحفظ الحالات النصية كملفات، لذا يقرأها هذا من الشاشة وقد يفوته أحيانًا شيء أو يلتقط نصًا آخر.</string>
+    <string name="wa_clear_all">مسح الكل</string>
+    <string name="wa_delete">حذف</string>
+    <string name="wa_enable_title">حفظ حالات واتساب النصية</string>
+    <string name="wa_enable_note">واتساب لا يحفظ الحالات النصية كملفات، لذا لا يمكن لـ NourTube إلا قراءتها من الشاشة أثناء عرضك لها. فعّل خدمة الوصول «نور تيوب — حافظ الحالات النصية في واتساب»، ثم افتح حالة نصية في واتساب. لا يتم رفع أي شيء، ويمكنك إيقافها في أي وقت.</string>
+    <string name="wa_enable_button">تفعيل التقاط النص</string>
+    <string name="wa_folder_unreadable">تعذّرت قراءة هذا المجلد. اختر المجلد داخل التخزين الداخلي.</string>
+    <string name="wa_wrong_folder">تم منح %1$s، لكن المطلوب %2$s (أو مجلد أعلى منه).</string>
+    <string name="wa_saved_to_gallery">تم الحفظ في معرض الصور</string>
+    <string name="wa_saved_count">تم حفظ %1$d في معرض الصور</string>
+    <string name="wa_saved_failed_suffix">· تعذّر حفظ %1$d</string>
+    <string name="wa_share_failed">تعذّر تجهيز هذا للمشاركة. ربما انتهت صلاحية الحالة.</string>
+
+    <!-- Update checks and the forced-update gate. -->
+    <string name="upd_checking">جارٍ التحقق من التحديثات…</string>
+    <string name="upd_up_to_date">أنت على أحدث إصدار.</string>
+    <string name="upd_check_failed">تعذّر التحقق الآن. أعد المحاولة لاحقًا.</string>
+    <string name="upd_available">يتوفر تحديث</string>
+    <string name="upd_update_now">حدّث الآن</string>
+    <string name="upd_later">لاحقًا</string>
+    <string name="upd_downloading">جارٍ تنزيل التحديث…</string>
+    <string name="upd_percent">%1$d%%</string>
+    <string name="upd_ok">حسنًا</string>
+    <string name="upd_required">التحديث مطلوب</string>
+    <string name="upd_download_failed">فشل التنزيل. تحقق من اتصالك وأعد المحاولة.</string>
+    <string name="upd_downloading_pct">جارٍ التنزيل…%1$s</string>
+    <string name="upd_retry">إعادة المحاولة</string>
+    <string name="upd_download_install">تنزيل وتثبيت</string>
+    <string name="upd_open_browser">تنزيل في المتصفح</string>
+    <string name="upd_exit">خروج</string>
+
+    <!-- Owner-only shared-app dashboard. -->
+    <string name="dash_title">لوحة تحكم التطبيق المشترك</string>
+    <string name="dash_back">رجوع</string>
+    <string name="dash_refresh">تحديث</string>
+    <string name="dash_load_failed">تعذّر تحميل اللوحة. تحقق من اتصالك واسحب للتحديث.</string>
+    <string name="dash_installs">عمليات التثبيت</string>
+    <string name="dash_active_now">نشط الآن</string>
+    <string name="dash_users">المستخدمون</string>
+    <string name="dash_no_users">لم يفتح أحد التطبيق المشترك بعد.</string>
+    <string name="dash_no_name">(بدون اسم)</string>
+    <string name="dash_top_channels">أفضل القنوات</string>
+    <string name="dash_no_channels">لم تُضف أي قناة إلى المفضلة بعد.</string>
+    <string name="dash_trending_topics">المواضيع الرائجة</string>
+    <string name="dash_reports">بلاغات المشاكل (%1$d)</string>
+    <string name="dash_one_user">مستخدم واحد</string>
+    <string name="dash_users_count">%1$d مستخدمين</string>
+    <string name="dash_screenshot">لقطة شاشة</string>
+    <string name="dash_just_now">الآن</string>
+    <string name="dash_minutes_ago">قبل %1$d دقيقة</string>
+    <string name="dash_hours_ago">قبل %1$d ساعة</string>
+    <string name="dash_days_ago">قبل %1$d يوم</string>
+    <!-- Browser tab. -->
+    <string name="br_vpn_denied">تم رفض إذن VPN</string>
+    <string name="br_imported_config">إعداد مستورد</string>
+    <string name="br_ovpn_read_failed">تعذّرت قراءة ملف ‎.ovpn</string>
+    <string name="br_no_pullable_video">لا يوجد فيديو قابل للسحب في هذه الصفحة — استخدم تسجيل الشاشة لهذا الموقع</string>
+    <string name="br_youtube_use_player">بالنسبة ليوتيوب، افتحه في المشغّل واستخدم زر التنزيل فيه</string>
+    <string name="br_default_download_title">تنزيل NourTube</string>
+    <string name="br_downloading">جارٍ التنزيل… سيظهر في معرض الصور</string>
+    <string name="br_no_media_url">لم يتم العثور على رابط الفيديو بعد — دعه يعمل لحظة ثم أعد المحاولة (أو استخدم تسجيل الشاشة)</string>
+    <string name="br_share_link">مشاركة الرابط</string>
+    <string name="br_private_tab">تبويب خاص</string>
+    <string name="br_secure">آمن</string>
+    <string name="br_not_secure">غير آمن</string>
+    <string name="br_search_or_type">ابحث أو اكتب رابطًا</string>
+    <string name="br_stop_loading">إيقاف التحميل</string>
+    <string name="br_reload">إعادة تحميل</string>
+    <string name="br_menu">القائمة</string>
+    <string name="br_close_address_bar">إغلاق شريط العنوان</string>
+    <string name="br_clear">مسح</string>
+    <string name="br_private_tab_note">تبويب خاص — لا تُحفظ هذه الصفحة في السجل، وتُمسح ملفات تعريف الارتباط الخاصة بها عند إغلاق آخر تبويب خاص.</string>
+    <string name="br_top_sites">المواقع الأكثر زيارة</string>
+    <string name="br_unpin">إلغاء التثبيت</string>
+    <string name="br_pin_first">تثبيت في المقدمة</string>
+    <string name="br_remove">إزالة</string>
+    <string name="br_add_a_site">إضافة موقع</string>
+    <string name="br_add">إضافة</string>
+    <string name="br_pick_up_where">تابع من حيث توقفت</string>
+    <string name="br_tabs">التبويبات</string>
+    <string name="br_private">خاص</string>
+    <string name="br_tab_count">%1$s · %2$d</string>
+    <string name="br_new_tab">تبويب جديد</string>
+    <string name="br_close_tab">إغلاق التبويب</string>
+    <string name="br_close_all_tabs">إغلاق كل التبويبات</string>
+    <string name="br_back_to_page">العودة إلى الصفحة</string>
+    <string name="br_back">رجوع</string>
+    <string name="br_forward">للأمام</string>
+    <string name="br_home_page">الصفحة الرئيسية</string>
+    <string name="br_find_in_page">بحث في الصفحة</string>
+    <string name="br_find_counter">%1$d/%2$d</string>
+    <string name="br_previous_match">النتيجة السابقة</string>
+    <string name="br_next_match">النتيجة التالية</string>
+    <string name="br_close_find">إغلاق البحث</string>
+    <string name="br_video_on_page">فيديو في هذه الصفحة</string>
+    <string name="br_record_site">%1$s — سجّله</string>
+    <string name="br_media_found">تم العثور على وسائط</string>
+    <string name="br_play">تشغيل</string>
+    <string name="br_screen_record">تسجيل الشاشة</string>
+    <string name="br_download_this_video">تنزيل هذا الفيديو</string>
+    <string name="br_saved">محفوظ</string>
+    <string name="br_save">حفظ</string>
+    <string name="br_share">مشاركة</string>
+    <string name="br_play_here">تشغيل هنا</string>
+    <string name="br_download">تنزيل</string>
+    <string name="br_stop">إيقاف</string>
+    <string name="br_record">تسجيل</string>
+    <string name="br_new_private_tab">تبويب خاص جديد</string>
+    <string name="br_lock_screen">قفل الشاشة</string>
+    <string name="br_desktop_site">إصدار سطح المكتب</string>
+    <string name="br_vpn">VPN</string>
+    <string name="br_vpn_connected">متصل</string>
+    <string name="br_vpn_connecting">جارٍ الاتصال…</string>
+    <string name="br_vpn_not_connected">غير متصل</string>
+    <string name="br_bookmarks_history">المفضلة والسجل</string>
+    <string name="br_clear_data">مسح بيانات التصفح</string>
+    <string name="br_clear_data_note">السجل والاختصارات وملفات تعريف الارتباط والذاكرة المؤقتة</string>
+    <string name="br_private_cookie_note">التبويبات الخاصة لا تُحفظ في السجل. تُمسح ملفات تعريف الارتباط التي تنشئها عند إغلاق آخر تبويب خاص — لا يستطيع WebView في أندرويد منحها مخزنًا منفصلًا في إصدار هذا الهاتف.</string>
+    <string name="br_bookmarks">المفضلة</string>
+    <string name="br_no_bookmarks">لم يُحفظ شيء بعد — اضغط «حفظ» من القائمة في أي صفحة.</string>
+    <string name="br_remove_bookmark">إزالة من المفضلة</string>
+    <string name="br_history">السجل</string>
+    <string name="br_disconnect">قطع الاتصال</string>
+    <string name="br_connection_log">سجل الاتصال</string>
+    <string name="br_copy">نسخ</string>
+    <string name="br_log_note">إذا لم يتصل، انسخ هذا وأرسله — فهو يوضح بالضبط ما الذي فشل.</string>
+    <string name="br_vpn_gate_note">الخوادم المجانية تأتي من VPN Gate، وهي قائمة ترحيل عامة تديرها جامعة تسوكوبا. يديرها متطوعون، ومعظمهم في شرق آسيا — لذا فالقائمة في معظمها اليابان وكوريا، ولا توجد فيها مصر أو أي دولة عربية إطلاقًا. للحصول على مخرج مصري تحتاج مزوّدًا مدفوعًا؛ استخدم «استيراد ملف ‎.ovpn» بالأسفل مع الملف الذي يعطونه لك.</string>
+    <string name="br_import_ovpn">استيراد ملف ‎.ovpn</string>
+    <string name="br_import_ovpn_note">أي إعداد OpenVPN يعمل — مُصدَّر من تطبيق VPN آخر، أو من مزوّد مدفوع.</string>
+    <string name="br_pick_ovpn">اختر ملف ‎.ovpn</string>
+    <string name="br_paste_ovpn">الصق إعداد ‎.ovpn هنا…</string>
+    <string name="br_pasted_config">إعداد ملصوق</string>
+    <string name="br_connect_pasted">الاتصال بالإعداد الملصوق</string>
+    <string name="br_fetching_servers">جارٍ جلب قائمة الخوادم… إنه ملف كبير، لذا يستغرق التحميل الأول بضع ثوانٍ. بعدها يكون فوريًا لمدة 15 دقيقة.</string>
+    <string name="br_servers_failed">تعذّر تحميل قائمة الخوادم.</string>
+    <string name="br_retry">إعادة المحاولة</string>
+
+    <!-- Welcome tour (first launch) — the shared parts; the feature list itself is already bilingual. -->
+    <string name="welcome_title">أهلًا بك في NourTube</string>
+    <string name="welcome_subtitle">كل ما تشاهده في تطبيق واحد — بلا إعلانات وبلا حسابات.</string>
+    <string name="welcome_cta">ابدأ</string>
+
+    <!-- Services hub. -->
+    <string name="services_card_cd">%1$s. %2$s</string>
+    <!-- Install-QR share sheet. -->
+    <string name="qr_install_share_text">امسح هذا لتثبيت %1$s</string>
+    <string name="qr_install_share_title">مشاركة %1$s</string>
+    <string name="qr_install_no_share_app">لا يوجد تطبيق للمشاركة معه.</string>
+    <string name="qr_install_send_code">إرسال الرمز</string>
+    <!-- TikTok tab empty states. -->
+    <string name="tiktok_empty_search">ابحث في تيك توك بكلمة أو @مستخدم أو #وسم — أو الصق رابط فيديو من تيك توك أو فيسبوك أو إكس أو أي موقع عام لتشغيله وتنزيله.\n\nتنزيلات تيك توك تأتي بدون العلامة المائية. اضغط «مختارة لك» للحصول على خلاصة رائجة.</string>
+    <string name="tiktok_empty_favorites">لا توجد مفضلات بعد — اضغط على القلب في أي فيديو لحفظه.</string>
+    <string name="tiktok_empty_links">لا توجد مقاطع خارجية بعد.\n\nشارك فيديو من فيسبوك أو إنستجرام أو تيك توك أو إكس أو أي موقع عام إلى NourTube — أو الصق رابطه بالأعلى — فيُشغَّل هنا ويبقى محفوظًا للتشغيل والتنزيل.</string>
+    <string name="tiktok_empty_no_results">لم يتم العثور على نتائج — جرّب كلمات أخرى أو @مستخدم أو #وسم، أو الصق رابط فيديو لتشغيله وتنزيله بدون علامة مائية.</string>
+    <!-- Notification channels and the notifications the app posts outside the players. -->
+    <string name="notif_channel_updates">تحديثات التطبيق</string>
+    <string name="notif_channel_updates_desc">يخبرك عندما يصبح إصدار جديد من NourTube جاهزًا</string>
+    <string name="notif_update_title">يتوفر تحديث لـ NourTube</string>
+    <string name="notif_update_fallback">افتح NourTube للتحديث.</string>
+    <string name="notif_channel_new_videos">فيديوهات جديدة</string>
+    <string name="notif_channel_new_videos_desc">مقاطع جديدة من القنوات التي تشترك فيها</string>
+    <string name="notif_new_videos_summary">جديد من اشتراكاتك</string>
+    <string name="notif_new_videos_line">%1$s — %2$s</string>
+    <string name="notif_new_videos_title">%1$d فيديو جديد</string>
+    <string name="notif_new_videos_text">من القنوات التي تشترك فيها</string>
+    <string name="notif_recording_screen">جارٍ تسجيل الشاشة</string>
+    <string name="notif_playing_in_popup">قيد التشغيل في نافذة منبثقة</string>
+    <!-- Owner-only dashboard notifications. -->
+    <string name="dash_notif_channel">لوحة تحكم التطبيق المشترك</string>
+    <string name="dash_notif_channel_desc">مستخدمون جدد وقنوات رائجة في التطبيق المشترك.</string>
+    <string name="dash_notif_new_user">مستخدم جديد في التطبيق المشترك</string>
+    <string name="dash_notif_someone_opened">فتح أحدهم NourTube Shared</string>
+    <string name="dash_notif_name_opened">فتح %1$s تطبيق NourTube Shared</string>
+    <string name="dash_notif_trending">قناة رائجة</string>
+    <string name="dash_notif_trending_body">%1$s تحظى بشعبية — %2$d مستخدم. هل تستحق التضمين؟</string>
+    <string name="dash_notif_feedback">بلاغ مشكلة جديد</string>
+    <string name="dash_notif_no_description">(بدون وصف)</string>
+    <string name="dash_notif_feedback_body">%1$s\n— %2$s</string>
+    <!-- The last few app-owned labels. -->
+    <string name="feedback_back">رجوع</string>
+    <string name="feedback_describe">صف المشكلة…</string>
+    <string name="feedback_attached">لقطة شاشة مرفقة</string>
+    <string name="qr_install_send_link">إرسال الرابط</string>
+    <string name="nourtv_my_subscription">اشتراكي — %1$s</string>
+    <!-- v1.16.0 المكتبة > على هذا الهاتف / الفتح باستخدام NourTube -->
+    <string name="phone_media_title">على هذا الهاتف</string>
+    <string name="phone_media_search_hint">ابحث بالاسم</string>
+    <string name="phone_media_clear_search">مسح البحث</string>
+    <string name="phone_media_filter_all">الكل</string>
+    <string name="phone_media_filter_video">فيديوهات</string>
+    <string name="phone_media_filter_audio">صوتيات</string>
+    <string name="phone_media_internal_storage">ذاكرة الهاتف</string>
+    <string name="phone_media_folder_count">%1$d ملف</string>
+    <string name="phone_media_play_all">تشغيل الكل</string>
+    <string name="phone_media_shuffle">تشغيل عشوائي</string>
+    <string name="phone_media_play_next">تشغيل بعد الحالي</string>
+    <string name="phone_media_add_to_queue">إضافة إلى قائمة الانتظار</string>
+    <string name="phone_media_added_to_queue">تمت الإضافة إلى قائمة الانتظار</string>
+    <string name="phone_media_will_play_next">سيُشغَّل بعد الحالي</string>
+    <string name="phone_media_access_title">اسمح لـ NourTube برؤية الفيديوهات والصوتيات</string>
+    <string name="phone_media_access_body">NourTube يشغّل ملفاتك فقط، ولا يحذفها أو ينقلها أو يغيّرها أبداً.</string>
+    <string name="phone_media_grant">السماح بالوصول</string>
+    <string name="phone_media_empty">لا توجد فيديوهات أو صوتيات</string>
+    <string name="phone_media_no_results">لا توجد ملفات تطابق \"%1$s\"</string>
+    <string name="phone_media_more">خيارات أخرى</string>
+    <string name="phone_media_back">رجوع</string>
+    <string name="phone_media_open_failed">تعذّر فتح هذا الملف</string>
+    <!-- Share-sheet label of the .LinkDownloadShare alias. -->
+    <string name="share_label_link_download">تحميل (NourTube)</string>
+    <!-- Browser: download with quality choice + ad blocker. -->
+    <string name="br_download_quality">تحميل – اختيار الجودة</string>
+    <string name="br_download_quality_sub">أي فيديو في هذه الصفحة: يوتيوب، فيسبوك، إنستجرام، إكس…</string>
+    <string name="br_ad_block">حجب الإعلانات</string>
+    <string name="br_ad_block_sub">يمنع الإعلانات والنوافذ المنبثقة وأدوات التتبع من شبكات الإعلانات المعروفة</string>
+    <!-- Floating download bubble (Phase 6). -->
+    <string name="bubble_channel">فقاعة التحميل</string>
+    <string name="bubble_notification_title">فقاعة التحميل مفعّلة</string>
+    <string name="bubble_notification_text">انسخ رابط فيديو، ثم اضغط على الفقاعة لتحميله.</string>
+    <string name="bubble_turn_off">إيقاف</string>
+    <string name="bubble_no_link">انسخ رابط فيديو أولًا، ثم اضغط على الفقاعة.</string>
+    <string name="bubble_content_description">تحميل الرابط المنسوخ</string>
+    <!-- Videos & Downloads tab: downloader entries. -->
+    <string name="tiktok_download_tab">تحميل</string>
+    <string name="tiktok_download_manager">مدير التنزيلات</string>
+    <!-- Bottom-bar label of the "Videos &amp; Downloads" tab (the full name does not fit). -->
+    <string name="nav_tiktok_short">فيديوهات</string>
+    <string name="tiktok_paste_link">الصق رابط</string>
+    <string name="nourtv_welcome_title">أهلاً بك في نور TV</string>
+    <string name="nourtv_welcome_body">قنوات مباشرة مجانية من قوائم تشغيل عامة، مرتبة حسب الفئة. افتح قسماً واضغط على قناة لتشغيلها. يمكنك أيضاً إضافة قائمتك الخاصة.</string>
+    <string name="nourtv_welcome_ok">تمام</string>
+    <string name="tiktok_bg_channel">تشغيل المقاطع</string>
+    <string name="tiktok_bg_playing">قيد التشغيل في الخلفية</string>
+    <string name="tiktok_bg_paused">متوقف مؤقتًا</string>
+    <string name="tiktok_bg_pause">إيقاف مؤقت</string>
+    <string name="tiktok_bg_resume">استئناف</string>
+    <string name="tiktok_bg_stop">إغلاق</string>
+    <string name="iptv_live_badge">● مباشر</string>
+</resources>

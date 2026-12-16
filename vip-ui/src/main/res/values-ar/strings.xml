@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- VIP paywall and settings. -->
+    <string name="vip_locked_hint">لمشتركي VIP فقط — اضغط لفتح الميزة</string>
+    <string name="vip_unlock_title">فعّل NourTube VIP</string>
+    <string name="vip_current_tier">الباقة الحالية: %1$s</string>
+    <string name="vip_promo_code">رمز ترويجي</string>
+    <string name="vip_redeem">تفعيل</string>
+    <string name="vip_close">إغلاق</string>
+    <string name="vip_tier">الباقة: %1$s</string>
+    <string name="vip_source">المصدر: %1$s</string>
+    <string name="vip_expires">تنتهي في: %1$s</string>
+    <string name="vip_expires_never">أبدًا</string>
+    <string name="vip_unlocked_features">الميزات المفعّلة: %1$s</string>
+    <string name="vip_msg_unlocked">تم تفعيل VIP حتى %1$s</string>
+    <string name="vip_msg_failed">فشل: %1$s</string>
+    <string name="vip_msg_cancelled">أُلغي</string>
+</resources>

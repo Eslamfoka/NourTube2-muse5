@@ -1,0 +1,61 @@
+v1.11.4 (versionCode 69): the app stops killing itself, and the queue stops needing a screen
+
+Two owner reports in one message, two unrelated structural bugs. v1.11.3 (68) was written but never
+built or released, so its fixes ride along here and users go 67 -> 69.
+
+ForegroundServiceDidNotStartInTimeException (Android 12 / HONOR VNE-N41)
+-----------------------------------------------------------------------
+Nothing in NourTube starts PlaybackService as a foreground service. Media3 does, in two places it
+does not guarantee to follow up on -- confirmed against media3-session:1.4.1's bytecode rather than
+assumed:
+
+- DefaultActionFactory.createMediaActionPendingIntent builds the media notification's PLAY button
+  with PendingIntent.getForegroundService on API 26+.
+- a START_STICKY restart re-delivers a null intent and the system still expects startForeground().
+
+Media3 only calls startForeground() when shouldRunInForeground() holds -- playWhenReady && (READY ||
+BUFFERING) -- so a start that does not end in playback actually running leaves the promise unkept and
+Android kills the process. The realistic route on a phone: the notification outlives a finished or
+paused video, the googlevideo URL it holds has expired, the user taps play, prepare() drops straight
+to STATE_IDLE. The crash carries none of the app's own frames, which is why it read as random.
+
+This app is more exposed than most: SYSTEM_ALERT_WINDOW (the popup player) exempts it from Android
+12's background-FGS-start restriction, so the start is granted rather than refused -- and then has to
+be kept.
+
+PlaybackService now arms a 4.5s deadline on every onStartCommand and, if Media3 has not gone
+foreground by then, posts a placeholder itself and either stands down or holds for a slow stream. The
+rule is a pure function (foregroundStartOutcome, ForegroundStartGuard.kt) so it can be tested without
+an ActivityManager -- the same split PlaybackEndedGuard uses.
+
+Audited the other three foreground services: ScreenRecordService and PopupPlayerService already call
+startForeground first and unconditionally. IptvPlaybackService must build its session before its
+MediaStyle notification, so those two calls are wrapped -- a throw in either can no longer take the
+notification down with it.
+
+"I put a video in the queue list but after the running video finishes the next one not work"
+--------------------------------------------------------------------------------------------
+playbackEndedSignal() and PlaybackCommands.skipNext are MutableSharedFlow(replay = 0) emitted with
+tryEmit, which discards the value when nobody is collecting. PlaybackCommands' KDoc asserted the
+opposite, and :app was built on that assertion: both signals were collected only from LaunchedEffects
+inside NourTubeApp's Compose scaffold. So the queue advanced only while a composition existed --
+while this app plays in the background by design and EMUI destroys MainActivity eagerly under it.
+Round 20 had already moved this trigger once (player composable -> scaffold); the scaffold was still
+the wrong lifetime.
+
+QueueAdvanceTrigger, a @Singleton started from NourTubeApplication.onCreate, now owns both
+subscriptions for the life of the process. Starting the next video and navigating to it are separate:
+the advance always completes, and QueueAutoAdvancer.pendingNavigation publishes a request the shell
+opens the player on if a UI exists, ignored past 60s so reopening the app later does not hijack where
+the user landed. The advancer sits behind a Provider so cold start constructs none of its graph.
+
+Also fixed in the same path: connect() runs before playStream on every advance (playStream is a
+silent no-op on a disconnected MediaController -- a second, independent way for the next video not to
+play), and an advancing guard stops a video ending plus a skip-next tap from consuming two queue
+entries for one skip.
+
+Checked and deliberately unchanged: desktop has neither bug (no Android services, no play queue), and
+the IPTV queue advances from IptvPlayerScreen's Finished handler, which is correct there because IPTV
+playback is the screen -- the advance and the playback already share a lifetime.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

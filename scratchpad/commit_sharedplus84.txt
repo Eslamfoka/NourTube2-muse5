@@ -1,0 +1,42 @@
+release: promote shared and plus to v1.15.0 (84) — all three tracks now live
+
+The owner asked for shared and plus to get the same update as personal, so both
+were built at versionCode 84 and published the same day. The usual "hold shared
+until the owner approves" rule was satisfied by that explicit request.
+
+THE HAZARD, and why the order in publish_v1150_sharedplus.py matters: the
+shared/plus assets on the v1.15.0 release were the UNCHANGED v1.11.13 (77)
+binaries, attached earlier only so releases/latest/download/... kept resolving
+while their configs stayed at 77. Writing min_version_code 84 while a 77 binary
+sat behind that URL would have forced every install to download 77, install it,
+still be below 84, and block again — a loop with no escape from inside the app.
+So the binaries are replaced FIRST and the configs written LAST, and the script
+refuses to write a config whose upload did not return 201. It carries its own
+aapt2 gate too, independent of the shell wrapper that calls it.
+
+Shared and plus came from 77, not 83, so this single update also carries
+v1.12.0/v1.12.1/v1.13.0/v1.14.0. Their release notes are therefore NOT personal's
+text (message_v1150_sharedplus.py): they lead with the VPN fix and then say what
+else arrived. Plus's IPTV paragraph is written for someone using their OWN portal,
+since that build ships no bundled line and must not imply one.
+
+Verified from the server:
+  - update.json / update-shared.json / update-plus.json -> 84, 84, 84
+    (read via the contents API AND, once its cache expired, the raw URL the app
+    actually reads)
+  - all three latest/download URLs -> 200
+  - published shared/plus APKs re-downloaded and aapt2'd: versionCode='84',
+    1.15.0-shared / 1.15.0-plus, correct packages, SHA-256 identical to the
+    gated local builds (bfd0a642...c809 / 60454a9a...a8a1)
+  - RemoteUpdateConfig.blocks() against the live configs: 77 -> forced on both,
+    84 -> runs normally on all three
+
+NOTE for next time: raw.githubusercontent.com served the OLD value for several
+minutes after the write while the contents API already showed the new one. The
+app reads the raw URL, so a late prompt is expected, not a failed publish. Check
+the contents API before concluding anything went wrong.
+
+Gates: gradlew test 5,960 tests / 0 failures / 0 errors;
+assembleSharedRelease + assemblePlusRelease BUILD SUCCESSFUL (11m55s).
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

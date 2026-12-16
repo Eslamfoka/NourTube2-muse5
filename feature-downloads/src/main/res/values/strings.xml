@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Downloads: the per-video panel and the Download Manager screen. -->
+    <string name="dl_back">Back</string>
+    <string name="dl_manager_title">Download Manager</string>
+    <string name="dl_whatsapp_saver">WhatsApp saver</string>
+    <string name="dl_none_yet">No downloads yet.\nDownloads you start (videos, IPTV, external links) appear here.</string>
+    <string name="dl_kind_and_status">%1$s · %2$s</string>
+    <string name="dl_cancel">Cancel</string>
+    <string name="dl_remove">Remove</string>
+    <string name="dl_kind_video">Video</string>
+    <string name="dl_kind_audio">Audio</string>
+    <string name="dl_kind_stream">IPTV</string>
+    <string name="dl_kind_file">External</string>
+    <string name="dl_status_queued">Queued</string>
+    <string name="dl_status_downloading_pct">Downloading %1$d%%</string>
+    <string name="dl_status_downloading">Downloading…</string>
+    <string name="dl_status_saved">Saved</string>
+    <string name="dl_status_cancelled">Cancelled</string>
+    <string name="dl_status_failed">Failed</string>
+    <string name="dl_downloads">Downloads</string>
+    <string name="dl_manage">Manage</string>
+    <string name="dl_retry">Retry</string>
+    <!-- Download from a link (yt-dlp engine). -->
+    <string name="ytdl_title">Download from a link</string>
+    <string name="ytdl_hint">Paste a video link</string>
+    <string name="ytdl_paste">Paste</string>
+    <string name="ytdl_analyze">Check link</string>
+    <string name="ytdl_analyzing">Checking the link…</string>
+    <string name="ytdl_idle_hint">Paste or share a public video link from almost any site (YouTube, Facebook, Instagram, TikTok, X and many more), then pick a quality.</string>
+    <string name="ytdl_pick_quality">Pick a quality</string>
+    <string name="ytdl_download">Download</string>
+    <string name="ytdl_download_started">Download started: %1$s</string>
+    <string name="ytdl_update_engine">Update engine</string>
+    <string name="ytdl_engine_updated">Engine updated to %1$s</string>
+    <string name="ytdl_engine_current">The engine is already up to date</string>
+    <string name="ytdl_engine_update_failed">Couldn’t update the engine. Check your connection.</string>
+    <string name="ytdl_copy_details">Copy details</string>
+    <string name="ytdl_channel_name">Link downloads</string>
+    <string name="ytdl_preparing">Preparing…</string>
+    <string name="ytdl_open_link">Download from link</string>
+    <string name="ytdl_err_private">This video is private.</string>
+    <string name="ytdl_err_login">This video needs a login, so it can’t be downloaded.</string>
+    <string name="ytdl_err_age">This video is age-restricted and needs a login.</string>
+    <string name="ytdl_err_geo">This video isn’t available in your country.</string>
+    <string name="ytdl_err_drm">This video is protected (DRM) and can’t be downloaded.</string>
+    <string name="ytdl_err_not_found">The link wasn’t found, or the video was removed.</string>
+    <string name="ytdl_err_forbidden">The site refused the download (403). Try again later or update the engine.</string>
+    <string name="ytdl_err_too_many">Too many requests. Wait a little and try again.</string>
+    <string name="ytdl_err_unsupported">This link has no supported video.</string>
+    <string name="ytdl_err_no_video">No downloadable video was found at this link.</string>
+    <string name="ytdl_err_not_started">This live stream or premiere hasn’t started yet.</string>
+    <string name="ytdl_err_format">That quality isn’t available any more. Check the link again and pick another.</string>
+    <string name="ytdl_err_bot">The site asked for a security check. Try again later or update the engine.</string>
+    <string name="ytdl_err_no_space">Not enough storage space.</string>
+    <string name="ytdl_err_network">No internet connection, or the site can’t be reached.</string>
+    <string name="ytdl_err_timeout">The site took too long to answer. Try again.</string>
+    <string name="ytdl_err_engine">The download engine couldn’t start. Restart the app and try again.</string>
+    <string name="ytdl_err_unknown">Something went wrong. Try again or update the engine.</string>
+    <!-- Download Manager: pause/resume, search, settings (Phase 3). -->
+    <string name="ytdl_engine_updating">Updating the download engine… (first check of the day, up to a minute)</string>
+    <string name="dlm_search">Search</string>
+    <string name="dlm_search_hint">Search downloads…</string>
+    <string name="dlm_no_results">No downloads match your search.</string>
+    <string name="dlm_options">Download options</string>
+    <string name="dlm_pause_all">Pause all</string>
+    <string name="dlm_resume_all">Resume all</string>
+    <string name="dlm_clear_completed">Clear finished from list</string>
+    <string name="dlm_settings">Download settings</string>
+    <string name="dlm_pause">Pause</string>
+    <string name="dlm_resume">Resume</string>
+    <string name="dlm_open">Open</string>
+    <string name="dlm_delete">Delete from phone</string>
+    <string name="dlm_delete_q">Delete this file from the phone?</string>
+    <string name="dlm_delete_failed">Couldn’t delete the file. It may already be gone.</string>
+    <string name="dlm_open_failed">No app on this phone can open this file.</string>
+    <string name="dlm_open_folder">Open folder</string>
+    <string name="dlm_share">Share</string>
+    <string name="dlm_folder_failed">No file manager on this phone can show the folder. It is: %1$s</string>
+    <string name="dlm_status_paused">Paused</string>
+    <string name="dlm_status_waiting_wifi">Waiting for Wi-Fi</string>
+    <string name="dlm_wifi_only">Wi-Fi only</string>
+    <string name="dlm_wifi_only_sub">Link downloads wait for Wi-Fi and continue by themselves when it’s back.</string>
+    <string name="dlm_speed_limit">Speed limit</string>
+    <string name="dlm_unlimited">Unlimited</string>
+    <string name="dlm_folder">Save folder</string>
+    <string name="dlm_folder_default">Default: Movies/NourTube and Music/NourTube</string>
+    <string name="dlm_folder_pick">Choose folder</string>
+    <string name="dlm_folder_reset">Use default</string>
+    <string name="dlm_settings_note">These apply to link downloads you start or resume from now on.</string>
+    <string name="dlm_done">Done</string>
+    <!-- Favorites (Phase 4). -->
+    <string name="fav_share_label">Save to favorites (NourTube)</string>
+    <string name="fav_saving">Saved to NourTube favorites. Getting the video ready…</string>
+    <string name="fav_already">This video is already in your favorites.</string>
+    <string name="fav_added">Added to favorites</string>
+    <string name="fav_add">Add to favorites</string>
+    <string name="fav_title">Favorites</string>
+    <string name="fav_search_hint">Search favorites…</string>
+    <string name="fav_empty">No favorites yet.
+Share a video link and choose “Save to favorites (NourTube)”, or tap “Add to favorites” after checking a link.</string>
+    <string name="fav_processing">Getting ready… (you can leave the app)</string>
+    <string name="fav_tap_retry">tap to retry</string>
+    <string name="fav_up_to">up to %1$dp</string>
+    <string name="fav_remove_q">Remove from favorites?</string>
+    <string name="fav_remove_all">Remove all</string>
+    <string name="fav_remove_all_q">Remove all favorites?</string>
+    <string name="fav_remove_all_msg">Every saved link is removed from the list. Files you already downloaded stay on the phone.</string>
+    <!-- Floating download bubble (Phase 6). -->
+    <string name="dlm_bubble">Floating download bubble</string>
+    <string name="dlm_bubble_sub">A small button over other apps: copy a video link, tap it, pick a quality.</string>
+    <string name="dlm_bubble_permission">Allow “Display over other apps” for NourTube, then come back.</string>
+    <!-- Quality sheet used across the app. -->
+    <string name="qs_started">Download started. See it in the Download Manager.</string>
+    <string name="qs_direct_only">Couldn’t read other qualities for this video. You can still download it as it is.</string>
+    <string name="qs_original">Download original quality</string>
+</resources>

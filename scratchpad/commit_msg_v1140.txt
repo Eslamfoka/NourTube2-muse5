@@ -1,0 +1,92 @@
+v1.14.0 (versionCode 83): restart after update, YouTube Kids Mode
+
+Two features, personal flavour only. shared/plus stay at 77.
+
+1. The app restarts itself once after an in-app update
+
+A self-update kills our own process the moment the package is replaced, so
+nothing scheduled before the install survives to do the relaunch. The only hook
+that runs afterwards is ACTION_MY_PACKAGE_REPLACED, which settles two things at
+once: it is delivered explicitly to the replaced app (so it is exempt from
+Android 8's implicit-broadcast ban that makes a manifest PACKAGE_REPLACED
+receiver never fire), and it fires ONLY when the package really was replaced --
+so "never restart after a cancelled or failed install" is true by construction,
+not by a check. That is also why this is not a PackageInstaller session with a
+status callback: for a self-update that callback usually never arrives, because
+the process it would arrive in has been killed.
+
+What is NOT guaranteed, and is not pretended to be: whether that receiver may
+then start an Activity. The older background-activity-start guidance lists this
+broadcast among the exemptions; the current Background Activity Launch page does
+not list it at all. Both were read, they disagree, and no reading settles what a
+given OEM build does. So the receiver tries the direct start AND always posts a
+"tap to reopen" notification -- a notification tap being the one path documented
+as exempt everywhere. The update dialogs say so up front in EN/AR rather than
+promising a relaunch Android may refuse.
+
+Nothing can loop: the arm is written before the installer is launched (the
+process can die at any moment after that, so commit() not apply()) and consumed
+BEFORE the relaunch is attempted. shouldRestartAfterPackageReplaced is pure and
+unit-tested -- not armed, downgrade, stale arm, missing timestamp, clock skew,
+consumed arm.
+
+2. YouTube Kids Mode -- subscriptions AND home
+
+YouTube only. Live TV, IPTV and every other section are untouched. Distinct from
+v1.13.0's kids mode, which is a navigation lock; this one asks whose videos a
+child may see. They cooperate -- this reuses that PIN.
+
+Filtering lives in the one place all three subscription surfaces read
+(SubscriptionsFeedRefresher.feed), so Home, Subscriptions and Notifications
+cannot disagree. Two layers, and the second is not redundant: the FETCH is
+redirected to the approved catalogue, so a refresh never requests a non-approved
+channel; and the READ is filtered too, covering the persisted cache still
+holding the previous mode's videos the instant the switch flips, a refresh that
+fails or is skipped as fresh, and collaboration re-uploads carrying a different
+channelId. A video with no channelId is blocked -- the same default-closed
+direction isRouteAllowedInKidsMode already takes.
+
+Three bypasses the feed filter alone did NOT close, each fixed at its source:
+- the new-video notification worker fetches subscriptions independently, and its
+  notification deep-links straight into a video from the lock screen;
+- search, which is the most direct way past any feed filter;
+- the play queue, including the played history that repeat refills from.
+
+Home needed more than the filter: its Trending feed is general YouTube, so in
+kids mode it is not fetched at all rather than fetched and hidden; the
+search-backed chips are refused in the view model, not merely hidden by the
+screen; and "Continue watching" is run through the same allowlist, because watch
+history predates the mode and holds the parent's own viewing.
+
+The user's subscriptions are never written to. Turning the mode off reads
+SubscriptionsRepository again and the normal feed returns unchanged -- the off
+path is a literal pass-through, asserted with assertSame.
+
+3. 37 Arabic/Egyptian children's channels, every one verified live
+
+Verified against YouTube's own public feed (/feeds/videos.xml?channel_id=) on
+2026-08-18: 37/37 answered 200. That endpoint proves the id resolves, the title
+is the channel's real name, and the recent uploads show the actual language and
+content type. Stored as stable UC ids, never @handles: a handle can be
+reassigned, and a renamed handle silently becomes a different channel -- exactly
+the failure a kids allowlist must not have.
+
+Songs (12), cartoons (3), learning (10), stories (3), and Quran/hadith/tajweed/
+Islamic education (9), which the brief named explicitly.
+
+Names were never treated as evidence. A search hit titled "Islamic children's
+stories" uploads re-hosted Tom & Jerry; a channel presenting as educational
+posts family prank vlogs. Both are in the rejected table. Dormant or ambiguous
+ones -- Spacetoon is legitimate and official, but its current uploads include
+action anime -- are listed as candidates for the owner, not shipped switched on.
+Per-channel reasoning, rejections and candidates: docs/KIDS_CHANNELS.md.
+
+Honest limits, also stated in the UI: Kids Mode is a content filter, not
+complete parental control. It chooses which channels appear; it does not review
+individual videos on an approved channel, and anyone who can clear the app's
+data leaves it. Downloads are not filtered (the chip is refused, but the
+Downloads library predates the mode). The restart path is not device-verified.
+
+First string resources in :feature-browse (EN/AR, 22/22); app strings 88/88.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

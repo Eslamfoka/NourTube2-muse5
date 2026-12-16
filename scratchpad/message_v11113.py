@@ -1,0 +1,43 @@
+# -*- coding: utf-8 -*-
+"""Owner-facing release notes for v1.11.13 (versionCode 77). Arabic first, then English.
+
+Never print this from a Windows console: cp1252 stdout dies on the Arabic and the emoji.
+"""
+
+MESSAGE = (
+    "✅ روابط فيسبوك وإنستجرام لم تعد تُوصَف بـ«خاصة» بالخطأ\n\n"
+    "• مربع لصق الروابط في قسم تيك توك كان لا يزال يعرض جملة واحدة ثابتة لكل أنواع الفشل: «الفيديوهات الخاصة لا يمكن تحليلها» — حتى لو كان الفيديو عامًّا تمامًا والسبب الحقيقي أن الخادم متوقف أو الشبكة انقطعت.\n"
+    "• الإصلاح الذي نُشر في 1.11.9 كان قد طُبّق على مسار واحد فقط من اثنين. الآن المساران يعرضان السبب الحقيقي: خاص / محذوف / غير مدعوم / مشكلة مؤقتة.\n"
+    "• كلمة «خاص» لم تعد تظهر إلا إذا قال المحلل نفسه إن الفيديو خاص — وهذا مربوط باختبار يمر على كل حالات الفشل.\n\n"
+    "⚠️ مهم جدًا — الإعدادات عندك\n\n"
+    "• في اللقطة التي أرسلتها، رابط فيديو فيسبوك موضوع داخل خانة «خوادم المحلّل». هذه الخانة تأخذ عنوان خادم، وهي تحل محل القائمة المدمجة — فكان التطبيق يرسل كل طلباته إلى facebook.com، فتوقف فيسبوك وإنستجرام وإكس وتيك توك دفعة واحدة.\n"
+    "• الآن التطبيق يرفض روابط الفيديو في هذه الخانة ويعود تلقائيًا للخوادم الافتراضية، ويكتب لك تحذيرًا واضحًا بدل أن يفشل بصمت.\n"
+    "• امسح محتوى تلك الخانة لتعود الأمور لطبيعتها فورًا.\n\n"
+    "🗂️ قسم جديد: «الخدمات» بدل «نور تيفي»\n\n"
+    "• كان في الشريط السفلي قسما تلفزيون: «البث المباشر» و«نور تيفي». حذفت الثاني كما طلبت، والبث المباشر لم يُمس إطلاقًا.\n"
+    "• مكانه قسم «الخدمات»: الإبلاغ عن مشكلة · المشاركة عبر QR · مشاركة التطبيق · التحديثات · المظهر · الإشعارات · محلل الروابط — كلها في بطاقات مرتبة بدل قائمة إعدادات طويلة.\n"
+    "• ميزة كرة القدم لم تُحذف: كانت تُفتح من داخل «نور تيفي» فقط، والآن لها بطاقتها الخاصة في «الخدمات».\n\n"
+    "---\n\n"
+    "✅ Public Facebook and Instagram links are no longer called \"private\"\n\n"
+    "• The paste box in the TikTok section was still printing ONE fixed sentence for every kind of "
+    "failure — \"Private/login-only videos can't be resolved\" — even when the video was fully public "
+    "and the real cause was a resolver being down or the network dropping.\n"
+    "• The v1.11.9 fix had only been applied to one of the two paths into the resolver. Both now "
+    "report the real reason: private / deleted / unsupported / temporary.\n"
+    "• The word \"private\" can now only appear when the resolver itself says the content is private "
+    "— pinned by a test that runs over every failure case.\n\n"
+    "⚠️ Important — a setting on your phone\n\n"
+    "• In the screenshot you sent, a Facebook VIDEO link was typed into the \"Resolver instances\" box. "
+    "That box takes a SERVER address and it replaces the built-in list — so the app was sending every "
+    "request to facebook.com, and Facebook, Instagram, X and TikTok all stopped working at once.\n"
+    "• The app now refuses a video link there, falls back to the built-in servers automatically, and "
+    "shows a clear warning instead of failing silently.\n"
+    "• Clear that box and things go back to normal immediately.\n\n"
+    "🗂️ New \"Services\" section, replacing \"Nour TV\"\n\n"
+    "• The bottom bar had two TV destinations — Live TV and Nour TV. Nour TV is gone as you asked; "
+    "Live TV is completely untouched.\n"
+    "• Its slot is now Services: Report a problem · Share by QR · Share NourTube · Updates · "
+    "Appearance · Notifications · Link resolver — as tidy cards instead of one long settings list.\n"
+    "• The football feature was NOT deleted: it could only be opened from inside Nour TV, so it now "
+    "has its own card in Services.\n"
+)

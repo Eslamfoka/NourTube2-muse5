@@ -1,0 +1,35 @@
+release: v1.11.8 (versionCode 72) — subscriptions feed + links & shared
+
+Build artefacts and any last edits from the ship6.sh pipeline run.
+
+Feature 1 — the subscriptions feed the owner asked for:
+  * manual channel order, stored as its own DataStore key so every existing
+    writer of a channel record keeps working untouched
+  * the last 48 hours with NO per-channel or overall cap (the old assembly
+    took 3 per channel and stopped at 50, which is why they could not see
+    everything their channels posted)
+  * the user's channel order beats recency, so dragging is visible
+  * NEW / UNWATCHED badges; a meaningfully watched video LEAVES the feed for
+    Library > Watched rather than lingering with the badge stripped
+  * watched = 60% over ten minutes, 60%-or-two-minutes under, so a two-hour
+    film is never called watched at two minutes
+  * cache-first with a ten-minute staleness rule, shared by Home,
+    Subscriptions and Notifications — those three used to fan out across
+    every subscribed channel independently on every open
+  * a weekly maintenance cycle that trims the cache and compacts the watched
+    list, reporting anything it removed
+
+Feature 2 — Links & Shared, built by wiring what already existed:
+  * ExternalVideoRegistry ids are now sha1 of the source page URL, so a link
+    survives a restart, dedupes, and keeps its watched state and resume
+  * the TikTok feed's private libVLC player is gone; tapping a video opens
+    the SHARED NourTube player
+  * a list with thumbnail, source, duration and watched state, reusing
+    ResolverEngine, TikTokImportedStore, IptvDownloadManager, PlayQueue and
+    WatchedVideosRepository rather than duplicating any of them
+  * the share sheet lands here; local WhatsApp Status media is listed too
+  * PlayQueue gains shuffle, queue repeat and previous
+
+Also carries the queue-prefetch work written last round but never shipped.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

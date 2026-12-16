@@ -1,0 +1,54 @@
+v1.11.7 (versionCode 71): the TikTok fallback that never once worked
+
+The owner, with a screenshot of the "TikTok keyword search is blocked right now"
+card: "facebook i tested and working but tiktok as u see in photo try to slove it
+but dont damage face". Facebook is confirmed fixed by v1.11.6. TikTok was not.
+
+v1.11.6 claimed to fall back to the hashtag feed whenever tikwm's keyword search
+returned 403. It never did, in any release, for any query. The fallback was built
+as /api/challenge/posts?challenge_name=<term>, and that endpoint takes
+challenge_id, not challenge_name. So every hashtag and keyword lookup answered
+{"code":-1,"msg":"'challenge_id' is required."}, fell through to the walled
+search endpoint, and showed the user the 403 message -- while a working route sat
+one parameter away.
+
+Three defects, all found by probing the live API rather than reading more code:
+
+1. /api/challenge/posts needs challenge_id. Getting one is a separate call,
+   /api/challenge/info?challenge_name=<term>, so a hashtag lookup is inherently
+   two requests. That is why it could not be expressed in the flat path list and
+   is now handled in TikTokSource, ordered by tikwmHashtagTerm() so the routing
+   rule still has exactly one definition that the tests can read.
+2. /api/feed/list requires a region parameter -- without it, "region empty". This
+   is why trending was also dead.
+3. parseResolverSearchResponse only accepted {"data":{"videos":[...]}}, but
+   /api/feed/list returns {"data":[...]} directly. So even a corrected trending
+   request would have parsed to an empty list and looked like "no results". Both
+   shapes are now accepted in the parser rather than at the call sites, so a new
+   endpoint cannot reintroduce this by choosing the wrong one.
+
+WHY THE 11 TESTS PASSED THROUGH ALL OF IT: they asserted which endpoints a lookup
+chose, never that a request was well-formed. A pure path builder cannot check an
+API contract, and tikwm answers a malformed request with HTTP 200 and code:-1, so
+nothing anywhere looked like an error. The tests now assert the parameter names
+themselves -- one specifically forbids challenge_name in any generated path --
+and the walled-endpoint invariant is restated over every route including the
+two-call hashtag one, since checking only the flat plan would now pass a lookup
+whose sole flat path is the 403 endpoint.
+
+A fourth bug the new tests caught while being written: tikwmCleanTerm stripped
+the leading # BEFORE trimming, so " #cat" -- ordinary phone-keyboard input --
+searched for the literal tag "#cat" and returned nothing.
+
+VERIFIED END TO END against the live service, which is the check this round was
+missing rather than any amount of further reasoning:
+
+  cat     -> challenge_id 7551   -> code:0, 17 videos
+  اغاني   -> challenge_id 690903 -> code:0, 20 videos
+  trending (region=us)           -> code:0, 16 videos
+
+Facebook deliberately untouched: resolveGenericUrl, parseFacebookVideoUrl and
+parseOgVideo are not modified, the parser change is purely additive, and their
+23 tests still pass.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

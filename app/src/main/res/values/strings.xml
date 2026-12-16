@@ -1,0 +1,873 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Round 23: localizable strings (English defaults; Arabic in values-ar). Bottom-nav labels +
+         the settings screen are the phase-1 localized surface. -->
+    <string name="nav_home">Home</string>
+    <string name="nav_tiktok">Videos &amp; Downloads</string>
+    <string name="nav_subs">Subs</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_browser">Browser</string>
+    <string name="nav_live_tv">Live TV</string>
+    <string name="nav_nour_tv">Nour TV</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">Follow system</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_system">Follow system</string>
+    <string name="settings_language_english">English</string>
+    <string name="settings_language_arabic">العربية</string>
+    <string name="settings_language_note">Changing the language restarts the app. Some screens are still being translated.</string>
+    <string name="settings_theme_note">Light/Dark applies to the main screens; the cinema sections (Live TV, Nour TV, TikTok) stay dark by design.</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_notifications_new_videos">New videos from your subscriptions</string>
+    <string name="settings_notifications_note">Get a phone notification when a channel you subscribe to uploads a new video (checked in the background every few hours, last 24 hours only). Tap it to open the video.</string>
+    <string name="settings_resolver">Link resolver (paste/share)</string>
+    <string name="settings_resolver_instances">Resolver instances (one per line)</string>
+    <string name="settings_resolver_api_key">API key (optional)</string>
+    <string name="settings_resolver_note">Pasting or sharing a video link (Facebook Reels, Instagram, TikTok, X…) uses a cobalt resolver to extract the public video. Public, non-DRM videos only. If links fail, an instance may be down — enter your own here (self-hosting cobalt is the most reliable). Leave blank to use the built-in defaults.</string>
+    <string name="settings_resolver_not_an_instance">That looks like a VIDEO link, not a resolver address. This box takes a cobalt server (e.g. https://co.otomir23.me) and replaces the built-in list, so a video link here stops every site resolving. Paste video links into Links &amp; Shared instead, or leave this blank to use the defaults.</string>
+    <string name="settings_nav_style">Bottom bar style</string>
+    <string name="settings_nav_style_note">NOUR means \"light\" — pick how the bottom bar expresses it and lights up. Changes apply instantly.</string>
+    <string name="settings_notifications_live_tv">Live TV alerts</string>
+    <string name="settings_notifications_live_tv_note">New episodes of series you are watching, newly added movies, and football matches about to start.</string>
+    <string name="whatsapp_text_capture_label">NourTube — WhatsApp text status saver</string>
+    <string name="whatsapp_text_capture_description">Lets NourTube save WhatsApp text statuses (the coloured-background text posts). WhatsApp never stores these as files, so NourTube reads the text off the screen while you view a status, and only while you view WhatsApp. Nothing is uploaded. Turn this off any time.</string>
+    <string name="nav_services">Services</string>
+    <string name="services_group_support">Support</string>
+    <string name="services_report_title">Report a problem</string>
+    <string name="services_report_note">Send the owner a description and a screenshot.</string>
+    <string name="services_group_transfer">Sharing and transfer</string>
+    <string name="services_qr_transfer_title">Share by QR (no internet)</string>
+    <string name="services_qr_transfer_note">Move subscriptions or any file phone-to-phone, screen to camera.</string>
+    <string name="services_install_qr_title">Share NourTube</string>
+    <string name="services_install_qr_note">The install QR and download links for Personal, Shared and Plus.</string>
+    <string name="services_group_updates">Updates</string>
+    <string name="services_updates_title">Check for updates</string>
+    <string name="services_updates_note">You are on %1$s. Tap to check for a newer build.</string>
+    <string name="services_group_preferences">Preferences</string>
+    <string name="services_appearance_title">Appearance</string>
+    <string name="services_appearance_note">Language, theme, bottom-bar style and player design.</string>
+    <string name="services_notifications_title">Notifications</string>
+    <string name="services_notifications_note">New-video alerts, Live TV alerts and media notifications.</string>
+    <string name="services_resolver_title">Link resolver</string>
+    <string name="services_resolver_note">Cobalt instances and API key for Facebook, Instagram, TikTok and X links.</string>
+    <string name="services_group_scores">Live scores</string>
+    <string name="services_football_title">Football</string>
+    <string name="services_football_note">Live, today and upcoming matches for the competitions you follow.</string>
+    <string name="services_football_key_title">Live scores key</string>
+    <string name="services_football_key_note">Your own API key for live score data.</string>
+    <string name="cast_to_tv">Cast to TV</string>
+    <string name="cast_connected">Casting to TV</string>
+    <string name="cast_searching">Looking for TVs on your Wi-Fi…</string>
+    <string name="cast_none_found">No TV found. Make sure the TV is on and the phone is on the SAME Wi-Fi network (not mobile data), then search again.</string>
+    <string name="cast_search_again">Search again</string>
+    <string name="cast_playing_on">Playing on %1$s</string>
+    <string name="cast_stop">Stop casting</string>
+    <string name="cast_play">Play</string>
+    <string name="cast_pause">Pause</string>
+    <string name="cast_chromecast_hint">Chromecast: connect a device from the Cast icon in your notification shade or from Google Home, then come back here.</string>
+    <string name="cast_chromecast_connected">Chromecast connected: %1$s</string>
+    <string name="cast_chromecast_send">Send to Chromecast</string>
+    <string name="services_group_cast">TV</string>
+    <string name="services_cast_note">Play videos on a smart TV over Wi-Fi (DLNA), or send to a Chromecast.</string>
+    <string name="cast_how_to">To cast: open Links, tap the menu on a video, then Cast to TV. Your phone and TV must be on the same Wi-Fi.</string>
+    <string name="cast_found_title">TVs found</string>
+    <string name="cast_chromecast_unsupported">Chromecast is not available on this phone (it needs Google Play Services). Smart TVs above still work over Wi-Fi.</string>
+    <string name="settings_data_saver">Data saver</string>
+    <string name="settings_wifi_only_downloads">Download on Wi-Fi only</string>
+    <string name="settings_mobile_quality">Video quality on mobile data</string>
+    <string name="settings_data_saver_note">These only apply on mobile data. On Wi-Fi nothing is limited. Both are off by default.</string>
+    <string name="settings_kids">Kids mode</string>
+    <string name="settings_kids_pin_set">Set a PIN (4-8 digits)</string>
+    <string name="settings_kids_pin_unlock">Enter PIN to turn off</string>
+    <string name="settings_kids_turn_on">Turn on kids mode</string>
+    <string name="settings_kids_turn_off">Turn off kids mode</string>
+    <string name="settings_kids_note">Hides the browser, Live TV, Links and settings, leaving Home, Subscriptions and Library. This is a convenience lock, not real security: anyone who can clear the app data can leave it.</string>
+    <string name="services_data_saver_note">Limit video quality and downloads on mobile data.</string>
+    <string name="services_kids_note">A PIN-locked mode that hides the browser, Live TV and settings.</string>
+    <string name="update_restart_title">NourTube updated</string>
+    <string name="update_restart_body">Tap to reopen NourTube.</string>
+    <string name="update_restart_note">NourTube will reopen itself after the update. If your phone does not allow that, tap the “NourTube updated” notification.</string>
+    <!-- Video options sheet (the per-video action menu opened from a video card's 3-dot / long-press). -->
+    <!-- NourTube's own Compose sheet, not YouTube's and not NewPipe's — see VideoOptionsSheet. -->
+    <string name="vopt_play">Play</string>
+    <string name="vopt_download">Download</string>
+    <string name="vopt_go_to_channel">Go to channel</string>
+    <string name="vopt_background">Start playing in the background</string>
+    <string name="vopt_popup">Start playing in a popup</string>
+    <string name="vopt_add_playlist">Add to playlist</string>
+    <string name="vopt_enqueue">Enqueue</string>
+    <string name="vopt_watch_later_add">Add to Watch Later</string>
+    <string name="vopt_watch_later_remove">Remove from Watch Later</string>
+    <string name="vopt_like">Like</string>
+    <string name="vopt_unlike">Unlike</string>
+    <string name="vopt_not_interested">Not interested</string>
+    <string name="vopt_dont_recommend">Don’t recommend channel</string>
+    <string name="vopt_subscribe">Subscribe</string>
+    <string name="vopt_unsubscribe">Unsubscribe</string>
+
+    <!-- Snackbars raised by the same sheet's actions. -->
+    <string name="vopt_snack_playing_background">Playing in background</string>
+    <string name="vopt_snack_playback_failed">Couldn’t start playback</string>
+    <string name="vopt_snack_already_queued">Already in queue</string>
+    <string name="vopt_snack_added_to_queue">Added to queue</string>
+    <string name="vopt_snack_not_interested">We won’t recommend this video</string>
+    <string name="vopt_snack_dont_recommend">You won’t see videos from this channel</string>
+
+    <!-- The "add to playlist" follow-up dialog. -->
+    <string name="playlist_picker_title">Add to playlist</string>
+    <string name="playlist_picker_video_count">%1$d videos</string>
+    <string name="playlist_picker_new">New playlist</string>
+    <string name="playlist_dialog_name">Name</string>
+    <string name="action_close">Close</string>
+    <string name="action_create">Create</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_back">Back</string>
+    <string name="action_search">Search</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_more">More</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_play">Play</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_next">Next</string>
+    <string name="action_previous">Previous</string>
+    <string name="action_repeat">Repeat</string>
+    <string name="action_off">Off</string>
+    <string name="action_ok">OK</string>
+    <!-- Live TV (IPTV). App-owned labels ONLY. Category names, channel names, movie/series titles and -->
+    <!-- the portal username are provider data and are rendered verbatim — never through a resource. -->
+
+    <!-- Sidebar buckets. These five are OURS (see IptvBuckets' SPECIAL_* ids); every other sidebar row -->
+    <!-- carries the portal's own category name and must not be translated. -->
+    <string name="iptv_bucket_all">ALL</string>
+    <string name="iptv_bucket_favourites">FAVOURITES</string>
+    <string name="iptv_bucket_channels_history">CHANNELS HISTORY</string>
+    <string name="iptv_bucket_continue_watching">CONTINUE WATCHING</string>
+    <string name="iptv_bucket_recently_added">RECENTLY ADDED</string>
+
+    <!-- Browse (two-pane category browser). -->
+    <string name="iptv_search_in_categories">Search in categories</string>
+    <string name="iptv_categories_header">Categories</string>
+    <string name="iptv_search_this_category">Search this category</string>
+    <string name="iptv_nothing_here_yet">Nothing here yet</string>
+    <string name="iptv_selected_row_count">%1$s · %2$d</string>
+    <string name="iptv_catchup_watch_earlier">Watch from earlier (catch-up)</string>
+    <string name="iptv_favorite_add">Add to favorites</string>
+    <string name="iptv_favorite_remove">Remove from favorites</string>
+    <string name="iptv_badge_live">LIVE</string>
+
+    <!-- Home / lobby. -->
+    <string name="iptv_settings">Settings</string>
+    <string name="iptv_app_settings">App settings</string>
+    <string name="iptv_log_out">Log out</string>
+    <string name="iptv_change_your_name">Change your name</string>
+    <string name="iptv_now_showing">Now Showing</string>
+    <string name="iptv_watch_tonight">What do you want to watch?</string>
+    <string name="iptv_master_search">Master Search</string>
+    <string name="iptv_section_live_tv">LIVE TV</string>
+    <string name="iptv_section_movies">MOVIES</string>
+    <string name="iptv_section_series">SERIES</string>
+    <string name="iptv_pill_live_with_epg">LIVE WITH EPG</string>
+    <string name="iptv_pill_multi_screen">MULTI SCREEN</string>
+    <string name="iptv_pill_catch_up">CATCH UP</string>
+    <string name="iptv_pill_play_queue">PLAY QUEUE</string>
+    <string name="iptv_greeting_morning">Good morning</string>
+    <string name="iptv_greeting_afternoon">Good afternoon</string>
+    <string name="iptv_greeting_evening">Good evening</string>
+    <string name="iptv_greeting_late_night">Late night?</string>
+    <string name="iptv_greeting_with_name">%1$s, %2$s</string>
+    <string name="iptv_expiration">Expiration : %1$s</string>
+    <string name="iptv_logged_in">Logged in : %1$s</string>
+    <string name="iptv_connections_in_use">Connections : %1$d of %2$d in use</string>
+    <string name="iptv_connections_allowed">Connections : %1$d allowed</string>
+    <string name="iptv_connections_at_limit">•  limit reached — another device must stop first</string>
+    <string name="iptv_name_prompt_title">What should we call you?</string>
+    <string name="iptv_name_prompt_note">This is just for the greeting on this screen.</string>
+    <string name="iptv_name_prompt_placeholder">Your name</string>
+    <string name="iptv_logout_title">Log out?</string>
+    <string name="iptv_logout_body">Your portal login and cached lists will be cleared.</string>
+    <string name="iptv_last_updated">Updated: %1$s</string>
+    <string name="iptv_updated_label">Updated</string>
+    <string name="iptv_refresh_section">Refresh %1$s</string>
+    <string name="iptv_updating">Updating</string>
+    <string name="iptv_waiting">Waiting</string>
+    <string name="iptv_ago_never">not yet</string>
+    <string name="iptv_ago_just_now">just now</string>
+    <string name="iptv_ago_minutes">%1$d min ago</string>
+    <string name="iptv_ago_hours">%1$d h ago</string>
+    <string name="iptv_ago_one_day">1 day ago</string>
+    <string name="iptv_ago_days">%1$d days ago</string>
+
+    <!-- Sign-in + parental lock. -->
+    <string name="iptv_sign_in_title">Sign in to your IPTV portal</string>
+    <string name="iptv_field_server">Server URL (e.g. http://host:8080)</string>
+    <string name="iptv_field_username">Username</string>
+    <string name="iptv_field_password">Password</string>
+    <string name="iptv_login">Log in</string>
+    <string name="iptv_login_missing_fields">Enter your server URL, username and password.</string>
+    <string name="iptv_login_failed">Login failed — check the server URL, username and password.</string>
+    <string name="iptv_parental_setup">Set up parental lock</string>
+    <string name="iptv_parental_lock_adult">Lock adult content</string>
+    <string name="iptv_parental_unlock_adult">Unlock adult content</string>
+    <string name="iptv_parental_set_pin_title">Set a parental-lock PIN</string>
+    <string name="iptv_parental_enter_pin_title">Enter parental-lock PIN</string>
+    <string name="iptv_parental_set_pin_body">Movies/series marked adult-only will be hidden until this PIN is entered.</string>
+    <string name="iptv_parental_enter_pin_body">Enter the PIN to reveal adult-only content for this session.</string>
+    <string name="iptv_parental_pin_label">PIN</string>
+    <string name="iptv_parental_set_pin">Set PIN</string>
+    <string name="iptv_parental_unlock">Unlock</string>
+    <string name="iptv_parental_wrong_pin">Incorrect PIN</string>
+    <string name="iptv_portal_service_name">your IPTV portal</string>
+
+    <!-- Live channel list + preview. -->
+    <string name="iptv_live">Live</string>
+    <string name="iptv_previous_category">Previous category</string>
+    <string name="iptv_next_category">Next category</string>
+    <string name="iptv_no_epg_for_channel">No TV guide info for this channel</string>
+    <string name="iptv_no_program_found">No Program Found</string>
+    <string name="iptv_in_queue">In queue</string>
+    <string name="iptv_add_to_queue">Add to queue</string>
+    <string name="iptv_fullscreen">Fullscreen</string>
+    <string name="iptv_exit_fullscreen">Exit fullscreen</string>
+
+    <!-- Master search. -->
+    <string name="iptv_search_placeholder">Search channels, movies, series…</string>
+    <string name="iptv_no_results">No results</string>
+    <string name="iptv_section_live_channels">Live channels</string>
+    <string name="iptv_search_movies">Movies</string>
+    <string name="iptv_search_series">Series</string>
+
+    <!-- Play queue. -->
+    <string name="iptv_queue_title">Play queue</string>
+    <string name="iptv_queue_play_all">Play all</string>
+    <string name="iptv_queue_clear">Clear</string>
+    <string name="iptv_queue_empty">Your queue is empty. Use “Add to queue” on a movie, series or channel.</string>
+    <string name="iptv_kind_movie">Movie</string>
+    <string name="iptv_kind_series">Series</string>
+    <string name="iptv_kind_live_channel">Live channel</string>
+    <string name="iptv_kind_catchup">Catch-up</string>
+
+    <!-- EPG (TV guide). -->
+    <string name="iptv_epg_title">Live with EPG</string>
+    <string name="iptv_epg_no_channels">No live channels available.</string>
+    <string name="iptv_epg_loading">Loading program…</string>
+    <string name="iptv_epg_no_info">No program info</string>
+    <string name="iptv_epg_now">NOW</string>
+    <string name="iptv_epg_next">NEXT</string>
+    <string name="iptv_guide_title">TV Guide</string>
+    <string name="iptv_pill_guide">Guide</string>
+    <string name="iptv_guide_no_channels">No live channels available.</string>
+    <string name="iptv_guide_play_now">Play now</string>
+    <string name="iptv_guide_play_catchup">Play from start (catch-up)</string>
+    <string name="iptv_guide_close">Close</string>
+
+    <!-- Catch-up. -->
+    <string name="iptv_catchup_title">Catch Up</string>
+    <string name="iptv_catchup_load_failed">Couldn’t load channels. Tap to retry.</string>
+    <string name="iptv_catchup_none">Your portal doesn’t advertise catch-up on any channel.</string>
+    <string name="iptv_catchup_days_available">%1$d days available</string>
+    <string name="iptv_catchup_suffix">%1$s (catch-up)</string>
+    <string name="iptv_catchup_30_min">30 min ago</string>
+    <string name="iptv_catchup_1_hour">1 hour ago</string>
+    <string name="iptv_catchup_3_hours">3 hours ago</string>
+    <string name="iptv_catchup_6_hours">6 hours ago</string>
+    <string name="iptv_catchup_yesterday">Yesterday, this time</string>
+
+    <!-- Multi-screen. -->
+    <string name="iptv_multi_title">Multi-Screen</string>
+    <string name="iptv_multi_add_content">Add content</string>
+
+    <!-- Movie + series detail. -->
+    <string name="iptv_detail_play">Play</string>
+    <string name="iptv_detail_play_episode">Play - S%1$s:E%2$s</string>
+    <string name="iptv_detail_downloaded">Downloaded</string>
+    <string name="iptv_detail_download">Download</string>
+    <string name="iptv_detail_retry_download">Retry download</string>
+    <string name="iptv_detail_episodes">Episodes (%1$d)</string>
+    <string name="iptv_detail_cast">Cast</string>
+    <string name="iptv_detail_director">Director</string>
+    <string name="iptv_detail_directed_by">Directed By</string>
+    <string name="iptv_detail_release_date">Release Date</string>
+    <string name="iptv_detail_genre">Genre</string>
+    <string name="iptv_detail_plot">Plot</string>
+    <string name="iptv_detail_no_episodes">No episodes in this season.</string>
+    <string name="iptv_detail_season">Season - %1$s</string>
+    <string name="iptv_detail_not_available">N/A</string>
+    <string name="iptv_detail_tab_episodes">Episodes</string>
+
+    <!-- Download sheet. -->
+    <string name="iptv_download_title">Download “%1$s”</string>
+    <string name="iptv_download_full">Full video</string>
+    <string name="iptv_download_first_10">First 10 minutes</string>
+    <string name="iptv_download_last_10">Last 10 minutes</string>
+    <string name="iptv_download_custom">Custom range</string>
+    <string name="iptv_download_part">Download part</string>
+    <string name="iptv_download_unknown_length">Video length is unknown here — the custom range picker is available while the video is playing.</string>
+
+    <!-- Player. -->
+    <string name="iptv_player_leave_title">Leave the player?</string>
+    <string name="iptv_player_leave_body">Keep playing in the background as audio, or close it?</string>
+    <string name="iptv_player_keep_playing">Keep playing</string>
+    <string name="iptv_player_cant_play">Couldn’t play “%1$s”.</string>
+    <string name="iptv_player_connection_lost">Connection lost at %1$s.\nThe video didn’t finish — your place is saved.</string>
+    <string name="iptv_player_next_episode_in">Next episode in %1$ds\n“%2$s”</string>
+    <string name="iptv_player_finished">Finished playing “%1$s”.</string>
+    <string name="iptv_player_play_now">Play now</string>
+    <string name="iptv_player_unlock_controls">Unlock controls</string>
+    <string name="iptv_player_lock_controls">Lock controls</string>
+    <string name="iptv_player_pip">Picture in picture</string>
+    <string name="iptv_player_controls_locked">Controls locked</string>
+    <string name="iptv_player_stop_recording">Stop recording</string>
+    <string name="iptv_player_record_screen">Record screen</string>
+    <string name="iptv_player_background_audio">Play in background (audio only)</string>
+    <string name="iptv_player_audio_track">Audio track</string>
+    <string name="iptv_player_back_10">Back 10 seconds</string>
+    <string name="iptv_player_forward_10">Forward 10 seconds</string>
+    <string name="iptv_player_speed">Speed (%1$s)</string>
+    <string name="iptv_player_subtitles">Subtitles</string>
+    <string name="iptv_player_scale_fit">Fit</string>
+    <string name="iptv_player_scale_fill">Fill</string>
+    <string name="iptv_player_scale_16_9">16:9</string>
+    <string name="iptv_player_scale_4_3">4:3</string>
+    <string name="iptv_player_stream_unreadable">This channel’s address couldn’t be read.</string>
+    <string name="iptv_player_not_signed_in">Not signed in to the TV service yet. Open Live TV and sign in, then try again.</string>
+
+    <!-- Background-playback notification + Live TV alerts. -->
+    <string name="iptv_notif_paused">Paused</string>
+    <string name="iptv_notif_playing_background">Playing in background</string>
+    <string name="iptv_notif_channel_playback">IPTV playback</string>
+    <string name="iptv_notif_new_episode">New episode</string>
+    <string name="iptv_notif_new_episodes">%1$d new episodes</string>
+    <string name="iptv_notif_new_movie">New movie</string>
+    <string name="iptv_notif_channel_content">New episodes &amp; movies</string>
+    <string name="iptv_notif_channel_content_desc">New episodes of series you’re watching, and newly added movies.</string>
+    <string name="iptv_notif_channel_matches">Football matches</string>
+    <string name="iptv_notif_channel_matches_desc">When a match is about to start on a channel you watch.</string>
+    <!-- App shell: overlay-permission prompts, the "already playing" dialog, backup/restore snackbars. -->
+    <string name="app_popup_needs_overlay">Popup player needs the “draw over other apps” permission</string>
+    <string name="app_popup_allow_overlay">Allow NourTube to draw over other apps, then try Popup again</string>
+    <string name="app_screen_record_denied">Screen recording permission denied</string>
+    <string name="app_restored_restarting">Restored — restarting NourTube…</string>
+    <string name="app_restore_failed">Restore failed</string>
+    <string name="app_backup_saved">Backup saved to Downloads as %1$s</string>
+    <string name="app_backup_failed">Backup failed</string>
+    <string name="app_already_playing_title">Something’s already playing</string>
+    <string name="app_already_playing_body">A video is playing. What would you like to do?</string>
+    <string name="app_already_playing_named">“%1$s” is playing. What would you like to do?</string>
+    <string name="app_play_now">Play now</string>
+    <string name="app_keep_watching">Keep watching</string>
+    <string name="app_add_to_queue">Add to queue</string>
+
+    <!-- Settings sections and the bottom-bar / player-skin pickers. -->
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_section_notifications">Notifications</string>
+    <string name="settings_section_resolver">Link resolver</string>
+    <string name="settings_section_live_scores">Live scores</string>
+    <string name="settings_section_data_saver">Data saver</string>
+    <string name="settings_section_kids">Kids mode</string>
+    <string name="settings_open_dashboard">Open shared-app dashboard</string>
+    <string name="settings_report_problem">Report a problem</string>
+    <string name="settings_share_qr">Share by QR (no internet)</string>
+    <string name="settings_share_install_qr">Share NourTube (install QR)</string>
+    <string name="settings_check_updates">Check for updates</string>
+    <string name="settings_player_design">Player design</string>
+    <string name="settings_player_design_note">Every player uses NourTube’s control layout (repeat · previous · play · next · shuffle). This picks its colour, in Live TV, movies, series and YouTube alike.</string>
+    <string name="settings_alerts_just_now">just now</string>
+    <string name="settings_alerts_minutes_ago">%1$d min ago</string>
+    <string name="settings_alerts_last_checked">Last checked %1$s — %2$s</string>
+    <string name="settings_alerts_not_checked">Not checked yet — tap Check now</string>
+    <string name="settings_check_now">Check now</string>
+    <string name="settings_resolver_placeholder">https://your-cobalt-instance.example</string>
+    <string name="settings_football_key_label">API-Football key (api-sports.io)</string>
+    <string name="settings_football_key_placeholder">Recommended — free tier covers Egypt</string>
+    <string name="settings_sportsdb_key_label">TheSportsDB Patreon key</string>
+    <string name="settings_sportsdb_key_placeholder">Alternative provider</string>
+    <string name="settings_scores_api_football">Using API-Football. Live scores are on. Its free plan allows 100 requests a day shared by everyone using this build, so the schedule is cached.</string>
+    <string name="settings_scores_sportsdb">Using TheSportsDB. Live scores are on.</string>
+    <string name="settings_scores_no_key">No key yet, so the schedule is TheSportsDB’s free tier — which returns only a couple of matches a day worldwide. A free api-sports.io key fixes that and covers the Egyptian league. Either key also turns on live scores.</string>
+    <string name="settings_goal_alerts">Goal alerts for teams I follow</string>
+    <string name="settings_goal_alerts_note">Only your followed TEAMS, not whole competitions — a goal alert for every Champions League match would be spam. Checks run only while one of your matches is being played.</string>
+    <string name="settings_wrong_pin">Wrong PIN</string>
+    <string name="settings_pin_length">Use 4 to 8 digits</string>
+
+    <!-- Bottom-bar styles (Settings ▸ Appearance ▸ Bottom bar style). -->
+    <string name="nav_style_aurora">Aurora Horizon — sunrise behind the tab</string>
+    <string name="nav_style_lightbox">Lightbox Letters — N O U R light up</string>
+    <string name="nav_style_thread">Nour Thread — نور glows, light pools</string>
+    <string name="nav_style_marquee">Marquee NOUR — cinema letter rail</string>
+    <string name="nav_style_ember">Ember Underline — the letter slides</string>
+    <string name="nav_style_filament">Filament Bulbs — letters heat up</string>
+
+    <!-- Player skins. -->
+    <string name="player_skin_classic">Classic</string>
+    <string name="player_skin_neon">Neon</string>
+    <string name="player_skin_glass">Glass</string>
+    <string name="player_skin_sunset">Sunset</string>
+    <string name="player_skin_music">Music</string>
+
+    <!-- Account sheet. -->
+    <string name="account_guest">Guest</string>
+    <string name="account_vip_settings">VIP settings</string>
+    <string name="account_downloads">Downloads</string>
+    <string name="account_backup">Backup my data</string>
+    <string name="account_backup_note">Saves subscriptions, history, IPTV login and favorites to Downloads</string>
+    <string name="account_restore">Restore from backup</string>
+    <string name="account_restore_note">Pick a NourTube backup file — the app restarts after restoring</string>
+
+    <!-- Crash report dialog. -->
+    <string name="crash_title">NourTube closed unexpectedly</string>
+    <string name="crash_body">Here’s exactly what happened, from the run before this one. Copy it and send it back — it’s what makes the crash fixable.\n\n</string>
+    <string name="crash_copy">Copy · نسخ</string>
+    <string name="crash_close">Close</string>
+
+    <!-- Links and Shared. -->
+    <string name="links_added">Added: %1$s</string>
+    <string name="links_paste_label">Paste a video link</string>
+    <string name="links_paste_placeholder">TikTok, Facebook, Instagram, X, or any public page</string>
+    <string name="links_paste_from_clipboard">Paste from clipboard</string>
+    <string name="links_add">Add</string>
+    <string name="links_note">Everything here plays in the normal NourTube player, and can be queued alongside YouTube and IPTV.</string>
+    <string name="links_empty">Nothing shared yet. Paste a link above, or tap Share in another app and pick NourTube.</string>
+    <string name="links_whatsapp_status">WhatsApp Status on this device</string>
+    <string name="links_whatsapp_note">Only files already saved on your phone, from the folders you’ve allowed.</string>
+    <string name="links_source_video">%1$s video</string>
+    <string name="links_badge_watched">WATCHED</string>
+    <string name="links_badge_new">NEW</string>
+    <string name="links_badge_unwatched">UNWATCHED</string>
+    <string name="links_downloading">downloading…</string>
+    <string name="links_add_to_queue">Add to queue</string>
+    <string name="links_more">More</string>
+    <string name="links_already_downloading">Already downloading</string>
+    <string name="links_download">Download</string>
+    <string name="links_download_part">Download part…</string>
+    <string name="links_download_part_hint">Open the video and use the player’s clip tool to pick a start and end.</string>
+    <string name="links_mark_unwatched">Mark as unwatched</string>
+    <string name="links_remove">Remove from list</string>
+    <string name="links_waiting_for_wifi">Waiting for Wi-Fi: downloads on mobile data are turned off in Services ▸ Data saver.</string>
+
+    <!-- TikTok tab. -->
+    <string name="tiktok_for_you">For you</string>
+    <string name="tiktok_favorites">Favorites</string>
+    <string name="tiktok_links">Links</string>
+    <string name="tiktok_whatsapp_saver">WhatsApp saver</string>
+    <string name="tiktok_search">Search</string>
+    <string name="tiktok_search_placeholder">Search TikTok, or paste any video link</string>
+    <string name="tiktok_go">Go</string>
+    <string name="tiktok_note">Keyword / @user / #hashtag search TikTok. Links from TikTok, Facebook, X or any public site play + download here.</string>
+    <string name="tiktok_play">Play</string>
+    <string name="tiktok_pause">Pause</string>
+    <string name="tiktok_favorite">Favorite</string>
+    <string name="tiktok_download">Download</string>
+    <string name="tiktok_share">Share</string>
+
+    <!-- Onboarding. -->
+    <string name="onboarding_title">Sign in to NourTube</string>
+    <string name="onboarding_no_picker">Google account picker isn’t available on this device — enter your name below instead.</string>
+    <string name="onboarding_google">Sign in with Google</string>
+    <string name="onboarding_your_name">Your name</string>
+    <string name="onboarding_continue">Continue</string>
+    <string name="onboarding_skip">Skip</string>
+
+    <!-- Report a problem. -->
+    <string name="feedback_sent">Thanks — your report was sent</string>
+    <string name="feedback_failed">Couldn’t send — check your connection and try again</string>
+    <string name="feedback_title">Report a problem</string>
+    <!-- Data saver: the mobile-data quality ceiling. -->
+    <string name="quality_low_360">Low — 360p (least data)</string>
+    <string name="quality_sd_480">Standard — 480p</string>
+    <string name="quality_hd_720">HD — 720p</string>
+    <string name="quality_unlimited">No limit (use full quality)</string>
+
+    <!-- Nour TV (free public playlists). -->
+    <string name="nourtv_title">Nour TV</string>
+    <string name="nourtv_live_tv">LIVE TV</string>
+    <string name="nourtv_live_event">LIVE EVENT</string>
+    <string name="nourtv_note">Free and open live TV — no account. For your paid channels (beIN, sports…), import your own IPTV subscription below — no typing.</string>
+    <string name="nourtv_favorites">Favorites</string>
+    <string name="nourtv_recently_watched">Recently watched</string>
+    <string name="nourtv_my_playlists">My playlists</string>
+    <string name="nourtv_channels">Channels</string>
+    <string name="nourtv_remove_playlist">Remove playlist</string>
+    <string name="nourtv_import_title">Import my channels from my subscription</string>
+    <string name="nourtv_import_note">Uses your saved IPTV login — one tap, no URL</string>
+    <string name="nourtv_add_playlist_title">Add your own playlist (M3U URL)</string>
+    <string name="nourtv_add_playlist">Add playlist</string>
+    <string name="nourtv_add_playlist_note">Paste any M3U/M3U8 playlist URL you’re entitled to — a free-to-air provider, or an M3U export from your own IPTV subscription.</string>
+    <string name="nourtv_name_optional">Name (optional)</string>
+    <string name="nourtv_playlist_url">Playlist URL</string>
+    <string name="nourtv_add">Add</string>
+    <string name="nourtv_cancel">Cancel</string>
+    <string name="nourtv_search_channels">Search channels</string>
+    <string name="nourtv_no_channels_match">No channels match “%1$s”</string>
+    <string name="nourtv_list_gone">This list is no longer available.</string>
+    <string name="nourtv_load_failed">Couldn’t load this list. Free public playlists come and go — check your connection and try again, or add your own working playlist from the list screen.</string>
+    <string name="nourtv_sign_in_first">Sign in to your IPTV portal on the Live TV tab first, then import.</string>
+
+    <!-- Football (live scores). -->
+    <string name="fb_requests_left">%1$d API requests left today (resets midnight UTC)</string>
+    <string name="fb_refresh">Refresh</string>
+    <string name="fb_show_all">Show all</string>
+    <string name="fb_vs">vs</string>
+    <string name="fb_score">%1$s - %2$s</string>
+    <string name="fb_live_minute">LIVE %1$s’</string>
+    <string name="fb_live">LIVE</string>
+    <string name="fb_half_time">HALF TIME</string>
+    <string name="fb_full_time">FULL TIME</string>
+    <string name="fb_postponed">POSTPONED</string>
+    <string name="fb_match_title">%1$s vs %2$s</string>
+    <string name="fb_no_channel_match">None of your channels obviously carries this match. Browse your Sports channels, or import an IPTV subscription that includes it.</string>
+    <string name="fb_most_likely_on">Most likely on:</string>
+    <string name="fb_browse_sports">Browse Sports channels</string>
+    <string name="fb_head_to_head">Head to head</string>
+    <string name="fb_table">Table</string>
+    <string name="fb_loading_match">Loading match details…</string>
+    <string name="fb_ht">HT</string>
+    <string name="fb_ft">FT</string>
+    <string name="fb_postponed_short">Postponed</string>
+    <string name="fb_watch_on_channels">Watch on your channels</string>
+    <string name="fb_no_channel_match_short">None of your channels obviously matches this match. Browse the Sports category to look yourself.</string>
+    <string name="fb_browse_sports_short">Browse Sports</string>
+    <string name="fb_col_team">Team</string>
+    <string name="fb_follow">Follow</string>
+    <string name="fb_unfollow">Unfollow</string>
+    <string name="fb_next_match">Next match</string>
+    <string name="fb_last_matches">Last matches</string>
+    <string name="fb_loading_team">Loading team…</string>
+    <string name="fb_back">Back</string>
+    <string name="fb_not_on_free_plan">Not on the free API plan</string>
+    <string name="fb_free_plan_note">Matches, scores and head-to-head still work.</string>
+    <string name="fb_quota_used">Today’s free API allowance (100 requests) is used up. It resets at midnight UTC — the days you already opened still work, because they’re cached.</string>
+    <string name="fb_sportsdb_limited">The free TheSportsDB key returns only a couple of matches a day worldwide — that’s a limit of the data source, not your follow list. Add a free api-sports.io key in Settings ▸ Live scores for the full schedule.</string>
+    <string name="fb_live_needs_key">Live in-play scores need an api-sports.io key. Add it in Settings ▸ Live scores.</string>
+    <string name="fb_no_live_now">No matches being played right now.</string>
+    <string name="fb_no_matches_day">No matches listed on this day.</string>
+    <string name="fb_no_followed_matches">No matches on this day for what you follow. Tap “Show all” to see everything the schedule has.</string>
+    <string name="fb_day_yesterday">Yesterday</string>
+    <string name="fb_day_today">Today</string>
+    <string name="fb_day_tomorrow">Tomorrow</string>
+    <string name="fb_goals_channel">Goals</string>
+    <string name="fb_goals_channel_desc">Goals in matches involving teams you follow</string>
+    <string name="fb_goal_title">⚽ GOAL%1$s</string>
+    <string name="fb_goal_body">%1$s %2$s - %3$s %4$s</string>
+
+    <!-- QR transfer (screen-to-camera / Wi-Fi handoff) and the install QR. -->
+    <string name="qr_send">Send</string>
+    <string name="qr_receive">Receive</string>
+    <string name="qr_send_something_else">Send something else</string>
+    <string name="qr_my_setup">My setup</string>
+    <string name="qr_any_file">Any file</string>
+    <string name="qr_fast_transfer">Fast transfer over Wi-Fi</string>
+    <string name="qr_name_and_size">%1$s · %2$s</string>
+    <string name="qr_transfer_code">Transfer code</string>
+    <string name="qr_sent">Sent ✔</string>
+    <string name="qr_sent_to">Sent to %1$d people ✔</string>
+    <string name="qr_code_still_works">The code still works — anyone else can scan it too. Leave this screen to stop.</string>
+    <string name="qr_progress_of">%1$s of %2$s</string>
+    <string name="qr_scan_once">Scan this once with the other phone — then you can put both phones down. Anyone on the same Wi-Fi can scan it, so several people can take it at once.</string>
+    <string name="qr_downloading_wifi">Downloading over Wi-Fi</string>
+    <string name="qr_put_phones_down">You can put both phones down now.</string>
+    <string name="qr_speed_steady">Steady — most reliable</string>
+    <string name="qr_speed_normal">Normal</string>
+    <string name="qr_speed_fast">Fast — only if it’s keeping up</string>
+    <string name="qr_size_and_blocks">%1$s · %2$d blocks</string>
+    <string name="qr_frame">QR frame %1$d</string>
+    <string name="qr_point_camera">Point the other phone’s camera at this screen and keep both still — propping them against something works far better than holding them.</string>
+    <string name="qr_sending_frame">Sending — frame %1$d</string>
+    <string name="qr_blocks_progress">%1$d / %2$d blocks · %3$d frames read</string>
+    <string name="qr_barely_reading">Barely reading the screen — move closer until the code fills most of the preview, and set the sender to Steady.</string>
+    <string name="qr_received">Received %1$s</string>
+    <string name="qr_point_this_camera">Point this camera at the other phone’s QR screen. Keep both still — propping them against something works far better than holding them.</string>
+    <string name="qr_camera_needed">Receiving needs the camera — it’s how the file arrives. Nothing is uploaded and no network is used.</string>
+    <string name="qr_allow_camera">Allow camera</string>
+    <string name="qr_install_title">Share NourTube</string>
+    <string name="qr_install_note">Point any phone’s camera at one of these and it downloads the app straight away. The codes keep working forever — they always give the newest version, so you never need a new one.</string>
+    <string name="qr_install_permission_note">The phone will ask permission to install from this source — that’s normal for an app that isn’t on Play Store, and only has to be allowed once.</string>
+    <string name="qr_install_code_cd">QR code to install %1$s</string>
+    <string name="qr_share_failed">Couldn’t prepare the image.</string>
+    <!-- WhatsApp saver. -->
+    <string name="wa_title">WhatsApp saver</string>
+    <string name="wa_back">Back</string>
+    <string name="wa_refresh">Refresh</string>
+    <string name="wa_save_all">Save all</string>
+    <string name="wa_share_via">Share via</string>
+    <string name="wa_tab_statuses">Status</string>
+    <string name="wa_tab_chats">From chats</string>
+    <string name="wa_tab_text">Text</string>
+    <string name="wa_copied">Copied to clipboard</string>
+    <string name="wa_find_media">Let NourTube find %1$s’s saved media</string>
+    <string name="wa_all_files_note">Turn on “Allow access to manage all files”, and NourTube finds the status and chat folders for you — no folder to hunt for. On the next screen, flip the toggle on, then come back.</string>
+    <string name="wa_allow_access">Allow access</string>
+    <string name="wa_pick_folder">Or pick the folder manually</string>
+    <string name="wa_no_statuses">No statuses right now. Open %1$s and view a few — they appear here once you’ve seen them, and %1$s deletes them again after about a day.</string>
+    <string name="wa_no_chat_media">No photos or videos from %1$s chats yet. Anything you receive and %1$s saves to your phone shows up here.</string>
+    <string name="wa_video">Video</string>
+    <string name="wa_save_item">Save %1$s</string>
+    <string name="wa_close">Close</string>
+    <string name="wa_page_of">%1$d / %2$d</string>
+    <string name="wa_saving">Saving…</string>
+    <string name="wa_download">Download</string>
+    <string name="wa_share">Share</string>
+    <string name="wa_extract_text">Extract text</string>
+    <string name="wa_text_from_photo">Text from photo</string>
+    <string name="wa_reading_text">Reading the text…</string>
+    <string name="wa_no_text_found">Couldn’t find any readable text in this photo.</string>
+    <string name="wa_copy">Copy</string>
+    <string name="wa_ok">OK</string>
+    <string name="wa_text_capture_on">Text capture is on. Open a text status in WhatsApp and read it — it’ll appear here to copy or share. WhatsApp doesn’t store text statuses as files, so this reads them off the screen and can occasionally miss one or catch other text.</string>
+    <string name="wa_clear_all">Clear all</string>
+    <string name="wa_delete">Delete</string>
+    <string name="wa_enable_title">Save WhatsApp text statuses</string>
+    <string name="wa_enable_note">WhatsApp never saves text statuses as files, so NourTube can only read them off the screen while you view them. Turn on the “NourTube — WhatsApp text status saver” accessibility service, then open a text status in WhatsApp. Nothing is uploaded; turn it off any time.</string>
+    <string name="wa_enable_button">Turn on text capture</string>
+    <string name="wa_folder_unreadable">That folder can’t be read. Pick the folder inside internal storage.</string>
+    <string name="wa_wrong_folder">Granted %1$s, but this needs %2$s (or a folder above it).</string>
+    <string name="wa_saved_to_gallery">Saved to your gallery</string>
+    <string name="wa_saved_count">Saved %1$d to your gallery</string>
+    <string name="wa_saved_failed_suffix">· %1$d couldn’t be saved</string>
+    <string name="wa_share_failed">Couldn’t prepare that to share. The status may have expired.</string>
+
+    <!-- Update checks and the forced-update gate. -->
+    <string name="upd_checking">Checking for updates…</string>
+    <string name="upd_up_to_date">You’re on the latest version.</string>
+    <string name="upd_check_failed">Couldn’t check right now. Try again later.</string>
+    <string name="upd_available">Update available</string>
+    <string name="upd_update_now">Update now</string>
+    <string name="upd_later">Later</string>
+    <string name="upd_downloading">Downloading update…</string>
+    <string name="upd_percent">%1$d%%</string>
+    <string name="upd_ok">OK</string>
+    <string name="upd_required">Update required</string>
+    <string name="upd_download_failed">Download failed. Check your connection and try again.</string>
+    <string name="upd_downloading_pct">Downloading…%1$s</string>
+    <string name="upd_retry">Retry</string>
+    <string name="upd_download_install">Download and install</string>
+    <string name="upd_open_browser">Download in browser</string>
+    <string name="upd_exit">Exit</string>
+
+    <!-- Owner-only shared-app dashboard. -->
+    <string name="dash_title">Shared app dashboard</string>
+    <string name="dash_back">Back</string>
+    <string name="dash_refresh">Refresh</string>
+    <string name="dash_load_failed">Couldn’t load the dashboard. Check your connection and pull refresh.</string>
+    <string name="dash_installs">Installs</string>
+    <string name="dash_active_now">Active now</string>
+    <string name="dash_users">Users</string>
+    <string name="dash_no_users">No one has opened the shared app yet.</string>
+    <string name="dash_no_name">(no name)</string>
+    <string name="dash_top_channels">Top channels</string>
+    <string name="dash_no_channels">No channels favourited yet.</string>
+    <string name="dash_trending_topics">Trending topics</string>
+    <string name="dash_reports">Problem reports (%1$d)</string>
+    <string name="dash_one_user">1 user</string>
+    <string name="dash_users_count">%1$d users</string>
+    <string name="dash_screenshot">Screenshot</string>
+    <string name="dash_just_now">just now</string>
+    <string name="dash_minutes_ago">%1$d min ago</string>
+    <string name="dash_hours_ago">%1$d h ago</string>
+    <string name="dash_days_ago">%1$d d ago</string>
+    <!-- Browser tab. -->
+    <string name="br_vpn_denied">VPN permission denied</string>
+    <string name="br_imported_config">Imported config</string>
+    <string name="br_ovpn_read_failed">Couldn’t read that .ovpn file</string>
+    <string name="br_no_pullable_video">No pullable video on this page — use Screen record for this site</string>
+    <string name="br_youtube_use_player">For YouTube, open it in the player and use its Download button</string>
+    <string name="br_default_download_title">NourTube Download</string>
+    <string name="br_downloading">Downloading… it’ll appear in your gallery</string>
+    <string name="br_no_media_url">Couldn’t find the video’s media URL yet — let it play a moment, then try again (or use Screen record)</string>
+    <string name="br_share_link">Share link</string>
+    <string name="br_private_tab">Private tab</string>
+    <string name="br_secure">Secure</string>
+    <string name="br_not_secure">Not secure</string>
+    <string name="br_search_or_type">Search or type a link</string>
+    <string name="br_stop_loading">Stop loading</string>
+    <string name="br_reload">Reload</string>
+    <string name="br_menu">Menu</string>
+    <string name="br_close_address_bar">Close address bar</string>
+    <string name="br_clear">Clear</string>
+    <string name="br_private_tab_note">Private tab — this page isn’t saved to history, and cookies from it are cleared when you close the last private tab.</string>
+    <string name="br_top_sites">Top sites</string>
+    <string name="br_unpin">Unpin</string>
+    <string name="br_pin_first">Pin to first slot</string>
+    <string name="br_remove">Remove</string>
+    <string name="br_add_a_site">Add a site</string>
+    <string name="br_add">Add</string>
+    <string name="br_pick_up_where">Pick up where you left</string>
+    <string name="br_tabs">Tabs</string>
+    <string name="br_private">Private</string>
+    <string name="br_tab_count">%1$s · %2$d</string>
+    <string name="br_new_tab">New tab</string>
+    <string name="br_close_tab">Close tab</string>
+    <string name="br_close_all_tabs">Close all tabs</string>
+    <string name="br_back_to_page">Back to page</string>
+    <string name="br_back">Back</string>
+    <string name="br_forward">Forward</string>
+    <string name="br_home_page">Home page</string>
+    <string name="br_find_in_page">Find in page</string>
+    <string name="br_find_counter">%1$d/%2$d</string>
+    <string name="br_previous_match">Previous match</string>
+    <string name="br_next_match">Next match</string>
+    <string name="br_close_find">Close find</string>
+    <string name="br_video_on_page">Video on this page</string>
+    <string name="br_record_site">%1$s — record it</string>
+    <string name="br_media_found">Media found</string>
+    <string name="br_play">Play</string>
+    <string name="br_screen_record">Screen record</string>
+    <string name="br_download_this_video">Download this video</string>
+    <string name="br_saved">Saved</string>
+    <string name="br_save">Save</string>
+    <string name="br_share">Share</string>
+    <string name="br_play_here">Play here</string>
+    <string name="br_download">Download</string>
+    <string name="br_stop">Stop</string>
+    <string name="br_record">Record</string>
+    <string name="br_new_private_tab">New private tab</string>
+    <string name="br_lock_screen">Lock screen</string>
+    <string name="br_desktop_site">Desktop site</string>
+    <string name="br_vpn">VPN</string>
+    <string name="br_vpn_connected">Connected</string>
+    <string name="br_vpn_connecting">Connecting…</string>
+    <string name="br_vpn_not_connected">Not connected</string>
+    <string name="br_bookmarks_history">Bookmarks and history</string>
+    <string name="br_clear_data">Clear browsing data</string>
+    <string name="br_clear_data_note">History, tiles, cookies and cache</string>
+    <string name="br_private_cookie_note">Private tabs aren’t saved to history. Cookies they set are cleared when the last private tab closes — Android’s WebView can’t give them a separate cookie jar on this phone’s version.</string>
+    <string name="br_bookmarks">Bookmarks</string>
+    <string name="br_no_bookmarks">Nothing saved yet — tap Save in the menu on any page.</string>
+    <string name="br_remove_bookmark">Remove bookmark</string>
+    <string name="br_history">History</string>
+    <string name="br_disconnect">Disconnect</string>
+    <string name="br_connection_log">Connection log</string>
+    <string name="br_copy">Copy</string>
+    <string name="br_log_note">If it won’t connect, copy this and send it — it says exactly what failed.</string>
+    <string name="br_vpn_gate_note">Free servers come from VPN Gate, a public relay list run by the University of Tsukuba. It’s volunteer-run, and the volunteers are almost all in East Asia — so the list is mostly Japan and Korea, and there is no Egypt or Arab country on it at all. For an Egyptian exit you need a paid provider; use “Import .ovpn config” below with the file they give you.</string>
+    <string name="br_import_ovpn">Import .ovpn config</string>
+    <string name="br_import_ovpn_note">Any working OpenVPN config — exported from another VPN app, or from a provider you pay for.</string>
+    <string name="br_pick_ovpn">Pick .ovpn file</string>
+    <string name="br_paste_ovpn">Paste .ovpn config here…</string>
+    <string name="br_pasted_config">Pasted config</string>
+    <string name="br_connect_pasted">Connect with pasted config</string>
+    <string name="br_fetching_servers">Fetching the server list… it’s a big file, so the first load takes a few seconds. After that it’s instant for 15 minutes.</string>
+    <string name="br_servers_failed">Couldn’t load the server list.</string>
+    <string name="br_retry">Retry</string>
+
+    <!-- Welcome tour (first launch) — the shared parts; the feature list itself is already bilingual. -->
+    <string name="whats_new_title">What’s new in this version</string>
+    <string name="whats_new_ok">Got it</string>
+    <!-- One bullet per user-facing change in the newest build; updated each round. An empty array
+         means "nothing user-facing changed" and the What's-new screen never shows. -->
+    <string-array name="whats_new_items">
+        <item>Live TV: a full program guide (EPG) — see what\'s on now and next across channels.</item>
+        <item>Keep listening with the screen off or while using other apps: Picture-in-Picture and background play.</item>
+        <item>Fixed a crash when opening a video from the playing-notification or the floating player.</item>
+        <item>Arabic videos no longer play YouTube\'s automatic English dub — the original audio is always picked.</item>
+        <item>Fixed videos failing to play with "this video can\'t be played" (updated the YouTube reader, retry on dead links).</item>
+        <item>Search: the keyboard Enter key now runs the search.</item>
+    </string-array>
+    <string name="welcome_title">Welcome to NourTube</string>
+    <string name="welcome_subtitle">Everything you watch, in one app — no ads, no accounts.</string>
+    <string name="welcome_cta">Get started</string>
+
+    <!-- Services hub. -->
+    <string name="services_card_cd">%1$s. %2$s</string>
+    <!-- Install-QR share sheet. -->
+    <string name="qr_install_share_text">Scan this to install %1$s</string>
+    <string name="qr_install_share_title">Share %1$s</string>
+    <string name="qr_install_no_share_app">No app to share with.</string>
+    <string name="qr_install_send_code">Send code</string>
+    <!-- TikTok tab empty states. -->
+    <string name="tiktok_empty_search">Search TikTok by keyword, @user or #hashtag — or paste a video link from TikTok, Facebook, X or any public site to play + download it.\n\nTikTok downloads come without the watermark. Tap For You for a trending feed.</string>
+    <string name="tiktok_empty_favorites">No favorites yet — tap the heart on a video to save it.</string>
+    <string name="tiktok_empty_links">No external Reels yet.\n\nShare a video from Facebook, Instagram, TikTok, X or any public site to NourTube — or paste its link above — and it plays here and stays saved for playback + download.</string>
+    <string name="tiktok_empty_no_results">No results found — try different words, a @user, a #hashtag, or paste a video link to play + download it without a watermark.</string>
+    <!-- Notification channels and the notifications the app posts outside the players. -->
+    <string name="notif_channel_updates">App updates</string>
+    <string name="notif_channel_updates_desc">Tells you when a new version of NourTube is ready</string>
+    <string name="notif_update_title">NourTube update available</string>
+    <string name="notif_update_fallback">Open NourTube to update.</string>
+    <string name="notif_channel_new_videos">New videos</string>
+    <string name="notif_channel_new_videos_desc">New uploads from channels you subscribe to</string>
+    <string name="notif_new_videos_summary">New from your subscriptions</string>
+    <string name="notif_new_videos_line">%1$s — %2$s</string>
+    <string name="notif_new_videos_title">%1$d new videos</string>
+    <string name="notif_new_videos_text">From channels you subscribe to</string>
+    <string name="notif_recording_screen">Recording screen</string>
+    <string name="notif_playing_in_popup">Playing in a popup</string>
+    <!-- Owner-only dashboard notifications. -->
+    <string name="dash_notif_channel">Shared app dashboard</string>
+    <string name="dash_notif_channel_desc">New users and trending channels on the shared app.</string>
+    <string name="dash_notif_new_user">New user on the shared app</string>
+    <string name="dash_notif_someone_opened">Someone opened NourTube Shared</string>
+    <string name="dash_notif_name_opened">%1$s opened NourTube Shared</string>
+    <string name="dash_notif_trending">Channel trending</string>
+    <string name="dash_notif_trending_body">%1$s is popular — %2$d users. Worth bundling?</string>
+    <string name="dash_notif_feedback">New problem report</string>
+    <string name="dash_notif_no_description">(no description)</string>
+    <string name="dash_notif_feedback_body">%1$s\n— %2$s</string>
+    <!-- The last few app-owned labels. -->
+    <string name="feedback_back">Back</string>
+    <string name="feedback_describe">Describe the problem…</string>
+    <string name="feedback_attached">Attached screenshot</string>
+    <string name="qr_install_send_link">Send link</string>
+    <string name="nourtv_my_subscription">My subscription — %1$s</string>
+    <!-- v1.16.0 Library > On this phone / Open with NourTube -->
+    <string name="phone_media_title">On this phone</string>
+    <string name="phone_media_search_hint">Search by name</string>
+    <string name="phone_media_clear_search">Clear search</string>
+    <string name="phone_media_filter_all">All</string>
+    <string name="phone_media_filter_video">Videos</string>
+    <string name="phone_media_filter_audio">Audio</string>
+    <string name="phone_media_internal_storage">Phone storage</string>
+    <string name="phone_media_folder_count">%1$d files</string>
+    <string name="phone_media_play_all">Play all</string>
+    <string name="phone_media_shuffle">Shuffle</string>
+    <string name="phone_media_play_next">Play next</string>
+    <string name="phone_media_add_to_queue">Add to queue</string>
+    <string name="phone_media_added_to_queue">Added to queue</string>
+    <string name="phone_media_will_play_next">Will play next</string>
+    <string name="phone_media_access_title">Allow NourTube to see your videos and audio</string>
+    <string name="phone_media_access_body">NourTube only plays your files. It never deletes, moves or changes them.</string>
+    <string name="phone_media_grant">Allow access</string>
+    <string name="phone_media_empty">No videos or audio found</string>
+    <string name="phone_media_no_results">No files match \"%1$s\"</string>
+    <string name="phone_media_more">More options</string>
+    <string name="phone_media_back">Back</string>
+    <string name="phone_media_open_failed">Couldn’t open this file</string>
+    <!-- Share-sheet label of the .LinkDownloadShare alias. -->
+    <string name="share_label_link_download">Download (NourTube)</string>
+    <!-- Browser: download with quality choice + ad blocker. -->
+    <string name="br_download_quality">Download – choose quality</string>
+    <string name="br_download_quality_sub">Any video on this page: YouTube, Facebook, Instagram, X…</string>
+    <string name="br_ad_block">Block ads</string>
+    <string name="br_ad_block_sub">Stops ads, pop-ups and trackers from known ad networks</string>
+    <!-- Floating download bubble (Phase 6). -->
+    <string name="bubble_channel">Download bubble</string>
+    <string name="bubble_notification_title">Download bubble is on</string>
+    <string name="bubble_notification_text">Copy a video link, then tap the bubble to download it.</string>
+    <string name="bubble_turn_off">Turn off</string>
+    <string name="bubble_no_link">Copy a video link first, then tap the bubble.</string>
+    <string name="bubble_content_description">Download the copied link</string>
+    <!-- Videos & Downloads tab: downloader entries. -->
+    <string name="tiktok_download_tab">Download</string>
+    <string name="tiktok_download_manager">Download Manager</string>
+    <!-- Bottom-bar label of the "Videos &amp; Downloads" tab (the full name does not fit). -->
+    <string name="nav_tiktok_short">Videos</string>
+    <string name="tiktok_paste_link">Paste link</string>
+    <string name="nourtv_welcome_title">Welcome to Nour TV</string>
+    <string name="nourtv_welcome_body">Free live channels from public playlists, sorted by category. Open a section, tap a channel to play. You can add your own playlist too.</string>
+    <string name="nourtv_welcome_ok">Got it</string>
+    <string name="tiktok_bg_channel">Feed playback</string>
+    <string name="tiktok_bg_playing">Playing in background</string>
+    <string name="tiktok_bg_paused">Paused</string>
+    <string name="tiktok_bg_pause">Pause</string>
+    <string name="tiktok_bg_resume">Resume</string>
+    <string name="tiktok_bg_stop">Close</string>
+    <string name="iptv_live_badge">● LIVE</string>
+</resources>

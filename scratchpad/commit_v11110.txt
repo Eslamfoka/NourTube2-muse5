@@ -1,0 +1,43 @@
+v1.11.10 (versionCode 74): a public Facebook video is no longer called deleted
+
+The owner shared a live, public video from a verified page (Al Ahly SC, globe
+icon) and got "This Facebook video isn't available any more -- it may have been
+deleted". The video was fine. The bug was mine, introduced in v1.11.9.
+
+ROOT CAUSE: I mapped cobalt's `error.api.fetch.empty` to Unavailable ("deleted")
+on the strength of a probe that used a FABRICATED Facebook id -- which of course
+answered "empty", because it did not exist. I generalised from an invalid
+fixture, which is exactly the trap the tikwm round documented as "HTTP 200 is not
+success".
+
+Re-probed against the owner's REAL share ids on 2026-08-13:
+
+  facebook.com/share/v/1CfuECrRNt/  -> error.api.fetch.empty, 3 attempts of 3
+  facebook.com/watch/?v=<public>    -> status:"redirect" + real fbcdn mp4,
+                                       same instance, same second
+
+So the instance is healthy for Facebook; it is the share-link SHAPE Meta will not
+serve. `fetch.empty` means "the fetch came back empty", never "the content is
+gone", and only cobalt's explicit content.*.unavailable codes may now claim that.
+
+ALSO MEASURED, and why no code change can open these links: Facebook answers
+/share/v/ with an HTTP 200 "Sorry, something went wrong" ERROR PAGE for every
+anonymous host and User-Agent combination tried -- www, m, mbasic, desktop UA,
+mobile UA, with and without the mibextid tracking parameter. So the HTML scrape
+fallback has nothing to read either. (My v1.11.9 tracking-param stripping was
+tested as a suspect and RULED OUT: identical failure with and without it.)
+
+Since there is no route, the app now says the useful thing instead of a wrong
+thing: ResolveFailure.ShareLinkUnresolvable tells the user to open the video in
+Facebook and copy the direct link (/watch/, /reel/ or /videos/), which provably
+resolves. That is its own reason rather than Temporary because "try again later"
+would be advice that never comes good.
+
+Two invariants now asserted over EVERY ResolveFailure value, so neither wrong
+claim can be reintroduced by a later branch:
+  - only LoginRequired may say "private" or "login"  (v1.11.9)
+  - only Unavailable may say "deleted" / "no longer exists"  (this round)
+
+No privacy check touched. Nothing else in v1.11.9 changed.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

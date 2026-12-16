@@ -1,0 +1,41 @@
+v1.11.12 (versionCode 76): opened videos leave the feed, all channels fetched, share plays
+
+Owner feedback, four items. Three fixed with evidence; the fourth is honestly
+reported as UNSOLVED rather than papered over.
+
+1. "the new video, when I see it, still appears as new"
+   The feed read only WatchedVideosRepository (the 60%/2-minute WatchedRule, the
+   owner's own earlier correction, deliberately unchanged). It ignored the OTHER
+   signal the app already records: PlayerLibraryBridge.onVideoOpened writes a
+   watch-history entry on every player open, and nothing was reading it.
+   Opened videos now leave both the 24h feed and the New 48h category. Nothing is
+   lost -- they remain in Library > History, and in Watched once they earn it.
+
+2. "the new video not from all subscribed channels, some channels only"
+   fetchSubscriptionsFeedWindow started ONE YouTube extraction per subscribed
+   channel simultaneously and dropped failures silently. Twenty-odd concurrent
+   extractions is exactly the request burst documented in v1.11.3 as having got
+   the device's IP throttled -- and a throttled fetch fails, so those channels
+   disappeared from the feed, differing run to run. Now fetched in batches of 4.
+
+3. "when I share this, it should open as I watch, and a download button"
+   A resolved link now opens the shared player immediately (autoPlayId, consumed
+   once so rotation doesn't re-open it) while still being saved to Links & Shared.
+
+4. TikTok/Facebook/Instagram playback -- HYPOTHESIS DISPROVEN, NOT FIXED
+   Hypothesis: playback used Media3's default User-Agent while every hand-rolled
+   HTTP call in the app (IptvDownloadWorker, TikTokSource, XtreamApi) sets a
+   browser one -- which would explain the owner's exact symptom that these
+   download but do not play.
+   MEASURED AND FALSE: a live v19.tiktokcdn.com URL and a live fbcdn.net URL both
+   answered HTTP 206 to Media3's default agent, to a browser agent, and to no
+   User-Agent at all.
+   MediaHttpFactory is kept but is explicitly documented as HARDENING, not a fix:
+   allowCrossProtocolRedirects removes a real failure mode (DefaultHttpDataSource
+   refuses https->http hops and Meta/TikTok URLs redirect), and agent consistency
+   between resolve and playback removes a signed-URL mismatch class. Every comment
+   claiming it fixed the report was corrected before commit.
+   The real cause is still unidentified. The next step is the owner's screen: the
+   player has shown the specific failure reason since v1.11.3.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

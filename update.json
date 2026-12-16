@@ -1,0 +1,6 @@
+{
+  "min_version_code": 93,
+  "kill": false,
+  "message": "⬇️ محمّل جديد لكل التطبيق\n\n• حمّل من أي رابط عام تقريبًا (يوتيوب، فيسبوك، إنستجرام، تيك توك، إكس…) واختر الجودة.\n• إيقاف مؤقت واستئناف لكل تحميل، Wi-Fi فقط، حد للسرعة، واختيار مجلد الحفظ.\n• أفلام ومسلسلات IPTV تُحمّل بنفس الطريقة، مع شريط تقدّم وإيقاف واستئناف في صفحة الفيلم.\n• تبويب «الفيديوهات والتنزيلات» بدل تيك توك، والمفضلة، وخيار «تحميل (NourTube)» في المشاركة.\n• المتصفح: حجب الإعلانات، وتحميل الفيديو من الصفحة (حتى يوتيوب المضمّن).\n• فقاعة تحميل عائمة (اختيارية): انسخ رابطًا ثم اضغط عليها.\n\n---\n\n⬇️ A new downloader for the whole app\n\n• Download from almost any public link (YouTube, Facebook, Instagram, TikTok, X…) and pick the quality.\n• Pause and resume every download, Wi-Fi only, speed limit, and your own save folder.\n• IPTV movies and episodes download the same way, with progress, pause and resume on the movie page.\n• \"Videos & Downloads\" tab instead of TikTok, Favorites, and \"Download (NourTube)\" in the share menu.\n• Browser: ad blocker, and download the video on the page (even embedded YouTube).\n• Floating download bubble (optional): copy a link, then tap it.\n",
+  "download_url": "https://github.com/Eslamfoka/nourtubeapk/releases/latest/download/NourTubeV1-arm64-v8a.apk"
+}

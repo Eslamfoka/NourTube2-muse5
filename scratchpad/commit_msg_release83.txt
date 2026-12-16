@@ -1,0 +1,12 @@
+release: update.json -> 83 (v1.14.0 live and verified on personal)
+
+Gates: 6,236 tests / 633 classes / 0 failures; aapt2 reads versionCode 83 in
+the built APK; the PUBLISHED APK was re-downloaded and read back as 83 at
+38,960,252 bytes, byte-identical in size to the gated local build.
+
+update-shared.json and update-plus.json read back as 77 -- untouched, not
+assumed. Their release assets are the unchanged v1.11.13 (77) binaries,
+attached only so releases/latest/download/... keeps resolving. The owner will
+say when to promote shared and plus.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

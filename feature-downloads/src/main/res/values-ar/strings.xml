@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Downloads: the per-video panel and the Download Manager screen. -->
+    <string name="dl_back">رجوع</string>
+    <string name="dl_manager_title">مدير التنزيلات</string>
+    <string name="dl_whatsapp_saver">حافظ حالات واتساب</string>
+    <string name="dl_none_yet">لا توجد تنزيلات بعد.\nستظهر هنا التنزيلات التي تبدأها (فيديوهات، IPTV، روابط خارجية).</string>
+    <string name="dl_kind_and_status">%1$s · %2$s</string>
+    <string name="dl_cancel">إلغاء</string>
+    <string name="dl_remove">إزالة</string>
+    <string name="dl_kind_video">فيديو</string>
+    <string name="dl_kind_audio">صوت</string>
+    <string name="dl_kind_stream">IPTV</string>
+    <string name="dl_kind_file">خارجي</string>
+    <string name="dl_status_queued">في الانتظار</string>
+    <string name="dl_status_downloading_pct">جارٍ التنزيل %1$d%%</string>
+    <string name="dl_status_downloading">جارٍ التنزيل…</string>
+    <string name="dl_status_saved">تم الحفظ</string>
+    <string name="dl_status_cancelled">أُلغي</string>
+    <string name="dl_status_failed">فشل</string>
+    <string name="dl_downloads">التنزيلات</string>
+    <string name="dl_manage">إدارة</string>
+    <string name="dl_retry">إعادة المحاولة</string>
+    <!-- Download from a link (yt-dlp engine). -->
+    <string name="ytdl_title">التحميل من رابط</string>
+    <string name="ytdl_hint">الصق رابط الفيديو</string>
+    <string name="ytdl_paste">لصق</string>
+    <string name="ytdl_analyze">فحص الرابط</string>
+    <string name="ytdl_analyzing">جارٍ فحص الرابط…</string>
+    <string name="ytdl_idle_hint">الصق أو شارك رابط فيديو عام من أي موقع تقريبًا (يوتيوب، فيسبوك، إنستجرام، تيك توك، إكس وغيرها)، ثم اختر الجودة.</string>
+    <string name="ytdl_pick_quality">اختر الجودة</string>
+    <string name="ytdl_download">تحميل</string>
+    <string name="ytdl_download_started">بدأ التحميل: %1$s</string>
+    <string name="ytdl_update_engine">تحديث المحرك</string>
+    <string name="ytdl_engine_updated">تم تحديث المحرك إلى %1$s</string>
+    <string name="ytdl_engine_current">المحرك محدّث بالفعل</string>
+    <string name="ytdl_engine_update_failed">تعذّر تحديث المحرك. تحقق من الاتصال.</string>
+    <string name="ytdl_copy_details">نسخ التفاصيل</string>
+    <string name="ytdl_channel_name">تحميلات الروابط</string>
+    <string name="ytdl_preparing">جارٍ التجهيز…</string>
+    <string name="ytdl_open_link">تحميل من رابط</string>
+    <string name="ytdl_err_private">هذا الفيديو خاص.</string>
+    <string name="ytdl_err_login">هذا الفيديو يتطلب تسجيل الدخول، لذلك لا يمكن تحميله.</string>
+    <string name="ytdl_err_age">هذا الفيديو مقيّد بالعمر ويتطلب تسجيل الدخول.</string>
+    <string name="ytdl_err_geo">هذا الفيديو غير متاح في بلدك.</string>
+    <string name="ytdl_err_drm">هذا الفيديو محمي (DRM) ولا يمكن تحميله.</string>
+    <string name="ytdl_err_not_found">الرابط غير موجود أو تم حذف الفيديو.</string>
+    <string name="ytdl_err_forbidden">الموقع رفض التحميل (403). حاول لاحقًا أو حدّث المحرك.</string>
+    <string name="ytdl_err_too_many">طلبات كثيرة جدًا. انتظر قليلًا ثم حاول مرة أخرى.</string>
+    <string name="ytdl_err_unsupported">هذا الرابط لا يحتوي على فيديو مدعوم.</string>
+    <string name="ytdl_err_no_video">لم يتم العثور على فيديو قابل للتحميل في هذا الرابط.</string>
+    <string name="ytdl_err_not_started">هذا البث المباشر أو العرض الأول لم يبدأ بعد.</string>
+    <string name="ytdl_err_format">هذه الجودة لم تعد متاحة. افحص الرابط مرة أخرى واختر جودة أخرى.</string>
+    <string name="ytdl_err_bot">طلب الموقع تحققًا أمنيًا. حاول لاحقًا أو حدّث المحرك.</string>
+    <string name="ytdl_err_no_space">مساحة التخزين غير كافية.</string>
+    <string name="ytdl_err_network">لا يوجد اتصال بالإنترنت أو لا يمكن الوصول إلى الموقع.</string>
+    <string name="ytdl_err_timeout">الموقع تأخر في الرد. حاول مرة أخرى.</string>
+    <string name="ytdl_err_engine">تعذّر تشغيل محرك التحميل. أعد تشغيل التطبيق وحاول مرة أخرى.</string>
+    <string name="ytdl_err_unknown">حدث خطأ. حاول مرة أخرى أو حدّث المحرك.</string>
+    <!-- Download Manager: pause/resume, search, settings (Phase 3). -->
+    <string name="ytdl_engine_updating">جارٍ تحديث محرك التحميل… (أول فحص في اليوم، قد يستغرق دقيقة)</string>
+    <string name="dlm_search">بحث</string>
+    <string name="dlm_search_hint">ابحث في التنزيلات…</string>
+    <string name="dlm_no_results">لا توجد تنزيلات تطابق البحث.</string>
+    <string name="dlm_options">خيارات التنزيلات</string>
+    <string name="dlm_pause_all">إيقاف الكل مؤقتًا</string>
+    <string name="dlm_resume_all">استئناف الكل</string>
+    <string name="dlm_clear_completed">إزالة المكتملة من القائمة</string>
+    <string name="dlm_settings">إعدادات التحميل</string>
+    <string name="dlm_pause">إيقاف مؤقت</string>
+    <string name="dlm_resume">استئناف</string>
+    <string name="dlm_open">فتح</string>
+    <string name="dlm_delete">حذف من الهاتف</string>
+    <string name="dlm_delete_q">حذف هذا الملف من الهاتف؟</string>
+    <string name="dlm_delete_failed">تعذّر حذف الملف. ربما تم حذفه بالفعل.</string>
+    <string name="dlm_open_failed">لا يوجد تطبيق على الهاتف يمكنه فتح هذا الملف.</string>
+    <string name="dlm_open_folder">فتح المجلد</string>
+    <string name="dlm_share">مشاركة</string>
+    <string name="dlm_folder_failed">لا يوجد مدير ملفات يمكنه عرض المجلد. المسار: %1$s</string>
+    <string name="dlm_status_paused">متوقف مؤقتًا</string>
+    <string name="dlm_status_waiting_wifi">في انتظار Wi-Fi</string>
+    <string name="dlm_wifi_only">Wi-Fi فقط</string>
+    <string name="dlm_wifi_only_sub">تنتظر تحميلات الروابط شبكة Wi-Fi وتستأنف تلقائيًا عند عودتها.</string>
+    <string name="dlm_speed_limit">حد السرعة</string>
+    <string name="dlm_unlimited">بدون حد</string>
+    <string name="dlm_folder">مجلد الحفظ</string>
+    <string name="dlm_folder_default">الافتراضي: Movies/NourTube و Music/NourTube</string>
+    <string name="dlm_folder_pick">اختيار مجلد</string>
+    <string name="dlm_folder_reset">استخدام الافتراضي</string>
+    <string name="dlm_settings_note">تنطبق على تحميلات الروابط التي تبدأها أو تستأنفها من الآن.</string>
+    <string name="dlm_done">تم</string>
+    <!-- Favorites (Phase 4). -->
+    <string name="fav_share_label">حفظ في المفضلة (NourTube)</string>
+    <string name="fav_saving">تم الحفظ في مفضلة NourTube. جارٍ تجهيز الفيديو…</string>
+    <string name="fav_already">هذا الفيديو موجود في المفضلة بالفعل.</string>
+    <string name="fav_added">تمت الإضافة إلى المفضلة</string>
+    <string name="fav_add">إضافة إلى المفضلة</string>
+    <string name="fav_title">المفضلة</string>
+    <string name="fav_search_hint">ابحث في المفضلة…</string>
+    <string name="fav_empty">لا توجد مفضلة بعد.
+شارك رابط فيديو واختر «حفظ في المفضلة (NourTube)»، أو اضغط «إضافة إلى المفضلة» بعد فحص الرابط.</string>
+    <string name="fav_processing">جارٍ التجهيز… (يمكنك مغادرة التطبيق)</string>
+    <string name="fav_tap_retry">اضغط لإعادة المحاولة</string>
+    <string name="fav_up_to">حتى %1$dp</string>
+    <string name="fav_remove_q">إزالة من المفضلة؟</string>
+    <string name="fav_remove_all">إزالة الكل</string>
+    <string name="fav_remove_all_q">إزالة كل المفضلة؟</string>
+    <string name="fav_remove_all_msg">ستتم إزالة كل الروابط المحفوظة من القائمة. الملفات التي حمّلتها تبقى على الهاتف.</string>
+    <!-- Floating download bubble (Phase 6). -->
+    <string name="dlm_bubble">فقاعة التحميل العائمة</string>
+    <string name="dlm_bubble_sub">زر صغير فوق التطبيقات الأخرى: انسخ رابط فيديو، اضغط عليه، واختر الجودة.</string>
+    <string name="dlm_bubble_permission">اسمح بـ «الظهور فوق التطبيقات الأخرى» لـ NourTube، ثم ارجع.</string>
+    <!-- Quality sheet used across the app. -->
+    <string name="qs_started">بدأ التحميل. تابعه في مدير التنزيلات.</string>
+    <string name="qs_direct_only">تعذّر قراءة جودات أخرى لهذا الفيديو. يمكنك تحميله كما هو.</string>
+    <string name="qs_original">تحميل بالجودة الأصلية</string>
+</resources>

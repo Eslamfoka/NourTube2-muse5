@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Library tab: history, watch later, liked, watched, playlists. -->
+    <string name="lib_history">History</string>
+    <string name="lib_clear">Clear</string>
+    <string name="lib_clear_history_title">Clear watch history?</string>
+    <string name="lib_cant_be_undone">This can’t be undone.</string>
+    <string name="lib_cancel">Cancel</string>
+    <string name="lib_recent_videos">Recent Videos</string>
+    <string name="lib_watched">Watched</string>
+    <string name="lib_watched_note">Videos you’ve actually watched</string>
+    <string name="lib_watch_later">Watch later</string>
+    <string name="lib_liked_videos">Liked videos</string>
+    <string name="lib_video_count">%1$d Videos</string>
+    <string name="lib_downloads">Downloads</string>
+    <string name="lib_playlists">Playlists</string>
+    <string name="lib_see_all">See all</string>
+    <string name="lib_new_playlist">New playlist</string>
+    <string name="lib_create">Create</string>
+    <string name="lib_playlist_video_count">%1$d videos</string>
+    <string name="lib_name">Name</string>
+    <string name="lib_back">Back</string>
+    <string name="lib_rename_playlist">Rename playlist</string>
+    <string name="lib_rename">Rename</string>
+    <string name="lib_delete_playlist">Delete playlist</string>
+    <string name="lib_delete_playlist_title">Delete playlist?</string>
+    <string name="lib_delete">Delete</string>
+    <string name="lib_no_videos_in_playlist">No videos in this playlist yet</string>
+    <string name="lib_remove_from_playlist">Remove from playlist</string>
+    <string name="lib_no_playlists">No playlists yet</string>
+    <string name="lib_nothing_here_yet">Nothing here yet</string>
+    <string name="lib_remove">Remove</string>
+    <string name="lib_ok">OK</string>
+    <string name="lib_on_this_phone">On this phone</string>
+    <string name="lib_on_this_phone_note">Your videos and audio</string>
+    <string name="lib_untitled_video">Video (title unavailable)</string>
+</resources>

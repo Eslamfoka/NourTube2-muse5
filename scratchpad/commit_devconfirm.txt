@@ -1,0 +1,29 @@
+docs: v1.15.0 is device-confirmed; restore the HANDOFF header I truncated
+
+DEVICE CONFIRMATION. The owner received the forced-update prompt, installed it,
+and reported the app running normally. With their external VPN on, a failing
+YouTube video showed "Blocked because of your VPN - This VPN server is being
+rejected by YouTube. Try another VPN server/location, or turn off VPN." That is
+the round verified end to end on real hardware under a real tunnel: the failure
+was measured on that device, the fix was written against that measurement, and
+the message it now prints was read back off that same device. HANDOFF's START
+HERE and PROGRESS's current-state block both said "not device-confirmed" and are
+corrected.
+
+START HERE item 2 is deliberately blunt -- "if this comes back it is NOT a code
+bug, do not reopen one" -- because the failure is YouTube refusing the tunnel's
+datacenter exit IP, and the next session's instinct on a repeat report will be to
+go looking through the extractor again. The remedy is a VPN server change.
+
+FIX: the previous docs commit (21c59cdbca) truncated HANDOFF.md. Rewriting the
+START HERE block by slicing from its heading dropped everything above it -- the
+"# NourTube - Session Handoff" title, the "read this first" line and the
+_Last updated_ header, 7,701 chars in all. The file still opened plausibly, which
+is why it survived review: it began with a valid-looking blockquote. Restored
+from 7598032009 and the block reapplied against the whole file rather than a
+slice.
+
+Worth remembering: a doc edit that anchors on "everything before X" is exactly
+the shape that loses a header silently. Anchor on both ends.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

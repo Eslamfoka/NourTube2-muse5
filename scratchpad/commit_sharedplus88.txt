@@ -1,0 +1,5 @@
+release: shared + plus -> 88 (v1.15.4 live on all three tracks)
+
+Facebook fix device-confirmed by the owner on personal, then promoted.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

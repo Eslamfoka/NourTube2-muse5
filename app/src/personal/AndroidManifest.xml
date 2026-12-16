@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!--
+          Captures WhatsApp TEXT statuses, which WhatsApp never writes to disk (unlike photo/video
+          statuses), so there is no file to read — the only source is the on-screen text. Scoped to
+          WhatsApp packages in @xml/whatsapp_status_accessibility. BIND_ACCESSIBILITY_SERVICE is
+          required so only the system can bind it. Off until the user enables it in Accessibility
+          settings; see WhatsAppStatusAccessibilityService.
+
+          PERSONAL ONLY (v1.15.6). Google Play Protect now blocks installing, from a browser, any
+          app that declares an accessibility service: "App blocked to protect your device" with
+          only "Got it" — no "Install anyway". Declared in main, it made the Plus APK on
+          nourtube.live uninstallable for everyone (seen 2026-10-29). The owner installs Personal
+          by hand, so it keeps the feature; Plus and Shared hide the Text tab instead
+          (WhatsAppStatusAccessibilityService.isDeclared).
+        -->
+        <service
+            android:name="com.nourtube.app.whatsapp.WhatsAppStatusAccessibilityService"
+            android:exported="false"
+            android:label="@string/whatsapp_text_capture_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/whatsapp_status_accessibility" />
+        </service>
+    </application>
+</manifest>

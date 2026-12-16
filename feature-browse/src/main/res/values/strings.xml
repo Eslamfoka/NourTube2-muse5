@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  YouTube Kids Mode (v1.14.0).
+
+  The first string resources in :feature-browse. Every other string on these screens is a hard-coded
+  English literal, which was tolerable while the screens were the owner's own; Kids Mode is used BY
+  a child and configured by an Arabic-speaking parent, so it is translated properly. Library-module
+  resources merge into the app at build time, and values-ar/ is picked up by the app's existing
+  language setting with no extra wiring. RTL needs nothing here: the app already sets
+  android:supportsRtl and these are plain strings inside standard Material layouts.
+-->
+<resources>
+    <string name="kids_mode_title">Kids Mode</string>
+    <string name="kids_mode_desc">Show only approved children\'s channels</string>
+    <string name="kids_mode_banner">Kids Mode is on — approved children\'s channels only</string>
+    <string name="kids_mode_subs_kept">Your own subscriptions are kept, and come back as soon as you turn this off.</string>
+    <string name="kids_mode_safety">Kids Mode chooses which channels appear. It is a content filter, not complete parental control.</string>
+    <string name="kids_mode_manage">Kids channels</string>
+    <string name="kids_mode_manage_count">%1$d of %2$d channels on</string>
+    <string name="kids_mode_pin_prompt">Enter the parent PIN to turn off Kids Mode</string>
+    <string name="kids_mode_pin_wrong">Wrong PIN</string>
+    <string name="kids_mode_turn_off">Turn off</string>
+    <string name="kids_mode_cancel">Cancel</string>
+    <string name="kids_mode_no_channels">No kids channels are switched on. Open “Kids channels” to choose some.</string>
+    <string name="kids_mode_empty_feed">Nothing new from the kids channels yet. Pull down to refresh.</string>
+    <string name="kids_channels_title">Kids channels</string>
+    <string name="kids_channels_note">These channels were checked against YouTube\'s own public feeds. Switch off any you would rather not have.</string>
+    <string name="kids_channels_select_all">Select all</string>
+    <string name="kids_channels_clear_all">Clear all</string>
+    <string name="kids_cat_songs">Children\'s songs</string>
+    <string name="kids_cat_cartoons">Cartoons</string>
+    <string name="kids_cat_learning">Learning</string>
+    <string name="kids_cat_stories">Stories</string>
+    <string name="kids_cat_religion">Quran &amp; Islamic learning</string>
+    <!-- Home feed, search, channel, subscriptions, notifications. -->
+    <string name="browse_from_your_subscriptions">From your subscriptions</string>
+    <string name="browse_for_you">For you</string>
+    <string name="browse_trending">Trending</string>
+    <string name="browse_nothing_found">Nothing found for this section.</string>
+    <string name="browse_filter_all">All</string>
+    <string name="browse_filter_continue">Continue</string>
+    <string name="browse_filter_new">New</string>
+    <string name="browse_filter_library">Library</string>
+    <string name="browse_filter_subs">Subscriptions</string>
+    <string name="browse_filter_live">Live</string>
+    <string name="browse_filter_podcasts">Podcasts</string>
+    <string name="browse_filter_football">Football</string>
+    <string name="browse_filter_religious">Religious</string>
+    <string name="browse_downloads">Downloads</string>
+    <string name="browse_music">Music</string>
+
+    <string name="browse_back">Back</string>
+    <string name="browse_search">Search</string>
+    <string name="browse_subscribe">Subscribe</string>
+    <string name="browse_unsubscribe">Unsubscribe</string>
+    <string name="browse_recent_searches">Recent searches</string>
+    <string name="browse_clear_all">Clear all</string>
+
+    <string name="browse_notifications">Notifications</string>
+    <string name="browse_no_notifications">No notifications yet</string>
+
+    <string name="browse_reorder_channels">Reorder channels</string>
+    <string name="browse_reorder_note">Hold and drag a channel, or use the arrows. Your order is used on Home and in Subscriptions, and is saved automatically.</string>
+    <string name="browse_no_subscriptions">No subscriptions yet.</string>
+    <string name="browse_move_up">Move up</string>
+    <string name="browse_move_down">Move down</string>
+
+    <string name="browse_subs_empty">Subscribe to channels to see their videos here</string>
+    <string name="browse_subs_import_prompt">Import your YouTube subscriptions (Google Takeout)</string>
+    <string name="browse_importing">Importing…</string>
+    <string name="browse_import">Import</string>
+    <string name="browse_import_subscriptions">Import subscriptions</string>
+    <string name="browse_exporting">Exporting…</string>
+    <string name="browse_export">Export</string>
+    <string name="browse_exported">Exported %1$d channels</string>
+    <string name="browse_nothing_to_export">You’re not subscribed to anything yet</string>
+    <string name="browse_export_failed">Couldn’t write the export file</string>
+    <string name="browse_imported">Imported %1$d channels</string>
+    <string name="browse_import_none_found">No subscriptions found in this file</string>
+    <string name="browse_window_24h">the last 24 hours</string>
+    <string name="browse_window_48h">the last 48 hours</string>
+    <string name="browse_nothing_unwatched">Nothing unwatched from %1$s. Watched videos are in Library ▸ Watched.</string>
+    <string name="browse_unwatched_count">%1$d unwatched from %2$s</string>
+    <string name="browse_tab_with_count">%1$s (%2$d)</string>
+    <string name="browse_tab_recent">Last 24 hours</string>
+    <string name="browse_tab_new">New · 48h</string>
+    <string name="browse_continue_watching">Continue watching</string>
+    <string name="browse_add_channel">Add</string>
+</resources>

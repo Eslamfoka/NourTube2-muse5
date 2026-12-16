@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The YouTube player: its screen, its info panel, its settings sheet, its media notification. -->
+    <string name="player_couldnt_connect">Couldn’t connect to the player</string>
+    <string name="player_go_back">Go back</string>
+    <string name="player_retry">Retry</string>
+    <string name="player_download">Download</string>
+    <string name="player_download_full">Full video</string>
+    <string name="player_download_video_quality">Video · %1$s</string>
+    <string name="player_download_audio_only">Audio only</string>
+    <string name="player_download_part">Download part</string>
+    <string name="player_now_playing">Now playing</string>
+    <string name="player_switch_to_video">Switch to video player</string>
+    <string name="player_jump_to_queue">Jump to queue</string>
+    <string name="player_settings">Player settings</string>
+    <string name="player_enter_fullscreen">Enter fullscreen</string>
+    <string name="player_exit_fullscreen">Exit fullscreen</string>
+    <string name="player_captions_none">CC</string>
+    <string name="player_off">Off</string>
+    <string name="player_queue_count">Queue · %1$d</string>
+    <string name="player_move_up_in_queue">Move up in queue</string>
+    <string name="player_move_down_in_queue">Move down in queue</string>
+    <string name="player_remove_from_queue">Remove from queue</string>
+
+    <!-- Info panel under the video. -->
+    <string name="player_show_more">Show more</string>
+    <string name="player_show_less">Show less</string>
+    <string name="player_views">%1$s views</string>
+    <string name="player_like">Like</string>
+    <string name="player_unlike">Unlike</string>
+    <string name="player_dislike">Dislike</string>
+    <string name="player_share">Share</string>
+    <string name="player_add_to">Add to</string>
+    <string name="player_background">Background</string>
+    <string name="player_popup">Popup</string>
+    <string name="player_video_player">Video player</string>
+    <string name="player_music_player">Music player</string>
+    <string name="player_subscribers">%1$s subscribers</string>
+    <string name="player_subscribed">Subscribed</string>
+    <string name="player_subscribe">Subscribe</string>
+    <string name="player_show_comments">Show Comments</string>
+    <string name="player_hide_comments">Hide comments</string>
+    <string name="player_comments_show_cd">Show comments</string>
+    <string name="player_comments_unavailable">Comments unavailable</string>
+    <string name="player_related_videos">Related videos</string>
+    <string name="player_auto_queue">Auto-queue</string>
+    <string name="player_video_options">Video options</string>
+
+    <!-- Settings sheet. -->
+    <string name="player_settings_title">Player settings</string>
+    <string name="player_settings_screen">Screen</string>
+    <string name="player_settings_repeat">Repeat</string>
+    <string name="player_settings_sound">Sound</string>
+    <string name="player_settings_brightness_gesture">Brightness gesture</string>
+    <string name="player_settings_zoom_gesture">Zoom gesture</string>
+    <string name="player_settings_captions">Captions</string>
+    <string name="player_settings_timer">Timer</string>
+    <string name="player_settings_hold_speed">Speed when holding</string>
+    <string name="player_resize_fit">Fit</string>
+    <string name="player_resize_fill">Fill</string>
+    <string name="player_resize_zoom">Zoom</string>
+    <string name="player_timer_minutes">%1$d min</string>
+
+    <!-- Media notification actions. -->
+    <string name="player_notif_repeat">Repeat</string>
+    <string name="player_notif_shuffle">Shuffle</string>
+    <string name="player_notif_next">Next</string>
+    <string name="player_notif_close">Close</string>
+
+    <!-- One-off messages the player raises (snackbars/toasts). -->
+    <string name="player_msg_screenshot_not_ready">Screenshot not available yet</string>
+    <string name="player_msg_screenshot_needs_q">Screenshots require Android 10 or newer</string>
+    <string name="player_msg_screenshot_failed">Couldn’t capture screenshot</string>
+    <string name="player_msg_screenshot_saved">Screenshot saved to Pictures/NourTube</string>
+    <string name="player_msg_screenshot_save_failed">Failed to save screenshot</string>
+    <string name="player_msg_clip_range">Select a valid clip range first</string>
+    <string name="player_msg_clip_needs_q">Clips require Android 10 or newer</string>
+    <string name="player_msg_clip_saved">Clip saved to Movies/NourTubeClips</string>
+    <string name="player_msg_clip_save_failed">Failed to save clip</string>
+    <string name="player_settings_quality">Quality</string>
+    <string name="player_settings_speed">Speed</string>
+</resources>

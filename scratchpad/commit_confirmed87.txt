@@ -1,0 +1,21 @@
+docs: v1.15.3 (87) device-confirmed on the owner's HONOR
+
+Both files told a future session "NOT device-confirmed — ask for results". The
+results are in, so they now say what was actually observed rather than what to
+go and ask.
+
+Owner, HONOR VNE-N41, installed over v1.15.2 as an update: Arabic correct in the
+YouTube action menu, Live TV / IPTV categories and search, the bottom navigation
+and Settings; RTL correct; English correct with LTR; **IPTV provider category
+names unchanged**.
+
+That last point is the one no test in this repo could prove. Every guard here
+checks what the app owns; whether a real portal's "English Movies 2026" survives
+untranslated depends on what the portal actually sends, and only a device on a
+real subscription can answer it.
+
+Both files also keep the note that publishing happened BEFORE that check, on the
+owner's repeated request. It was fine this time; the order to prefer is still
+device-first.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

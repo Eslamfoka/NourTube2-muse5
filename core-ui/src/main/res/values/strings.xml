@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Network-failure wording. The CLASSIFICATION lives in :core-common (pure Kotlin, shared with the -->
+    <!-- desktop build); only the sentences are here, so they can be translated without dragging Android -->
+    <!-- resources into a module the desktop compiles. %1$s is the service name ("YouTube", "your IPTV -->
+    <!-- portal") — itself a resource, so it too follows the app language. -->
+    <string name="net_service_youtube">YouTube</string>
+
+    <string name="net_vpn_ip_rejected_vpn">This VPN server is being rejected by %1$s. Try another VPN server/location, or turn off VPN.</string>
+    <string name="net_vpn_ip_rejected">%1$s is treating this connection as automated traffic and is asking for a sign-in. This usually clears by itself — try again later, or switch network.</string>
+    <string name="net_rate_limited_vpn">%1$s is rate-limiting this VPN server — its address is shared with many other people. Try another VPN server/location, or turn off VPN.</string>
+    <string name="net_rate_limited">%1$s is rate-limiting this connection. Wait a moment and try again.</string>
+    <string name="net_dns_unresolved_vpn">The VPN’s DNS can’t look up %1$s’s address. Try another VPN server/location, or turn off VPN.</string>
+    <string name="net_dns_unresolved">Couldn’t look up %1$s’s address — a DNS or connection problem. Check your connection and try again.</string>
+    <string name="net_timed_out_vpn">The VPN connection is too slow to reach %1$s right now. Try another VPN server/location, or turn off VPN.</string>
+    <string name="net_timed_out">%1$s took too long to answer. Check your connection and try again.</string>
+    <string name="net_tls_failed_vpn">The secure connection to %1$s failed through this VPN. Try another VPN server/location, or turn off VPN.</string>
+    <string name="net_tls_failed">The secure connection to %1$s failed. Check your connection, date and time, then try again.</string>
+    <string name="net_no_route_vpn">The VPN accepted the connection but nothing reached %1$s. Try another VPN server/location, or turn off VPN.</string>
+    <string name="net_no_route">Couldn’t open a connection to %1$s. Check your connection and try again.</string>
+    <string name="net_stream_url_rejected_vpn">This video’s link was issued to a different address, so %1$s refused it — the network changed after it was loaded. Tap Retry for a fresh link, and keep the VPN steady while it plays.</string>
+    <string name="net_stream_url_rejected">This video’s link has expired. Tap Retry to get a fresh one.</string>
+    <string name="net_content_unavailable">%1$s won’t share this one — it may be private, removed, or blocked in your region.</string>
+    <string name="net_extraction_failed_vpn">%1$s answered with something this app couldn’t read. If it keeps happening, try turning the VPN off.</string>
+    <string name="net_extraction_failed">%1$s didn’t answer with the details this time. Tap to try again.</string>
+    <string name="net_connection_lost_vpn">The connection to %1$s dropped through the VPN. Try another VPN server/location, or turn off VPN.</string>
+    <string name="net_connection_lost">Couldn’t reach %1$s. Check your connection and try again.</string>
+    <string name="net_unknown_vpn">Something went wrong loading this while the VPN was on. If it keeps happening, try turning the VPN off.</string>
+    <string name="net_unknown">Something went wrong loading this. Tap to try again.</string>
+
+    <!-- The bold heading above the message on the player's error screen. -->
+    <string name="net_head_vpn_ip_rejected">Blocked because of your VPN</string>
+    <string name="net_head_rate_limited">Too many requests from this connection</string>
+    <string name="net_head_dns_unresolved">Couldn’t look up the address</string>
+    <string name="net_head_timed_out">The connection timed out</string>
+    <string name="net_head_tls_failed">The secure connection failed</string>
+    <string name="net_head_no_route">Couldn’t reach the server</string>
+    <string name="net_head_stream_url_rejected">This link is no longer valid</string>
+    <string name="net_head_content_unavailable">This video can’t be played</string>
+    <string name="net_head_extraction_failed">Couldn’t read the answer</string>
+    <string name="net_head_connection_lost">The connection dropped</string>
+    <string name="net_head_unknown">Something went wrong</string>
+    <!-- Shared UI components (top bar, mini player, unified player controls, screen lock, voice search). -->
+    <string name="cui_notifications">Notifications</string>
+    <string name="cui_search">Search</string>
+    <string name="cui_video_options">Video options</string>
+    <string name="cui_views">%1$s views</string>
+    <string name="cui_repeat_off">Repeat off</string>
+    <string name="cui_repeat_all">Repeat all</string>
+    <string name="cui_repeat_one">Repeat one</string>
+    <string name="cui_previous">Previous</string>
+    <string name="cui_next">Next</string>
+    <string name="cui_play">Play</string>
+    <string name="cui_pause">Pause</string>
+    <string name="cui_shuffle_on">Shuffle on</string>
+    <string name="cui_shuffle_off">Shuffle off</string>
+    <string name="cui_close_mini_player">Close mini player</string>
+    <string name="cui_unlock_screen">Unlock screen</string>
+    <string name="cui_lock_screen">Lock screen</string>
+    <string name="cui_voice_search">Voice search</string>
+    <string name="cui_voice_prompt">Speak to search</string>
+    <string name="cui_voice_unavailable">This phone has no voice search app installed. You can still dictate: tap the search box, then press the mic on your keyboard.</string>
+    <string name="cui_ok">OK</string>
+</resources>

@@ -1,0 +1,32 @@
+docs: v1.15.0 (84) live on all three tracks; record the two publishing traps
+
+HANDOFF.md
+  - header and START HERE rewritten. START HERE now leads with what is actually
+    open: v1.15.0 is live and forced everywhere but NOTHING is device-confirmed
+    (the phone was unplugged before the build finished), and the VPN report is
+    fixed-as-far-as-possible rather than solved — if it comes back the answer is
+    "switch off Auto Select Server", not more code.
+  - the shared/plus promotion block: why the binaries had to be replaced before
+    the configs, and the raw.githubusercontent.com cache lag.
+
+PROGRESS.md
+  - Current state moved to v1.15.0 / 84 on all three tracks; the v1.14.0 block is
+    kept below it as "Previous state" rather than deleted.
+
+docs/VIDEO_PLAYER.md — the rebuild reference the owner wants to reuse elsewhere
+  - new §17 "Failure handling — the part that was missing for months". The honest
+    framing is deliberate: onPlayerError did not exist anywhere in this repo, so
+    every failure AFTER a successful extraction was invisible. Anyone rebuilding
+    this player should implement it on day one, which is now checklist item 7.
+  - the three rules that were earned by measurement: walk the cause chain (all
+    three HTTP stacks wrap), prefer the HTTP status over Media3's coarse error
+    code (403 and 404 arrive as the same code but mean opposite things), and split
+    the pure core from the adapter (PlaybackException cannot be constructed in a
+    plain JVM test).
+  - stream URLs are pinned to the exit IP, so a StreamInfo is NOT network-neutral
+    data — including the forceRefresh point, which was caught in review: without
+    it the re-resolve is served the same dead links and the recovery silently does
+    nothing.
+  - two new gotchas (12, 13) and the two new files in the file map.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

@@ -1,0 +1,311 @@
+{
+  "app_version": "NourTube",
+  "app_version_int": 0,
+  "subscriptions": [
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UC_nHR0DE9pP4IF6nYDxm2IQ",
+      "name": "رحلة في الماضي"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCum7DSqLYPc23jsyds-X97Q",
+      "name": "القناة الرسمية للإعلامي معتز مطر"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCwKRuvua6Z2b-Vv4xdId__A",
+      "name": "نجم الجماهير - أبوالمعاطي زكي"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UC7f8ItTDodTTJ4KZOKKz58g",
+      "name": "بروباجامدة - Propagamda "
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCSN1el6vGmXHRaulAT5lcnA",
+      "name": "CTRL Z"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCGU4cv1R9MrUoc4sc376E_Q",
+      "name": "محمد هشام"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UC5Lp3TmeFt39Z6G4o2DM6NA",
+      "name": "دكتور كورة "
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCegqXMgQA12ZF_G2BQFTjqw",
+      "name": "خمسينة اقتصاد"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UC4kRorAXuIkyIX6vwXKaLWg",
+      "name": "المخبر الاقتصادي - Mokhbir Eqtisadi"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UC-4KnPMmZzwAzW7SbVATUZQ",
+      "name": "AJ+ كبريت"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UC1NuE6xeMyyTCHq0sKjJ5IQ",
+      "name": "دروس الشيخ نبيل العوضي"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UC2PTN-MYpbtyPDW8fFfpw9Q",
+      "name": "حكايات مارو - 7ikayat Maro"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UC4oW7LDrlfOzK33JSRG0biQ",
+      "name": "تاريخ و كورافيا - شادى حبشى"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UC4tNC0SDwlGrx1SpTz-gJGA",
+      "name": "حياة وثائقية - Hayah Documentary"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UC6w3aos0Em4QvxHRM2ZOYBg",
+      "name": "Ahmed Ibrahim"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UC7XEyYzmo3RYxUph9P0ZIcw",
+      "name": "محمود خضر - Mahmoud Khidr"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UC8IwS3XqBuH47JLfY2FY0lw",
+      "name": "اسلام علوي _ Islam Elwy"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UC8Xnw1MuMyUPMgoAgAG7TOw",
+      "name": "الصورة مع لميس الحديدي"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCAhQ6OE0QwGmoIKdQFwTn2w",
+      "name": "أحمد العزب"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCBxm9WodPjj70GaiKTIRPGg",
+      "name": "Mohamed Shamseddine"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCFHlZ12s6vZ6ULQhnxJg5SA",
+      "name": "حارس الأهلي"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCJUCcJUeh0Cz2xyKwkw5Q1w",
+      "name": "beIN SPORTS"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCKn86N6YOft_Z7iRNkAYwYg",
+      "name": "Sameh Hussien - سامح حسين"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCN1Lyow-3R4jtN-cddDd_eQ",
+      "name": "AL HASHIM - حسن هاشم"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCNgEZIBf1J-6DVbqgR2i9FA",
+      "name": "Abdelrahman El-shabouny - الشابوني -"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCO6ST5lJ_wsVIM_6cBiqUvw",
+      "name": "Elplatform - البلاتفورم"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCOSZRhQf-9UcPjQjN3FV_4w",
+      "name": "Mohamed Taher محمد طاهر"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCPh5Xmy1jrnGKf7ZLIkP3tw",
+      "name": "البحبحاني"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCQHRLH8RQIrdGWMhf5heWiA",
+      "name": "OnePath Network"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCR5rlSvEHp1w4nzvWqHhMJQ",
+      "name": "IHAB ALI"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCRByj2Lo93cBlXlDp0TbwvQ",
+      "name": "filtration | فلتره"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCS38Br3VckSTjlwuzvVjYEg",
+      "name": "Mohamed Hassan TV"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCS3mdI6CjosSyMcPEZmMbrQ",
+      "name": "قناة معلومات إسلامية✔️"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCSFHcQ6-5uayv5v7yLQFUYA",
+      "name": "Waleed - وليد"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCSdyoKDGT4Y8p6PFeeoCNnw",
+      "name": "القناة الرسمية للشيخ محمد صديق المنشاوي"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCVZskiGhMTAOZFA-SJB_RJw",
+      "name": "Ahmed Adly | أحمد عدلي"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCX-I3fJ5E87swvZceRlk6aA",
+      "name": "نفحات - Nafahat"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCaIM7U5vrZkvLAz_BFCiyPw",
+      "name": "حكاوي - عمرو عابدين"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCch6Y4YgssEzMa4Q5zw4xjw",
+      "name": "قناة الشيخ سمير مصطفى الرسمية"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCctXZhXmG-kf3tlIXgVZUlw",
+      "name": "GaryVee"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCePJs1M5fKzUYDbAjRa1TSA",
+      "name": "anas action - أنس آكشن"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCexhOtGEhYQCrnzm_0EE3WQ",
+      "name": "عمرو موسى - غاوي قهوة"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCfJ6dB1ZitXCWC8RmY9NJrQ",
+      "name": "القناة الرسمية للشيخ محمود خليل الحصري"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCfZjHxob-9ZmmtmQobW0RzA",
+      "name": "Alfa Tv Network"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCfbAPcsSAFPricRSFFwzWzw",
+      "name": "طوفان اهلاوى - Tofan Ahlawy"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UChU-1ed3OUk7AkXaLbo3k3w",
+      "name": "Yousef Elkott l يوسف القط"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UChsJb2UU6d93SQFKo6HxTIw",
+      "name": "MRCPUK Paces with Dr Azhar"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCmeqakSoEdmxEtTnCFSbunw",
+      "name": "Al AHLY TV"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCpPZKwayH_pWPF20Ls0hgVw",
+      "name": "الشيخ نبيل العوضي"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCr7BKrix_acuO6ncqFAWWtg",
+      "name": "موقع أنا السلفي"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCrYASpUSnHhVSiPjIXvOxxw",
+      "name": "شريف يسري - Sherif Youssri"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCtJmfVv0a52Bu7BnJJtZXKw",
+      "name": "New Media Academy Life"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCtxVugs65wNyCKCYYxKPAkw",
+      "name": "Q.Muslima"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCvKQ3ajtVh6nQ-32dGC2b-A",
+      "name": "المحترف تمريض 👨‍⚕"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCwjLh640nGXSGa9iHRS31ag",
+      "name": "إذاعة ثمانية"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCyyJwcGEDsqMACgRClbxi3Q",
+      "name": "Bassem Opinions - باسم اوبينيونز"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCaawQRsi7o89d2h--DPoqlg",
+      "name": "Bahaa Alhussaini"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UC4gVIi9whO9X72_PVxES96A",
+      "name": "في الضلمة - In the dark"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCXioYh_B3UDqkdQ0NEwk_dg",
+      "name": "علاء صادق ظلال وأضواء Alaa Sadek"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UCVVFhhYafavGaHH7HdSDEIw",
+      "name": "كابتن دوله - Captain Dola"
+    },
+    {
+      "service_id": 0,
+      "url": "https://www.youtube.com/channel/UC1UYd7UAzwOPIKpjNRkho3A",
+      "name": "Elhistery _ الهستيري"
+    }
+  ]
+}

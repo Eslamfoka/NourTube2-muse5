@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Config for the text-status capture service. Scoped as tightly as the platform allows: it is handed
+  events from WhatsApp and WhatsApp Business ONLY (packageNames), reads window content so it can see
+  the status text, and asks for no other capability. See WhatsAppStatusAccessibilityService for why
+  this exists (text statuses are never written to disk) and how narrowly it acts.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:canRetrieveWindowContent="true"
+    android:notificationTimeout="300"
+    android:packageNames="com.whatsapp,com.whatsapp.w4b"
+    android:description="@string/whatsapp_text_capture_description" />

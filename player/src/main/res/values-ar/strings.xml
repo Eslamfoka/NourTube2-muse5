@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The YouTube player: its screen, its info panel, its settings sheet, its media notification. -->
+    <string name="player_couldnt_connect">تعذّر الاتصال بالمشغّل</string>
+    <string name="player_go_back">رجوع</string>
+    <string name="player_retry">إعادة المحاولة</string>
+    <string name="player_download">تنزيل</string>
+    <string name="player_download_full">الفيديو كاملًا</string>
+    <string name="player_download_video_quality">فيديو · %1$s</string>
+    <string name="player_download_audio_only">الصوت فقط</string>
+    <string name="player_download_part">تنزيل جزء</string>
+    <string name="player_now_playing">قيد التشغيل الآن</string>
+    <string name="player_switch_to_video">التبديل إلى مشغّل الفيديو</string>
+    <string name="player_jump_to_queue">الانتقال إلى قائمة الانتظار</string>
+    <string name="player_settings">إعدادات المشغّل</string>
+    <string name="player_enter_fullscreen">ملء الشاشة</string>
+    <string name="player_exit_fullscreen">إنهاء ملء الشاشة</string>
+    <string name="player_captions_none">الترجمة</string>
+    <string name="player_off">إيقاف</string>
+    <string name="player_queue_count">قائمة الانتظار · %1$d</string>
+    <string name="player_move_up_in_queue">تحريك لأعلى في القائمة</string>
+    <string name="player_move_down_in_queue">تحريك لأسفل في القائمة</string>
+    <string name="player_remove_from_queue">إزالة من القائمة</string>
+
+    <!-- Info panel under the video. -->
+    <string name="player_show_more">عرض المزيد</string>
+    <string name="player_show_less">عرض أقل</string>
+    <string name="player_views">%1$s مشاهدة</string>
+    <string name="player_like">إعجاب</string>
+    <string name="player_unlike">إلغاء الإعجاب</string>
+    <string name="player_dislike">عدم إعجاب</string>
+    <string name="player_share">مشاركة</string>
+    <string name="player_add_to">إضافة إلى</string>
+    <string name="player_background">الخلفية</string>
+    <string name="player_popup">نافذة منبثقة</string>
+    <string name="player_video_player">مشغّل الفيديو</string>
+    <string name="player_music_player">مشغّل الموسيقى</string>
+    <string name="player_subscribers">%1$s مشترك</string>
+    <string name="player_subscribed">مشترك</string>
+    <string name="player_subscribe">اشتراك</string>
+    <string name="player_show_comments">عرض التعليقات</string>
+    <string name="player_hide_comments">إخفاء التعليقات</string>
+    <string name="player_comments_show_cd">عرض التعليقات</string>
+    <string name="player_comments_unavailable">التعليقات غير متاحة</string>
+    <string name="player_related_videos">فيديوهات ذات صلة</string>
+    <string name="player_auto_queue">الإضافة التلقائية للقائمة</string>
+    <string name="player_video_options">خيارات الفيديو</string>
+
+    <!-- Settings sheet. -->
+    <string name="player_settings_title">إعدادات المشغّل</string>
+    <string name="player_settings_screen">الشاشة</string>
+    <string name="player_settings_repeat">تكرار</string>
+    <string name="player_settings_sound">الصوت</string>
+    <string name="player_settings_brightness_gesture">إيماءة السطوع</string>
+    <string name="player_settings_zoom_gesture">إيماءة التكبير</string>
+    <string name="player_settings_captions">الترجمة</string>
+    <string name="player_settings_timer">المؤقّت</string>
+    <string name="player_settings_hold_speed">السرعة عند الضغط المطوّل</string>
+    <string name="player_resize_fit">احتواء</string>
+    <string name="player_resize_fill">ملء</string>
+    <string name="player_resize_zoom">تكبير</string>
+    <string name="player_timer_minutes">%1$d دقيقة</string>
+
+    <!-- Media notification actions. -->
+    <string name="player_notif_repeat">تكرار</string>
+    <string name="player_notif_shuffle">عشوائي</string>
+    <string name="player_notif_next">التالي</string>
+    <string name="player_notif_close">إغلاق</string>
+
+    <!-- One-off messages the player raises (snackbars/toasts). -->
+    <string name="player_msg_screenshot_not_ready">لقطة الشاشة غير متاحة بعد</string>
+    <string name="player_msg_screenshot_needs_q">تتطلب لقطات الشاشة أندرويد 10 أو أحدث</string>
+    <string name="player_msg_screenshot_failed">تعذّر التقاط لقطة الشاشة</string>
+    <string name="player_msg_screenshot_saved">تم حفظ لقطة الشاشة في Pictures/NourTube</string>
+    <string name="player_msg_screenshot_save_failed">فشل حفظ لقطة الشاشة</string>
+    <string name="player_msg_clip_range">اختر نطاقًا صالحًا للمقطع أولًا</string>
+    <string name="player_msg_clip_needs_q">تتطلب المقاطع أندرويد 10 أو أحدث</string>
+    <string name="player_msg_clip_saved">تم حفظ المقطع في Movies/NourTubeClips</string>
+    <string name="player_msg_clip_save_failed">فشل حفظ المقطع</string>
+    <string name="player_settings_quality">الجودة</string>
+    <string name="player_settings_speed">السرعة</string>
+</resources>

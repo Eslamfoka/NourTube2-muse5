@@ -1,0 +1,21 @@
+release: update.json -> 84 (v1.15.0 live and verified on personal)
+
+Personal only. shared and plus configs were NOT written and were read back from
+the server as still 77, so nobody on those tracks is prompted. Their unchanged
+v1.11.13 (77) binaries are attached to this release purely so the
+releases/latest/download/... URLs those configs point at keep resolving.
+
+Verified from the server rather than from local build output:
+  - update.json -> 84, kill:false; update-shared/plus -> 77 (read back)
+  - all three latest/download URLs -> 200 application/vnd.android.package-archive
+  - the PUBLISHED personal APK re-downloaded and aapt2'd: versionCode='84',
+    package com.nourtube.app, SHA-256 identical to the gated local build
+    (3dd82f864a842027943ecea7211496a539b52494213727e4adeeb30f0f7b284c)
+  - published shared/plus APKs re-downloaded: versionCode='77' both
+  - RemoteUpdateConfig.blocks() against the live config: 83 -> forced,
+    84 -> runs; shared/plus at 77 -> not blocked
+
+Gates: gradlew test 5,960 tests / 0 failures / 0 errors (32m08s);
+assemblePersonalRelease BUILD SUCCESSFUL (6m26s).
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

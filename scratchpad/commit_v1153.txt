@@ -1,0 +1,68 @@
+v1.15.3 (versionCode 87): Arabic that is actually Arabic, everywhere
+
+The owner reported an Arabic phone showing an English YouTube action menu and a
+half-English Live TV screen, then: "i need to make arabic for any think not only
+this list".
+
+It was never a missing translation. Three separate faults produced it:
+
+1. Hard-coded English literals in Kotlin. No values-ar/ entry can reach
+   VideoOption("play", "Play", ...) -- there is nothing there to translate. This
+   was the whole action menu and most of Live TV.
+
+2. ViewModels building finished sentences. A ViewModel has no Context, so it
+   cannot see the chosen language; the login errors, the player's failure text
+   and the TikTok/football empty states were frozen in English.
+
+3. Only MainActivity was locale-wrapped. Services and the Application build
+   their own contexts, so every notification stayed in the phone's language --
+   not yet reported, but next.
+
+What changed
+------------
+* 965 source strings across 7 modules, each with an Arabic entry: app 713,
+  player 68, feature-browse 67, core-ui 53, feature-library 30,
+  feature-downloads 20, vip-ui 14. New res/ trees for the five modules that had
+  none.
+* AppLocaleWrapper (in :core-ui, so :player's notification service can reach it)
+  now wraps the Application and all four text-showing Services, not just the
+  Activity. setLocales + setLayoutDirection, so Arabic lays out RTL.
+* ViewModels name text instead of writing it: resource ids in state
+  (VideoOption.labelRes, ShowSnackbar(messageRes), PlayerUiEvent.Message,
+  NavStyle/PlayerSkin/SubscriptionsTab/MobileQuality/SettingsSection/SendSpeed)
+  and the new UiText for anything richer.
+* :core-common keeps its English failure wording -- the desktop build compiles
+  that module and has no resource system. :core-ui's NetworkFailureStrings holds
+  the translated version, and AppError/PlayerUiState.Error carry the
+  NetworkFailureKind so a screen can choose it.
+
+What is deliberately NOT translated
+-----------------------------------
+IPTV provider data: category names ("English Movies 2026", "Arabic Movies
+2026"), channel names, film and series titles, the portal username. Translating
+them would invent data the provider never sent and break the name matching that
+IptvCategoryIcons and the search box do. IptvLabels is the seam: a resource id
+for our five special buckets, null (and the portal's own name) for everything
+else. Also untouched: the NourTube wordmark and the three build-edition names.
+
+Guards
+------
+* StringResourcesTest -- en/ar parity in every module, no stranded or duplicate
+  keys, format specifiers must match (a mismatch throws only in Arabic, only on
+  that screen), no Arabic value left as English.
+* LocalizedScreensTest -- repo-wide: zero user-facing English literals in any UI
+  module outside a named allowlist. Also pins the provider-data rule and every
+  Service's attachBaseContext.
+* AppLocaleTest -- Arabic is RTL; :app and :core-ui agree where the setting lives.
+
+Gates
+-----
+* :app testPersonalDebugUnitTest -- 876 tests / 88 classes / 0 failures.
+* assemblePersonalRelease -- BUILD SUCCESSFUL (12m 18s).
+* The built arm64-v8a APK, read with aapt2: 1,193 strings carry an (ar) value
+  and all 22 keys from the two bug screenshots are present. That check is on the
+  APK rather than the source because the release build runs isShrinkResources.
+
+Full write-up, including what stays English on purpose: docs/LOCALIZATION.md
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

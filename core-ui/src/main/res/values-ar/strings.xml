@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Network-failure wording. The CLASSIFICATION lives in :core-common (pure Kotlin, shared with the -->
+    <!-- desktop build); only the sentences are here, so they can be translated without dragging Android -->
+    <!-- resources into a module the desktop compiles. %1$s is the service name ("YouTube", "your IPTV -->
+    <!-- portal") — itself a resource, so it too follows the app language. -->
+    <string name="net_service_youtube">يوتيوب</string>
+
+    <string name="net_vpn_ip_rejected_vpn">يرفض %1$s خادم VPN هذا. جرّب خادمًا أو موقعًا آخر، أو أوقف VPN.</string>
+    <string name="net_vpn_ip_rejected">يتعامل %1$s مع هذا الاتصال كحركة آلية ويطلب تسجيل الدخول. عادةً ما ينتهي هذا من تلقاء نفسه — أعد المحاولة لاحقًا أو غيّر الشبكة.</string>
+    <string name="net_rate_limited_vpn">يحدّ %1$s من عدد الطلبات من خادم VPN هذا — عنوانه مشترك مع أشخاص كثيرين. جرّب خادمًا أو موقعًا آخر، أو أوقف VPN.</string>
+    <string name="net_rate_limited">يحدّ %1$s من عدد الطلبات من هذا الاتصال. انتظر قليلًا ثم أعد المحاولة.</string>
+    <string name="net_dns_unresolved_vpn">لا يستطيع DNS الخاص بـ VPN العثور على عنوان %1$s. جرّب خادمًا أو موقعًا آخر، أو أوقف VPN.</string>
+    <string name="net_dns_unresolved">تعذّر العثور على عنوان %1$s — مشكلة في DNS أو في الاتصال. تحقق من اتصالك وأعد المحاولة.</string>
+    <string name="net_timed_out_vpn">اتصال VPN أبطأ من أن يصل إلى %1$s الآن. جرّب خادمًا أو موقعًا آخر، أو أوقف VPN.</string>
+    <string name="net_timed_out">استغرق %1$s وقتًا طويلًا للرد. تحقق من اتصالك وأعد المحاولة.</string>
+    <string name="net_tls_failed_vpn">فشل الاتصال الآمن بـ %1$s عبر هذا الـ VPN. جرّب خادمًا أو موقعًا آخر، أو أوقف VPN.</string>
+    <string name="net_tls_failed">فشل الاتصال الآمن بـ %1$s. تحقق من اتصالك ومن التاريخ والوقت ثم أعد المحاولة.</string>
+    <string name="net_no_route_vpn">قبل الـ VPN الاتصال لكن لم يصل شيء إلى %1$s. جرّب خادمًا أو موقعًا آخر، أو أوقف VPN.</string>
+    <string name="net_no_route">تعذّر فتح اتصال بـ %1$s. تحقق من اتصالك وأعد المحاولة.</string>
+    <string name="net_stream_url_rejected_vpn">أُصدر رابط هذا الفيديو لعنوان مختلف، لذلك رفضه %1$s — تغيّرت الشبكة بعد تحميله. اضغط «إعادة المحاولة» للحصول على رابط جديد، وأبقِ VPN ثابتًا أثناء التشغيل.</string>
+    <string name="net_stream_url_rejected">انتهت صلاحية رابط هذا الفيديو. اضغط «إعادة المحاولة» للحصول على رابط جديد.</string>
+    <string name="net_content_unavailable">لن يشارك %1$s هذا المقطع — قد يكون خاصًا أو محذوفًا أو محظورًا في منطقتك.</string>
+    <string name="net_extraction_failed_vpn">ردّ %1$s بشيء لم يستطع التطبيق قراءته. إذا تكرر ذلك، جرّب إيقاف VPN.</string>
+    <string name="net_extraction_failed">لم يرسل %1$s التفاصيل هذه المرة. اضغط لإعادة المحاولة.</string>
+    <string name="net_connection_lost_vpn">انقطع الاتصال بـ %1$s عبر الـ VPN. جرّب خادمًا أو موقعًا آخر، أو أوقف VPN.</string>
+    <string name="net_connection_lost">تعذّر الوصول إلى %1$s. تحقق من اتصالك وأعد المحاولة.</string>
+    <string name="net_unknown_vpn">حدث خطأ أثناء التحميل بينما كان VPN مفعّلًا. إذا تكرر ذلك، جرّب إيقاف VPN.</string>
+    <string name="net_unknown">حدث خطأ أثناء التحميل. اضغط لإعادة المحاولة.</string>
+
+    <!-- The bold heading above the message on the player's error screen. -->
+    <string name="net_head_vpn_ip_rejected">محظور بسبب VPN</string>
+    <string name="net_head_rate_limited">طلبات كثيرة جدًا من هذا الاتصال</string>
+    <string name="net_head_dns_unresolved">تعذّر العثور على العنوان</string>
+    <string name="net_head_timed_out">انتهت مهلة الاتصال</string>
+    <string name="net_head_tls_failed">فشل الاتصال الآمن</string>
+    <string name="net_head_no_route">تعذّر الوصول إلى الخادم</string>
+    <string name="net_head_stream_url_rejected">لم يعد هذا الرابط صالحًا</string>
+    <string name="net_head_content_unavailable">لا يمكن تشغيل هذا الفيديو</string>
+    <string name="net_head_extraction_failed">تعذّرت قراءة الرد</string>
+    <string name="net_head_connection_lost">انقطع الاتصال</string>
+    <string name="net_head_unknown">حدث خطأ ما</string>
+    <!-- Shared UI components (top bar, mini player, unified player controls, screen lock, voice search). -->
+    <string name="cui_notifications">الإشعارات</string>
+    <string name="cui_search">بحث</string>
+    <string name="cui_video_options">خيارات الفيديو</string>
+    <string name="cui_views">%1$s مشاهدة</string>
+    <string name="cui_repeat_off">إيقاف التكرار</string>
+    <string name="cui_repeat_all">تكرار الكل</string>
+    <string name="cui_repeat_one">تكرار المقطع</string>
+    <string name="cui_previous">السابق</string>
+    <string name="cui_next">التالي</string>
+    <string name="cui_play">تشغيل</string>
+    <string name="cui_pause">إيقاف مؤقت</string>
+    <string name="cui_shuffle_on">التشغيل العشوائي مفعّل</string>
+    <string name="cui_shuffle_off">التشغيل العشوائي متوقف</string>
+    <string name="cui_close_mini_player">إغلاق المشغّل المصغّر</string>
+    <string name="cui_unlock_screen">فتح قفل الشاشة</string>
+    <string name="cui_lock_screen">قفل الشاشة</string>
+    <string name="cui_voice_search">البحث الصوتي</string>
+    <string name="cui_voice_prompt">تحدّث للبحث</string>
+    <string name="cui_voice_unavailable">لا يوجد تطبيق بحث صوتي على هذا الهاتف. لا يزال بإمكانك الإملاء: اضغط على مربع البحث ثم على أيقونة الميكروفون في لوحة المفاتيح.</string>
+    <string name="cui_ok">حسنًا</string>
+</resources>

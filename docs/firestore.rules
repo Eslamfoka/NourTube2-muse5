@@ -1,0 +1,37 @@
+// Firestore security rules — NourTube owner dashboard + feedback, LOCKED TO THE OWNER'S ACCOUNT.
+//
+// PASTE THESE, then click PUBLISH: Firebase console -> Firestore Database -> Rules -> Publish.
+//
+// Reads are allowed ONLY when signed in as the owner (uid below), which only the owner's personal
+// build can do. Writes are open so the Shared installs report anonymously and users submit feedback
+// without any owner contact details in the app. The data is deliberately non-sensitive.
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner() {
+      return request.auth != null &&
+             request.auth.uid == 'pUC0AYzh1nRFhSF3xA9EEIUIvat2';
+    }
+
+    match /installs/{doc} {
+      allow read: if isOwner();
+      allow write: if true;
+    }
+    match /channel_counts/{doc} {
+      allow read: if isOwner();
+      allow write: if true;
+    }
+    match /topic_counts/{doc} {
+      allow read: if isOwner();
+      allow write: if true;
+    }
+    // Problem reports: any user may submit, only the owner reads them on the dashboard.
+    match /feedback/{doc} {
+      allow read: if isOwner();
+      allow create: if true;
+      allow update, delete: if isOwner();
+    }
+  }
+}

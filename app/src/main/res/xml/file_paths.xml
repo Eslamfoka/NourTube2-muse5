@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round 20 in-app update: exposes the app's cache dir so the downloaded update APK can be shared
+     with the system package installer via FileProvider. -->
+<paths>
+    <cache-path
+        name="update_cache"
+        path="update/" />
+    <!-- WhatsApp saver "Share": a status is copied here, then handed to another app via a
+         content:// URI (a raw file:// or another app's document URI can't be shared safely). -->
+    <cache-path
+        name="whatsapp_share"
+        path="whatsapp-share/" />
+    <!-- "Share NourTube": the install QR is rendered to a PNG here so it can be sent on WhatsApp
+         or saved, rather than only existing on screen. -->
+    <cache-path
+        name="install_qr"
+        path="install-qr/" />
+</paths>

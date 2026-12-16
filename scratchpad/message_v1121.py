@@ -1,0 +1,41 @@
+# -*- coding: utf-8 -*-
+"""Owner-facing release notes for v1.12.1 (versionCode 81). Arabic first, then English.
+
+Never print this from a Windows console: cp1252 stdout dies on the Arabic and the emoji.
+"""
+
+MESSAGE = (
+    "🎤 جديد: البحث بالصوت\n\n"
+    "• زر ميكروفون بجانب مربع البحث في ثلاثة أماكن: بحث يوتيوب، وبحث تيك توك، وبحث القنوات "
+    "والأفلام في البث المباشر.\n"
+    "• تكلّم بالعربية أو الإنجليزية — التطبيق يطلب من نظام التعرّف على الصوت اللغة المناسبة "
+    "تلقائيًا حسب لغة التطبيق (العربية: لهجة مصرية).\n"
+    "• الكلام يمر بنفس مسار الكتابة تمامًا، فالاقتراحات والسجل والنتائج تعمل كالمعتاد.\n\n"
+    "🔒 الخصوصية\n\n"
+    "• التطبيق لا يسجّل الصوت بنفسه، ولا يطلب إذن الميكروفون إطلاقًا.\n"
+    "• التعرّف على الكلام يتم داخل نظام الهاتف نفسه وبواجهته وإذنه، والتطبيق يستلم النص النهائي فقط.\n\n"
+    "⚠️ ملاحظة صريحة عن هاتفك\n\n"
+    "• التعرّف على الصوت في أندرويد يأتي عادةً من تطبيق Google، وهاتفك (هواوي) بلا خدمات Google.\n"
+    "• لذلك التطبيق يسأل النظام أولًا: إن لم يجد أي تطبيق تعرّف صوتي، يظهر لك تنبيه واضح يوضح "
+    "البديل الذي يعمل فعلًا على هاتفك — زر الميكروفون في لوحة المفاتيح، يكتب في نفس المربع.\n"
+    "• لن يحدث أي تعطّل في الحالتين.\n\n"
+    "---\n\n"
+    "🎤 New: voice search\n\n"
+    "• A mic button beside the search box in three places: YouTube search, TikTok search, and Live "
+    "TV channel/movie/series search.\n"
+    "• Speak Arabic or English — the app asks the recognizer for the right language automatically "
+    "based on the app language (Arabic uses the Egyptian dialect).\n"
+    "• Speech goes through exactly the same path as typing, so suggestions, history and results all "
+    "behave as usual.\n\n"
+    "🔒 Privacy\n\n"
+    "• The app never records audio itself and holds no microphone permission at all.\n"
+    "• Recognition happens inside the phone's own system recognizer, under its UI and its "
+    "permission; the app receives only the finished text.\n\n"
+    "⚠️ An honest note about your phone\n\n"
+    "• Android's speech recognition normally comes from the Google app, and your Huawei has no "
+    "Google services.\n"
+    "• So the app asks the system first: if no recognizer is installed, it shows a clear message "
+    "naming the alternative that does work on your phone — the mic button on your keyboard, which "
+    "types into the same box.\n"
+    "• Either way, nothing crashes.\n"
+)

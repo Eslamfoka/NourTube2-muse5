@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Library tab: history, watch later, liked, watched, playlists. -->
+    <string name="lib_history">السجل</string>
+    <string name="lib_clear">مسح</string>
+    <string name="lib_clear_history_title">مسح سجل المشاهدة؟</string>
+    <string name="lib_cant_be_undone">لا يمكن التراجع عن هذا.</string>
+    <string name="lib_cancel">إلغاء</string>
+    <string name="lib_recent_videos">الفيديوهات الأخيرة</string>
+    <string name="lib_watched">تمت مشاهدتها</string>
+    <string name="lib_watched_note">الفيديوهات التي شاهدتها فعلًا</string>
+    <string name="lib_watch_later">المشاهدة لاحقًا</string>
+    <string name="lib_liked_videos">الفيديوهات المُعجب بها</string>
+    <string name="lib_video_count">%1$d فيديو</string>
+    <string name="lib_downloads">التنزيلات</string>
+    <string name="lib_playlists">قوائم التشغيل</string>
+    <string name="lib_see_all">عرض الكل</string>
+    <string name="lib_new_playlist">قائمة تشغيل جديدة</string>
+    <string name="lib_create">إنشاء</string>
+    <string name="lib_playlist_video_count">%1$d فيديو</string>
+    <string name="lib_name">الاسم</string>
+    <string name="lib_back">رجوع</string>
+    <string name="lib_rename_playlist">إعادة تسمية قائمة التشغيل</string>
+    <string name="lib_rename">إعادة تسمية</string>
+    <string name="lib_delete_playlist">حذف قائمة التشغيل</string>
+    <string name="lib_delete_playlist_title">حذف قائمة التشغيل؟</string>
+    <string name="lib_delete">حذف</string>
+    <string name="lib_no_videos_in_playlist">لا توجد فيديوهات في قائمة التشغيل هذه بعد</string>
+    <string name="lib_remove_from_playlist">إزالة من قائمة التشغيل</string>
+    <string name="lib_no_playlists">لا توجد قوائم تشغيل بعد</string>
+    <string name="lib_nothing_here_yet">لا يوجد شيء هنا بعد</string>
+    <string name="lib_remove">إزالة</string>
+    <string name="lib_ok">حسنًا</string>
+    <string name="lib_on_this_phone">على هذا الهاتف</string>
+    <string name="lib_on_this_phone_note">فيديوهاتك وصوتياتك</string>
+    <string name="lib_untitled_video">فيديو (العنوان غير متاح)</string>
+</resources>
