@@ -19,3 +19,12 @@ scratchpad/pipeline.heartbeat
 
 # oh-my-claudecode tool state (created in whatever folder the session is in)
 .omc/
+
+# Muse 5: signing keys and env files never enter this repo again. The original repo's
+# committed release keystore is compromised and retired; signing is the standard debug
+# key in CI, or CI secrets for release — never a committed file.
+*.jks
+*.keystore
+keystore/
+.env*
+!.env.example
