@@ -123,9 +123,10 @@ android {
                 if (abi != null) "NourTubeV1-$flavor-$abi.apk" else "NourTubeV1-$flavor.apk"
         }
     }
-    // Self-signed release signing (personal-use app, sideloaded — not a store upload). The
-    // keystore lives in-repo so any machine can rebuild an installable release; the passwords
-    // protect nothing sensitive (the key only proves "same app" for upgrade installs).
+    // Muse 5: no signing key lives in this repo. The original repo's in-repo release
+    // keystore and its hardcoded passwords were removed — that key is public now and is
+    // retired forever. Signing is the CI key from secrets (nt2ci, below) when present,
+    // and otherwise the standard debug key (debug) or unsigned (release).
     signingConfigs {
         // NourTube2: ONE fixed key for every CI debug build, so a new APK upgrades the previous one
         // in place. The keystore and its password live in GitHub Actions secrets, not in the repo.
@@ -137,12 +138,6 @@ android {
                 keyAlias = "nt2"
                 keyPassword = System.getenv("NT2_KEYSTORE_PASS")
             }
-        }
-        create("release") {
-            storeFile = rootProject.file("keystore/nourtube-release.jks")
-            storePassword = "nourtube2026"
-            keyAlias = "nourtube"
-            keyPassword = "nourtube2026"
         }
     }
     buildTypes {
