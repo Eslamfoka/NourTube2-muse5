@@ -67,6 +67,28 @@ class RemoteUpdateConfigTest {
         assertTrue(config.blocks(installedVersionCode = 56))
     }
 
+    /** Muse 5: the feed may publish the APK's SHA-256; only a well-formed hash is kept. */
+    @Test
+    fun `apk_sha256 is parsed and normalised, garbage is dropped`() {
+        val good = parseRemoteUpdateConfig(
+            """{"apk_sha256":"  ${"A".repeat(64)}  "}""",
+        )!!
+        assertEquals("a".repeat(64), good.apkSha256)
+        val bad = parseRemoteUpdateConfig("""{"apk_sha256":"not-a-hash"}""")!!
+        assertEquals("", bad.apkSha256)
+        val absent = parseRemoteUpdateConfig("{}")!!
+        assertEquals("", absent.apkSha256)
+    }
+
+    /** Muse 5: a cleartext download URL is never fetched — it is dropped at parse time. */
+    @Test
+    fun `a cleartext download_url is dropped`() {
+        val config = parseRemoteUpdateConfig(
+            """{"download_url":"http://x/app.apk"}""",
+        )!!
+        assertEquals("", config.downloadUrl)
+    }
+
     @Test
     fun `a stale latest_version_code never lowers the announced version`() {
         val config = parseRemoteUpdateConfig(

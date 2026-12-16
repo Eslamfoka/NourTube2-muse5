@@ -127,6 +127,12 @@ fun RemoteUpdateGate() {
                 ui = UpdateUi.Failed(config)
                 return@launch
             }
+            // Muse 5: when the feed published a SHA-256, the file must match it before it is
+            // armed or installed (a mismatch deletes it and lands on the same Failed state).
+            if (!ApkUpdateInstaller.verifyDownloaded(apk, config.apkSha256)) {
+                ui = UpdateUi.Failed(config)
+                return@launch
+            }
             // v1.14.0: arm the one-shot restart before handing the APK over. From here the package
             // manager may kill this process at any moment, so anything recorded after install()
             // might never be written -- see UpdateRestart.armRestart.

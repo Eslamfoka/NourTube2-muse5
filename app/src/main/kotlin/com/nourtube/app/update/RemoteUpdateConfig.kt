@@ -20,6 +20,9 @@ import kotlinx.serialization.json.longOrNull
  * - [minVersionCode]: installs older than this must update (0 = no floor).
  * - [kill]: if true, the app is blocked regardless of version (a hard remote off-switch).
  * - [message]/[downloadUrl]: shown on the blocking dialog.
+ * - [apkSha256]: Muse 5 — the SHA-256 of the APK at [downloadUrl], when the feed publishes
+ *   one. The downloaded file is verified against it before install; a cleartext
+ *   (`http://`) [downloadUrl] is dropped at parse time, never fetched.
  */
 data class RemoteUpdateConfig(
     val minVersionCode: Long = 0,
@@ -32,6 +35,11 @@ data class RemoteUpdateConfig(
      * [availableVersionCode] falls back to [minVersionCode].
      */
     val latestVersionCode: Long = 0,
+    /**
+     * SHA-256 (lowercase hex, 64 chars) of the APK [downloadUrl] points at, or "" when the
+     * feed does not publish one — verification only engages when this is non-blank.
+     */
+    val apkSha256: String = "",
 ) {
     /** Whether an install at [installedVersionCode] must be blocked from proceeding. */
     fun blocks(installedVersionCode: Long): Boolean = kill || installedVersionCode < minVersionCode
@@ -53,8 +61,13 @@ fun parseRemoteUpdateConfig(json: String): RemoteUpdateConfig? {
         minVersionCode = root["min_version_code"]?.jsonPrimitive?.longOrNull ?: default.minVersionCode,
         kill = root["kill"]?.jsonPrimitive?.booleanOrNull ?: default.kill,
         message = root["message"]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() } ?: default.message,
-        downloadUrl = root["download_url"]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() } ?: default.downloadUrl,
+        downloadUrl = root["download_url"]?.jsonPrimitive?.contentOrNull
+            ?.takeIf { it.isNotBlank() && it.startsWith("https://", ignoreCase = true) }
+            ?: default.downloadUrl,
         latestVersionCode = root["latest_version_code"]?.jsonPrimitive?.longOrNull ?: default.latestVersionCode,
+        apkSha256 = root["apk_sha256"]?.jsonPrimitive?.contentOrNull
+            ?.trim()?.lowercase()?.takeIf { it.matches(Regex("[0-9a-f]{64}")) }
+            ?: default.apkSha256,
     )
 }
 

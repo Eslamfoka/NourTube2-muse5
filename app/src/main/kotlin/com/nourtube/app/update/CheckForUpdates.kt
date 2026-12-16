@@ -90,10 +90,15 @@ fun CheckForUpdates(content: @Composable (onClick: () -> Unit) -> Unit) {
                         val apk = ApkUpdateInstaller.download(context, url) { p ->
                             state = CheckState.Downloading(s.config, p)
                         }
+                        // Muse 5: when the feed published a SHA-256, the file must match it
+                        // before anything is armed or installed (a mismatch deletes it).
+                        val verified = apk?.takeIf {
+                            ApkUpdateInstaller.verifyDownloaded(it, s.config.apkSha256)
+                        }
                         // v1.14.0: arm the one-shot restart before the installer is launched --
                         // this process can be killed the moment the package is replaced.
-                        if (apk != null) UpdateRestart.armRestart(context, s.config.minVersionCode)
-                        state = if (apk != null && ApkUpdateInstaller.install(context, apk)) CheckState.Idle
+                        if (verified != null) UpdateRestart.armRestart(context, s.config.minVersionCode)
+                        state = if (verified != null && ApkUpdateInstaller.install(context, verified)) CheckState.Idle
                         else CheckState.Failed
                     }
                 }) { Text(stringResource(R.string.upd_update_now)) }

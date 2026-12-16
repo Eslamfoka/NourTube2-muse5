@@ -1,8 +1,11 @@
 package com.nourtube.app.update
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 
 /**
  * Pins [ApkUpdateInstaller.parseContentRangeTotal]: a 416 response's `Content-Range` header is how
@@ -21,6 +24,38 @@ class ApkUpdateInstallerTest {
         assertNull(ApkUpdateInstaller.parseContentRangeTotal(""))
         assertNull(ApkUpdateInstaller.parseContentRangeTotal("bytes */abc"))
         assertNull(ApkUpdateInstaller.parseContentRangeTotal("bytes */0"))
+    }
+
+    /** Muse 5: SHA-256 of the empty input is the well-known constant — pins the hex wiring. */
+    @Test
+    fun `sha256Hex hashes a file's bytes`() {
+        val file = File.createTempFile("apk-hash", ".bin")
+        try {
+            file.writeBytes(ByteArray(0))
+            assertEquals(
+                "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                ApkUpdateInstaller.sha256Hex(file),
+            )
+        } finally {
+            file.delete()
+        }
+    }
+
+    /** Muse 5: no published hash = no gate; a mismatch deletes the file and refuses. */
+    @Test
+    fun `verifyDownloaded gates on the published hash`() {
+        val file = File.createTempFile("apk-verify", ".bin")
+        try {
+            file.writeBytes("apk".toByteArray())
+            val hash = ApkUpdateInstaller.sha256Hex(file)
+            assertTrue(ApkUpdateInstaller.verifyDownloaded(file, ""))
+            assertTrue(ApkUpdateInstaller.verifyDownloaded(file, hash))
+            assertTrue(file.exists())
+            assertFalse(ApkUpdateInstaller.verifyDownloaded(file, "0".repeat(64)))
+            assertFalse(file.exists())
+        } finally {
+            file.delete()
+        }
     }
 
     @Test

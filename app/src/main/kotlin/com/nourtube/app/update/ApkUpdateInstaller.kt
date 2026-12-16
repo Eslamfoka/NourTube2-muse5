@@ -113,6 +113,35 @@ object ApkUpdateInstaller {
         }
     }
 
+    /** Lowercase hex SHA-256 of [file], streamed so a 100+ MB APK is never held in memory. */
+    internal fun sha256Hex(file: File): String {
+        val digest = java.security.MessageDigest.getInstance("SHA-256")
+        file.inputStream().use { input ->
+            val buffer = ByteArray(64 * 1024)
+            while (true) {
+                val read = input.read(buffer)
+                if (read < 0) break
+                digest.update(buffer, 0, read)
+            }
+        }
+        return digest.digest().joinToString("") { "%02x".format(it) }
+    }
+
+    /**
+     * Muse 5: the install gate for the feed's published hash. When [expectedSha256] is blank
+     * the feed published no hash and the download stands as before; when it is set, the file
+     * must match it exactly — a mismatch deletes the file (it is not the APK the feed
+     * announced: corrupted in transit, or the feed itself was tampered with) and returns
+     * false so the caller keeps the update dialog up instead of installing it.
+     */
+    fun verifyDownloaded(apk: File, expectedSha256: String): Boolean {
+        val expected = expectedSha256.trim().lowercase()
+        if (expected.isEmpty()) return true
+        val matches = runCatching { sha256Hex(apk) }.getOrNull() == expected
+        if (!matches) apk.delete()
+        return matches
+    }
+
     /** Parses the total from a 416 `Content-Range` header ("bytes STAR/TOTAL" form); null when absent or malformed. */
     internal fun parseContentRangeTotal(header: String?): Long? =
         header?.substringAfter('/', "")?.trim()?.toLongOrNull()?.takeIf { it > 0 }
