@@ -1,5 +1,6 @@
 package com.nourtube.app.extractor.api
 
+import com.nourtube.app.core.common.AppError
 import com.nourtube.app.core.common.AppResult
 import com.nourtube.app.core.model.Stream
 import com.nourtube.app.core.model.StreamOptions
@@ -35,4 +36,14 @@ interface StreamResolver {
      * make a repeat open fast.
      */
     suspend fun resolveOptions(videoId: String, forceRefresh: Boolean = false): AppResult<StreamOptions>
+
+    /**
+     * Muse 5: options from the backup (yt-dlp) path ONLY, skipping the primary extractor.
+     * Exists for playback-stage failure: extraction can succeed while the issued stream URL
+     * is refused/throttled by the CDN, and re-running the primary path just issues the same
+     * kind of link again — the fallback must be reachable without a primary failure first.
+     * Default: no backup path (fakes, other implementations).
+     */
+    suspend fun resolveOptionsViaFallback(videoId: String): AppResult<StreamOptions> =
+        AppResult.Failure(AppError("No backup playback path is available."))
 }

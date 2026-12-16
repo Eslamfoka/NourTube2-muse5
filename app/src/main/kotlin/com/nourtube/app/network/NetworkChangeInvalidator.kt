@@ -6,6 +6,7 @@ import android.net.Network
 import android.net.NetworkCapabilities
 import android.util.Log
 import com.nourtube.app.extractor.impl.StreamInfoCache
+import com.nourtube.app.extractor.impl.YtDlpPlaybackFallback
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -52,6 +53,7 @@ import javax.inject.Singleton
 class NetworkChangeInvalidator @Inject constructor(
     @ApplicationContext private val context: Context,
     private val streamInfoCache: StreamInfoCache,
+    private val ytDlpFallback: YtDlpPlaybackFallback,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -68,13 +70,15 @@ class NetworkChangeInvalidator @Inject constructor(
 
     fun start() {
         if (started) return
-        started = true
         // Wrapped: ACCESS_NETWORK_STATE merges in from a dependency rather than being declared by
         // this app, and OEM builds have been known to throw here. A failure to register must leave
         // the app working exactly as it did before this class existed, never crash it at startup.
         runCatching {
             val manager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
-                ?: return
+                ?: return@runCatching
+            // Muse 5: only mark started once registration is actually attempted; the old
+            // order meant one early failure disabled network watching for the whole process.
+            started = true
             manager.registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
                 override fun onAvailable(network: Network) {
                     // No capabilities yet at this point; onCapabilitiesChanged follows immediately
@@ -93,7 +97,10 @@ class NetworkChangeInvalidator @Inject constructor(
                         // would throw away a warm cache at every launch for nothing.
                         if (previous != null) {
                             Log.i(TAG, "default network changed ($previous -> $key) — invalidating stream cache")
-                            scope.launch { streamInfoCache.invalidateAll() }
+                            scope.launch {
+                                streamInfoCache.invalidateAll()
+                                ytDlpFallback.invalidateAll()
+                            }
                         }
                     }
                 }
@@ -103,7 +110,10 @@ class NetworkChangeInvalidator @Inject constructor(
                     // through it is signed against an address the app no longer has.
                     Log.i(TAG, "default network lost — invalidating stream cache")
                     lastKey = null
-                    scope.launch { streamInfoCache.invalidateAll() }
+                    scope.launch {
+                        streamInfoCache.invalidateAll()
+                        ytDlpFallback.invalidateAll()
+                    }
                 }
             })
         }.onFailure { Log.w(TAG, "could not watch for network changes: ${it::class.java.simpleName}") }

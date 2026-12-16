@@ -141,6 +141,16 @@ class ExtractionFailureClassificationTest {
         assertEquals(NetworkFailureKind.DNS_UNRESOLVED, classifyExtractionFailure(UnknownHostException("youtube.com")))
     }
 
+    /** Muse 5: a wrapped bot verdict is still a bot verdict (the fallback keys on it). */
+    @Test
+    fun `a wrapped bot challenge is still classified as a rejected exit address`() {
+        val wrapped = ParsingException(
+            "could not parse player response",
+            SignInConfirmNotBotException("Sign in to confirm that you're not a bot"),
+        )
+        assertEquals(NetworkFailureKind.VPN_IP_REJECTED, classifyExtractionFailure(wrapped))
+    }
+
     @Test
     fun `an unrelated programming error is not dressed up as a network problem`() {
         assertEquals(NetworkFailureKind.UNKNOWN, classifyExtractionFailure(IllegalStateException("boom")))

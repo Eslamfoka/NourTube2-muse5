@@ -36,18 +36,31 @@ import org.schabi.newpipe.extractor.exceptions.SignInConfirmNotBotException
  * download, and a slow tunnel times it out — so testing `is ExtractionException` first would label
  * every VPN-induced timeout a parsing bug and tell the user to retry rather than to change server.
  */
-fun classifyExtractionFailure(error: Throwable): NetworkFailureKind = when {
-    // Specific YouTube verdicts first: these are answers, not transport trouble.
-    error is SignInConfirmNotBotException -> NetworkFailureKind.VPN_IP_REJECTED
-    error is ReCaptchaException -> NetworkFailureKind.RATE_LIMITED
-    error is ContentNotAvailableException && looksLikeBotChallenge(error.message) ->
-        NetworkFailureKind.VPN_IP_REJECTED
-    error is ContentNotAvailableException -> NetworkFailureKind.CONTENT_UNAVAILABLE
-
+fun classifyExtractionFailure(error: Throwable): NetworkFailureKind {
+    // Specific YouTube verdicts first: these are answers, not transport trouble. Muse 5: the
+    // whole cause chain is walked, not just the outermost throwable — NewPipeExtractor and the
+    // layers above it wrap, and a SignInConfirmNotBotException buried one level down used to
+    // fall through to the generic extraction bucket, which also meant the yt-dlp fallback
+    // (keyed on VPN_IP_REJECTED) never fired for it.
+    var current: Throwable? = error
+    var depth = 0
+    val seen = HashSet<Throwable>()
+    while (current != null && depth < 8 && seen.add(current)) {
+        when {
+            current is SignInConfirmNotBotException -> return NetworkFailureKind.VPN_IP_REJECTED
+            current is ReCaptchaException -> return NetworkFailureKind.RATE_LIMITED
+            current is ContentNotAvailableException && looksLikeBotChallenge(current.message) ->
+                return NetworkFailureKind.VPN_IP_REJECTED
+            current is ContentNotAvailableException -> return NetworkFailureKind.CONTENT_UNAVAILABLE
+        }
+        current = current.cause
+        depth++
+    }
     // Then anything network-shaped anywhere in the cause chain, including inside an
     // ExtractionException. See the class doc for why this precedes the case below.
-    else -> classifyTransportFailure(error)
-        ?: if (error is ExtractionException) NetworkFailureKind.EXTRACTION_FAILED else NetworkFailureKind.UNKNOWN
+    return classifyTransportFailure(error)
+        ?: if (error is ExtractionException) NetworkFailureKind.EXTRACTION_FAILED
+        else NetworkFailureKind.UNKNOWN
 }
 
 /**
@@ -75,6 +88,7 @@ fun classifyExtractionFailure(error: Throwable): NetworkFailureKind = when {
  */
 private fun looksLikeBotChallenge(message: String?): Boolean {
     val text = message?.lowercase() ?: return false
+    if ("confirm your age" in text || "age-restricted" in text) return false
     return BOT_CHALLENGE_TOKENS.any { text.contains(it) }
 }
 
@@ -86,6 +100,9 @@ private fun looksLikeBotChallenge(message: String?): Boolean {
 private val BOT_CHALLENGE_TOKENS = listOf(
     "a bot", // en: "Sign in to confirm that you're not a bot"
     "kein bot", // de: "…dass du kein Bot bist"
+    "kein roboter",
     "روبوت", // ar: "…أنّك لست روبوت دردشة"
     "not a robot",
+    "login_required", // the raw playability status, when it survives into the message
+    "sign in to confirm", // same verdict, worded without the word "bot" in some locales
 )

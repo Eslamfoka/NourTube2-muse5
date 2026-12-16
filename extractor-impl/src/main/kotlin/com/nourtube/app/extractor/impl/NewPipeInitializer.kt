@@ -47,6 +47,9 @@ private fun extractionHttpClient(): OkHttpClient = OkHttpClient.Builder()
     .connectTimeout(20, TimeUnit.SECONDS)
     .readTimeout(20, TimeUnit.SECONDS)
     .writeTimeout(20, TimeUnit.SECONDS)
+    // Muse 5: readTimeout is per-read, so a connection that drips one byte every few seconds
+    // (a congested VPN tunnel) could hold an extraction open forever. Bound the whole call.
+    .callTimeout(90, TimeUnit.SECONDS)
     // YouTube's endpoints redirect (consent, region, googlevideo hand-offs) and NewPipeExtractor
     // reads the final URL back off the response. Both default to true; stated explicitly because
     // this client now exists to be configured, and a later edit shouldn't silently drop them.

@@ -82,13 +82,16 @@ class StreamInfoCache @Inject constructor() {
 
     private data class Entry(val info: StreamInfo, val fetchedAtMs: Long)
 
+    /** A fetch result stamped when the fetch finished, not when a caller got around to reading it. */
+    private data class Fetched(val result: Result<StreamInfo>, val fetchedAtMs: Long)
+
     /** Access-ordered so eviction drops the least-recently-used entry. */
     private val cache = object : LinkedHashMap<String, Entry>(MAX_CACHED, 0.75f, true) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Entry>?): Boolean =
             size > MAX_CACHED
     }
 
-    private val inFlight = mutableMapOf<String, Deferred<Result<StreamInfo>>>()
+    private val inFlight = mutableMapOf<String, Deferred<Fetched>>()
     private val mutex = Mutex()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -97,39 +100,59 @@ class StreamInfoCache @Inject constructor() {
      * with retries. Both the stream resolver and the details fetcher call this.
      */
     suspend fun get(videoId: String): Result<StreamInfo> {
-        val now = System.currentTimeMillis()
-        var fresh: StreamInfo? = null
-        var job: Deferred<Result<StreamInfo>>? = null
+        while (true) {
+            var fresh: StreamInfo? = null
+            var job: Deferred<Fetched>? = null
 
-        mutex.withLock {
-            val entry = cache[videoId]
-            if (entry != null && now - entry.fetchedAtMs < CACHE_TTL_MS) {
-                fresh = entry.info
-            } else {
-                // Stale entries are dropped here rather than re-checked on every call.
-                if (entry != null) cache.remove(videoId)
-                // getOrPut is what makes a concurrent second caller join the first one's fetch
-                // instead of starting its own — the de-duplication this class exists for.
-                job = inFlight.getOrPut(videoId) { scope.async { fetchWithRetries(videoId) } }
+            mutex.withLock {
+                val entry = cache[videoId]
+                if (entry != null && System.currentTimeMillis() - entry.fetchedAtMs < CACHE_TTL_MS) {
+                    fresh = entry.info
+                } else {
+                    // Stale entries are dropped here rather than re-checked on every call.
+                    if (entry != null) cache.remove(videoId)
+                    // getOrPut is what makes a concurrent second caller join the first one's fetch
+                    // instead of starting its own — the de-duplication this class exists for.
+                    job = inFlight.getOrPut(videoId) {
+                        scope.async { Fetched(fetchWithRetries(videoId), System.currentTimeMillis()) }
+                    }
+                }
             }
-        }
 
-        fresh?.let { return Result.success(it) }
-        val running = job ?: return Result.failure(IllegalStateException("No fetch started for $videoId"))
-
-        val result = running.await()
-        mutex.withLock {
-            // Identity check: a later caller may already have replaced this entry after a failure.
-            if (inFlight[videoId] === running) inFlight.remove(videoId)
-            // Only successes are cached — a failure must be able to retry against the network.
-            result.getOrNull()?.let { cache[videoId] = Entry(it, System.currentTimeMillis()) }
+            fresh?.let { return Result.success(it) }
+            val running = job ?: continue
+            val fetched = running.await()
+            // Muse 5: a fetch nobody waited for (every caller was cancelled while it ran) used
+            // to sit in inFlight completed, then be served to the next caller and re-cached with
+            // a fresh timestamp — resurrecting stream URLs signed for a network the device may
+            // have left long ago. A result older than the TTL is discarded and fetched again.
+            val stale = fetched.result.isSuccess &&
+                System.currentTimeMillis() - fetched.fetchedAtMs >= CACHE_TTL_MS
+            mutex.withLock {
+                // Identity check: a later caller may already have replaced this entry.
+                if (inFlight[videoId] === running) inFlight.remove(videoId)
+                // Only successes are cached, stamped at fetch time — a failure must be able to
+                // retry against the network.
+                if (!stale) {
+                    fetched.result.getOrNull()?.let { cache[videoId] = Entry(it, fetched.fetchedAtMs) }
+                }
+            }
+            if (!stale) return fetched.result
         }
-        return result
     }
 
-    /** Drop everything — used when the app wants a genuinely fresh fetch (an explicit user retry). */
+    /**
+     * Drop one entry — used when the app wants a genuinely fresh fetch (an explicit user retry).
+     * Muse 5: the in-flight entry goes too. Without that, a force-refresh joined the fetch that
+     * was already running — the very fetch whose links had just been refused — and handed back
+     * the same dead URLs, making the recovery a no-op. The abandoned fetch still finishes, but
+     * its identity check keeps it out of the cache.
+     */
     suspend fun invalidate(videoId: String) {
-        mutex.withLock { cache.remove(videoId) }
+        mutex.withLock {
+            cache.remove(videoId)
+            inFlight.remove(videoId)
+        }
     }
 
     /**
@@ -159,6 +182,9 @@ class StreamInfoCache @Inject constructor() {
         mutex.withLock {
             val dropped = cache.size
             cache.clear()
+            // Fetches started on the old network must not repopulate the cache with URLs signed
+            // for the old exit address when they land.
+            inFlight.clear()
             if (dropped > 0) Log.i("NourTubeExtract", "network changed — dropped $dropped cached stream(s)")
         }
     }
