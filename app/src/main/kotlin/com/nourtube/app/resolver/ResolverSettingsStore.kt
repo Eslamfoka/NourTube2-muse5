@@ -59,11 +59,15 @@ class ResolverSettingsStore @Inject constructor(
          *
          * `co.otomir23.me` was verified answering 200 on cobalt v11.7.1 with no key, and reports
          * tiktok/facebook/instagram/twitter/youtube among its services.
+         *
+         * Muse 5: the two dead/auth-walled entries above (`cobalt-api.kwiatekmiki.com`,
+         * `cobalt-backend.canine.tools`) were dropped from the defaults, and
+         * `cobaltapi.cjs.nz` — the verified instance documented in LINK-RESOLVER.md — is the
+         * second default instead.
          */
         val DEFAULT_INSTANCES = listOf(
             "https://co.otomir23.me",
-            "https://cobalt-api.kwiatekmiki.com",
-            "https://cobalt-backend.canine.tools",
+            "https://cobaltapi.cjs.nz",
         )
 
         /**
