@@ -1,30 +1,14 @@
 package com.nourtube.app.dashboard
 
 /**
- * The login the **owner's** build uses to read the dashboard — present only in the `personal`
- * flavour, which the owner never distributes.
+ * Muse 5: the **personal** build carries **no** dashboard login in this copy.
  *
- * Reading the dashboard requires signing in as this account (Firebase Email/Password); the Firestore
- * rules allow reads only for its uid, so a keyless request — including one from someone who
- * extracted the public API key — is denied. Writes from the Shared build stay anonymous and are
- * unaffected.
- *
- * These credentials sit only in the owner's own APK, so unlike the Shared build's IPTV line they are
- * genuinely private in practice. The password is still XOR-obfuscated to keep it out of a plain
- * `strings` dump — a speed bump, not a vault, same honest footing as [BundledIptvAccount].
- *
- * The account is a dedicated Firebase Auth email/password identity — NOT the owner's Google
- * password. Email `eslamkwit22@gmail.com`, uid `pUC0AYzh1nRFhSF3xA9EEIUIvat2`.
+ * The original repo held the Firebase dashboard account password XOR-obfuscated in this file;
+ * the repo is public now, so that password must be treated as public and rotated in Firebase.
+ * Until credentials are provided through CI secrets or an interactive sign-in (never committed
+ * source), dashboard reading is disabled: [credentials] is null, exactly as in the `plus` and
+ * `shared` flavours.
  */
 object DashboardAuth {
-    val credentials: DashboardCredentials = DashboardCredentials(
-        email = "eslamkwit22@gmail.com",
-        password = deob(byteArrayOf(
-            0x14, 0x35, 0x2f, 0x28, 0x1e, 0x3b, 0x29, 0x32, 0x77, 0x0c, 0x12, 0x68, 0x38,
-            0x39, 0x2c, 0x03, 0x39, 0x0f, 0x15, 0x3c, 0x68, 0x1e, 0x2e, 0x77, 0x18,
-        )),
-    )
-
-    private fun deob(bytes: ByteArray): String =
-        String(ByteArray(bytes.size) { (bytes[it].toInt() xor 0x5A).toByte() }, Charsets.US_ASCII)
+    val credentials: DashboardCredentials? = null
 }
